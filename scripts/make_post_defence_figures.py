@@ -72,13 +72,13 @@ def fig01() -> str:
 def fig02() -> str:
     labels = ["the prior", "degree", "the residual"]
     vals = [0.5007, 0.4948, 0.5003]
-    colors = [BLUE, ORANGE, VIOLET]
+    colors = [VIOLET, GREY, BLUE]
     fig, ax = plt.subplots(figsize=(7.6, 4.8))
     fig.subplots_adjust(bottom=0.22, top=0.86, left=0.14, right=0.97)
     bars = ax.bar(labels, vals, 0.55, color=colors, zorder=3)
     ax.axhline(0.5, color=GREY, lw=1.2, ls="--", zorder=2)
-    ax.set_ylim(0.48, 0.51)
-    ax.set_yticks([0.48, 0.49, 0.50, 0.51])
+    ax.set_ylim(0.45, 0.51)
+    ax.set_yticks([0.45, 0.47, 0.49, 0.50, 0.51])
     ax.set_ylabel("the AUROC inside the candidate pool")
     label_bars(ax, bars, fmt="{:.4f}", dy=0.0004)
     ax.set_title("Inside the candidate pool, no score separates the "
@@ -132,6 +132,7 @@ def fig04() -> str:
     ax.axvline(0, color=GREY, lw=1.0, zorder=1)
     ax.set_xlabel("the mean margin (delta-AUROC)")
     ax.set_yticks([])
+    ax.set_ylabel("the 24 arms, ordered by the observed margin")
     ax.set_xlim(-0.06, 0.20)
     ax.set_title("The label-permutation null is centred on zero; the "
                  "observed margin clears it in 19 of 24 arms", loc="left",
@@ -167,7 +168,7 @@ def fig06() -> str:
     labels = ["betweenness", "the 1-hop seed\ncount", "the 2-hop seed\ncount",
               "the RWR prior"]
     vals = [-0.0098, 0.0732, 0.0584, 0.0809]
-    colors = [GREY, AQUA, AQUA, VIOLET]
+    colors = [GREY, BLUE, AQUA, VIOLET]
     fig, ax = plt.subplots(figsize=(7.6, 4.8))
     fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
     bars = ax.bar(labels, vals, 0.55, color=colors, zorder=3)
@@ -221,7 +222,9 @@ def fig08() -> str:
     short = [names.get(k, k) for k in order]
     fig, ax = plt.subplots(figsize=(7.4, 6.0))
     fig.subplots_adjust(bottom=0.20, top=0.90, left=0.20, right=0.95)
-    im = ax.imshow(M, cmap="Blues", vmin=0, vmax=0.5)
+    M = np.where(np.isnan(M), M.T, M)   # the pairs are stored once
+    np.fill_diagonal(M, 1.0)
+    im = ax.imshow(M, cmap="Blues", vmin=0, vmax=1.0)
     ax.set_xticks(range(len(order)))
     ax.set_xticklabels(short, rotation=45, ha="right", fontsize=10)
     ax.set_yticks(range(len(order)))
@@ -231,7 +234,7 @@ def fig08() -> str:
             v = M[i, j]
             if np.isfinite(v) and i != j:
                 ax.text(j, i, f"{v:.2f}", ha="center", va="center",
-                        fontsize=9, color="white" if v > 0.28 else INK)
+                        fontsize=9, color="white" if v > 0.62 else INK)
     cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
     cb.set_label("the Jaccard overlap")
     ax.set_title("The methods pick largely different candidates", loc="left",
@@ -251,7 +254,7 @@ def fig09() -> str:
     vals = [a.get("the prior", 0), a.get("degree", 0), rb]
     fig, ax = plt.subplots(figsize=(6.8, 4.8))
     fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
-    bars = ax.bar(labels, vals, 0.55, color=[VIOLET, AQUA, GREY], zorder=3)
+    bars = ax.bar(labels, vals, 0.55, color=[VIOLET, BLUE, GREY], zorder=3)
     ax.set_ylabel("the driver-pathway hits")
     ax.set_ylim(0, 120)
     label_bars(ax, bars, fmt="{:.0f}", dy=2)
@@ -271,7 +274,7 @@ def fig10() -> str:
     vals = [arm.get("the prior", 0), arm.get("the degree", 0),
             arm.get("the publication count", 0),
             arm.get("the prior, the degree and the publication count removed", 0)]
-    colors = [VIOLET, AQUA, ORANGE, BLUE]
+    colors = [VIOLET, GREY, AQUA, BLUE]
     fig, ax = plt.subplots(figsize=(8.0, 4.9))
     fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
     bars = ax.bar(labels, vals, 0.55, color=colors, zorder=3)
@@ -290,7 +293,7 @@ def fig10() -> str:
 def fig11() -> str:
     labels = ["a real\nGraphSAGE", "the Node2Vec\narm", "the RWR prior"]
     vals = [0.0049, 0.0283, 0.0809]
-    colors = [AQUA, BLUE, VIOLET]
+    colors = [BLUE, AQUA, VIOLET]
     fig, ax = plt.subplots(figsize=(7.0, 4.8))
     fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
     bars = ax.bar(labels, vals, 0.55, color=colors, zorder=3)
