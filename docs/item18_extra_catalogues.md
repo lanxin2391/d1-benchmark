@@ -37,3 +37,17 @@ Two of the four additional sources need something this machine does not
 have (a COSMIC login, an OncoKB token) and one needs the user to download
 it while the NCG site is down. The ICGC one needs no credential and can
 be started immediately.
+
+## 2026-12-01 recheck
+
+- **ICGC**: `/api/v1/releases` and `/api/v1/genes?size=1` both answer with
+  the 26-byte body `Redirecting to /index.html`; the earlier 200 was the
+  single-page app, not the API. The API is not usable.
+- **NCG**: the homepage now answers 200; the catalogue endpoint was not
+  re-probed, so the "site down" note above is a 2026-11-26 observation.
+- **cBioPortal**: `api/studies?limit=1` answers 200 with JSON; the specific
+  Karchin study lookup is still the 404 recorded above.
+- **OncoKB**: still 401 (a token is needed).
+- **CIViC / COSMIC**: the probe from this machine fails at the connection
+  (curl code 000), so the 410 / login status is carried from 2026-11-26.
+
