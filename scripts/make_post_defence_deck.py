@@ -13,7 +13,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FIG = ROOT / "figures" / "post_defence"
 OUT = ROOT / "docs"
-DST = pathlib.Path(r"D:\Grade3\swxxx\final\D1\1118汇报")
+DST = pathlib.Path(r"D:\Grade3\swxxx\final\D1\1202汇报")
 
 FIGURES = [
     ("01_split_design.png", "切分设计比较：fold × repeat 的改进"),
@@ -139,7 +139,9 @@ def build_pptx() -> None:
                                  width=Inches(12.63))
     out = OUT / "post_defence_figures.pptx"
     prs.save(str(out))
-    print(f"the PPTX: {out}")
+    import shutil
+    shutil.copy2(out, DST / out.name)
+    print(f"the PPTX: {out} (and {DST / out.name})")
 
 
 def build_docx() -> None:
