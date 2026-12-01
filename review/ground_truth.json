@@ -1401,6 +1401,27 @@
  },
  {
   "quantity": "network_nodes",
+  "scope": "biogrid_curated",
+  "value": 15222,
+  "source": "data/processed/networks/biogrid_curated.meta.json",
+  "note": "nodes before the LCC restriction"
+ },
+ {
+  "quantity": "network_lcc_nodes",
+  "scope": "biogrid_curated",
+  "value": 15218,
+  "source": "data/processed/networks/biogrid_curated.meta.json",
+  "note": ""
+ },
+ {
+  "quantity": "network_lcc_edges",
+  "scope": "biogrid_curated",
+  "value": 190285,
+  "source": "data/processed/networks/biogrid_curated.meta.json",
+  "note": ""
+ },
+ {
+  "quantity": "network_nodes",
   "scope": "funmap",
   "value": 10525,
   "source": "data/processed/networks/funmap.meta.json",
@@ -1502,6 +1523,48 @@
   "scope": "rna_coexp",
   "value": 196172,
   "source": "data/processed/networks/rna_coexp.meta.json",
+  "note": ""
+ },
+ {
+  "quantity": "network_nodes",
+  "scope": "rna_coexp_d150k",
+  "value": 8928,
+  "source": "data/processed/networks/rna_coexp_d150k.meta.json",
+  "note": "nodes before the LCC restriction"
+ },
+ {
+  "quantity": "network_lcc_nodes",
+  "scope": "rna_coexp_d150k",
+  "value": 8091,
+  "source": "data/processed/networks/rna_coexp_d150k.meta.json",
+  "note": ""
+ },
+ {
+  "quantity": "network_lcc_edges",
+  "scope": "rna_coexp_d150k",
+  "value": 149330,
+  "source": "data/processed/networks/rna_coexp_d150k.meta.json",
+  "note": ""
+ },
+ {
+  "quantity": "network_nodes",
+  "scope": "rna_coexp_d250k",
+  "value": 10834,
+  "source": "data/processed/networks/rna_coexp_d250k.meta.json",
+  "note": "nodes before the LCC restriction"
+ },
+ {
+  "quantity": "network_lcc_nodes",
+  "scope": "rna_coexp_d250k",
+  "value": 10103,
+  "source": "data/processed/networks/rna_coexp_d250k.meta.json",
+  "note": ""
+ },
+ {
+  "quantity": "network_lcc_edges",
+  "scope": "rna_coexp_d250k",
+  "value": 249390,
+  "source": "data/processed/networks/rna_coexp_d250k.meta.json",
   "note": ""
  },
  {

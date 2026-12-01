@@ -199,6 +199,9 @@ gnn_arm	string_phys700 x ot_all: GNN delta	0.032052	gnn_courtesy_arm.tsv
 gnn_arm	string_phys700 x ot_all: RWR delta	0.1582	a4_table1_delta_auroc_v40.tsv	
 gnn_arm	string_phys700 x ot_nolit: GNN delta	0.024381	gnn_courtesy_arm.tsv	
 gnn_arm	string_phys700 x ot_nolit: RWR delta	0.1711	a4_table1_delta_auroc_v40.tsv	
+network_nodes	biogrid_curated	15222	data/processed/networks/biogrid_curated.meta.json	nodes before the LCC restriction
+network_lcc_nodes	biogrid_curated	15218	data/processed/networks/biogrid_curated.meta.json	
+network_lcc_edges	biogrid_curated	190285	data/processed/networks/biogrid_curated.meta.json	
 network_nodes	funmap	10525	data/processed/networks/funmap.meta.json	nodes before the LCC restriction
 network_lcc_nodes	funmap	10189	data/processed/networks/funmap.meta.json	
 network_lcc_edges	funmap	196605	data/processed/networks/funmap.meta.json	
@@ -214,6 +217,12 @@ network_lcc_edges	reactome	20143	data/processed/networks/reactome.meta.json
 network_nodes	rna_coexp	9928	data/processed/networks/rna_coexp.meta.json	nodes before the LCC restriction
 network_lcc_nodes	rna_coexp	9152	data/processed/networks/rna_coexp.meta.json	
 network_lcc_edges	rna_coexp	196172	data/processed/networks/rna_coexp.meta.json	
+network_nodes	rna_coexp_d150k	8928	data/processed/networks/rna_coexp_d150k.meta.json	nodes before the LCC restriction
+network_lcc_nodes	rna_coexp_d150k	8091	data/processed/networks/rna_coexp_d150k.meta.json	
+network_lcc_edges	rna_coexp_d150k	149330	data/processed/networks/rna_coexp_d150k.meta.json	
+network_nodes	rna_coexp_d250k	10834	data/processed/networks/rna_coexp_d250k.meta.json	nodes before the LCC restriction
+network_lcc_nodes	rna_coexp_d250k	10103	data/processed/networks/rna_coexp_d250k.meta.json	
+network_lcc_edges	rna_coexp_d250k	249390	data/processed/networks/rna_coexp_d250k.meta.json	
 network_nodes	string_full400	19488	data/processed/networks/string_full400.meta.json	nodes before the LCC restriction
 network_lcc_nodes	string_full400	19486	data/processed/networks/string_full400.meta.json	
 network_lcc_edges	string_full400	929471	data/processed/networks/string_full400.meta.json	
