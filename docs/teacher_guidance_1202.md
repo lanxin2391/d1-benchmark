@@ -41,6 +41,7 @@
 | `docs/node_perturbation.md`、`docs/gene_level_increment.md` | 两项新分析的完整记录（问题、设计、结果、读法、边界） |
 | `figures/post_defence/16…21_*.png` | 六张新图 |
 | `docs/post_defence_explanation.docx` | 新增第六章与总结论第六条；图注、索引、概念出处同步更新 |
+| `scripts/run_netmix2_milp.py` + `scripts/patch_netmix_upstream_locfdr.py` | NetMix2 的子网络整数规划改写成 MILP（McCormick 线性化）并用 HiGHS 求解，绕开商业许可；上游本地 FDR 的一处零分母保护以脚本形式记录 |
 | `scripts/build_cgc_label.py` + `data/processed/labels/cgc_tier1.tsv`（593 个）、`cgc_all.tsv`（770 个） | 把手动下载的 COSMIC/CGP Cancer Gene Census 转成项目统一的 C3 标签 schema，并记下与四份目录的重叠 |
 
 ---
@@ -70,7 +71,7 @@
 
 | 没做 | 原因 |
 |---|---|
-| 第 9 项 NetMix2 全面板 | Gurobi 学术许可；老师明确「不需要花太多时间，但一定要花心思」 |
+| 第 9 项 NetMix2 全面板 | **已解决**：整数规划改写为 MILP（McCormick 线性化）后用 HiGHS 求解，不需要商业许可，6 张网络 × 4 目录全部跑通（见 `docs/c37_netmix2_milp.md`） |
 | 第 17 项 H2 的预注册调整后检验 | 需要先冻结预注册；不是老师这次的要求，属于「未关闭项」 |
 | 第 18 项第五份独立目录 | 数据获取问题（ICGC 假阳性、CIViC 410 等） |
 | 湿实验扰动（第 16 项） | 需要湿实验资源，明确不做；报告里已把「计算扰动」与「湿实验扰动」分开写 |

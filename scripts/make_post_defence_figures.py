@@ -1257,11 +1257,84 @@ def fig23() -> str:
     return save(fig, "23_h2_adjusted_test.png")
 
 
+def fig24() -> str:
+    """NetMix2 without a licence: the mutation-first score against the hub
+    baseline, arm by arm."""
+    d = pd.read_csv(T / "c37_netmix2_milp.tsv", sep="\t")
+    arms = pd.read_csv(T / "c37_netmix2_milp_arms.tsv", sep="\t")
+    order = ["funmap", "rna_coexp", "string_phys700", "string_full700",
+             "intact", "reactome"]
+    labels = ["intogen2024", "intogen_temporal_new", "ot_all", "ot_nolit"]
+    lname = {"intogen2024": "IntOGen 2024", "intogen_temporal_new": "OT new",
+             "ot_all": "OT all", "ot_nolit": "OT no-lit"}
+    cols = [BLUE, AQUA, YELLOW, VIOLET]
+
+    fig, axes = plt.subplots(1, 2, figsize=(10.6, 5.0),
+                             gridspec_kw={"width_ratios": [1.45, 1.0]})
+    fig.subplots_adjust(bottom=0.235, top=0.80, left=0.075, right=0.985,
+                        wspace=0.26)
+
+    ax = axes[0]
+    x = np.arange(len(order))
+    w = 0.2
+    for k, lab in enumerate(labels):
+        vals = [float(d[(d.network == n) & (d.label == lab)]
+                         .delta_auroc.iloc[0]) for n in order]
+        ax.bar(x + (k - 1.5) * w, vals, w, color=cols[k], label=lname[lab],
+               zorder=3)
+    ax.axhline(0, color=INK, lw=1.1, zorder=4)
+    ax.set_xticks(x)
+    ax.set_xticklabels(order, rotation=20, ha="right", fontsize=10)
+    ax.set_ylabel("the NetMix2 AUROC minus the degree AUROC")
+    ax.set_title("A. The mutation-first score against the hub baseline",
+                 loc="left", fontsize=12.5)
+    ax.legend(frameon=False, fontsize=9, ncol=2, loc="lower left")
+
+    ax = axes[1]
+    med = (d.groupby("network").delta_auroc.median()
+           .reindex(order).values)
+    y = np.arange(len(order))[::-1]
+    ax.hlines(y, 0, med, color=GREY, lw=1.2, zorder=2)
+    ax.scatter(med, y, s=80, color=VIOLET, edgecolor="white", linewidth=0.9,
+               zorder=3)
+    for yy, v in zip(y, med):
+        ax.text(v + (0.006 if v >= 0 else -0.006), yy, f"{v:+.3f}",
+                va="center", ha="left" if v >= 0 else "right", fontsize=9.5,
+                color=INK)
+    ax.axvline(0, color=INK, lw=1.0, zorder=4)
+    ax.set_yticks(y)
+    ax.set_yticklabels(order, fontsize=10)
+    ax.set_xlim(-0.24, 0.2)
+    ax.set_xlabel("the median over the four catalogues")
+    ax.set_title("B. Two clusters, not one answer", loc="left", fontsize=12.5)
+    ax.text(0.5, -0.30, f"the median over the 24 arms: "
+            f"{d.delta_auroc.median():+.3f}; NetMix2 beats the hub baseline "
+            f"in {int((d.delta_auroc > 0).sum())} of {len(d)} arms",
+            transform=ax.transAxes, fontsize=9.6, color=INK, va="top",
+            ha="center")
+
+    fig.suptitle("NetMix2 without a licence: above the hub baseline on the "
+                 "proximity maps, below it on the curated ones",
+                 x=0.012, ha="left", fontsize=14, color=INK, y=0.965)
+    caption(fig, "The NetMix2 subnetwork program, re-implemented as a MILP "
+            "(McCormick envelopes) and solved with HiGHS, so no commercial "
+            "licence is needed; the local FDR, the PPR kernel and the "
+            "parameters are the published ones. Panel A: the AUROC of the "
+            "NetMix2 score minus the degree baseline, per network and "
+            "catalogue. Panel B: the median per network -- FunMap and the RNA "
+            "co-expression map are above the hub baseline, the curated "
+            "interaction maps below it. Exploratory family (amendment 4). "
+            "Source: results/tables/c37_netmix2_milp.tsv, "
+            "c37_netmix2_milp_arms.tsv, docs/c37_netmix2_milp.md.")
+    return save(fig, "24_netmix2_milp.png")
+
+
 def main() -> int:
     print("generating the publication-grade post-defence figures:")
     for f in (fig01, fig02, fig03, fig04, fig05, fig06, fig07, fig08,
               fig09, fig10, fig11, fig12, fig13, fig14, fig15,
-              fig16, fig17, fig18, fig19, fig20, fig21, fig22, fig23):
+              fig16, fig17, fig18, fig19, fig20, fig21, fig22, fig23,
+              fig24):
         f()
     print("done")
     return 0

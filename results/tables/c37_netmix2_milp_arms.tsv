@@ -1,0 +1,7 @@
+network	n_nodes_full	n_nodes_used	n_edges_used	s_nonnull_genes	s_source	alpha	rho	delta	n_gdelta_edges	n_selected	solver_status	solve_seconds	mip_gap	mip_node_count
+funmap	10189	9454	182924	1944	the local FDR	0.2056272477258303	97.15	0.0015522337150306	175000	1944	0 (Optimization terminated successfully. (HiGHS Status 7: Optimal))	2.9	0.0	1
+intact	17918	16287	497802	3486	the local FDR	0.21403573402099835	174.25	0.0017328378674241124	175000	2008	0 (Optimization terminated successfully. (HiGHS Status 7: Optimal))	2.4	0.0	0
+reactome	3953	3760	19070	956	the local FDR	0.2542553191489362	47.75	0.0002137187415888	175000	956	0 (Optimization terminated successfully. (HiGHS Status 7: Optimal))	1.8	0.0	1
+rna_coexp	9152	8249	168461	2213	the local FDR	0.2682749424172627	110.6	0.0010862012423807	175000	2213	0 (Optimization terminated successfully. (HiGHS Status 7: Optimal))	2.5	0.0	1
+string_full700	15882	14652	206069	3145	the local FDR	0.2146464646464646	157.20000000000002	0.0019988540151909	175000	2226	0 (Optimization terminated successfully. (HiGHS Status 7: Optimal))	1.9	0.0	1
+string_phys700	9830	9140	71401	2174	the local FDR	0.2378555798687089	108.65	0.0007005832128151	175000	2174	0 (Optimization terminated successfully. (HiGHS Status 7: Optimal))	3.0	0.0	1
