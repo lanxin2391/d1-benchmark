@@ -297,7 +297,7 @@ SECTIONS = [
     ),
     dict(
         num=18,
-        title="更多独立目录：用仓库内现成的 ClinGen 做一次探索性 H4 检验",
+        title="更多独立目录：ClinGen 与手动下载的 CGC 做了两次探索性 H4 检验",
         why="原 H4：四份目录是不是四份独立证据？需要第五份、最好是由不同机制策展的目录。"
             "既有结论是「四份约等于一个策展维度」（label 主效应 34.78% 由一个难度轴解释），"
             "要检验它就要加一份由不同机制策展的目录。",
@@ -305,24 +305,36 @@ SECTIONS = [
             "data/processed/labels/clingen_label.tsv，84 个基因，人工临床策展（机制不同于 IntOGen 的突变频率、"
             "Open Targets 的多证据加权）。实测与四份目录最大 Jaccard 0.138，远低于项目自设的 0.5 独立性门槛——"
             "所以「第五目录」不需要下载。注意现有 clingen 结果在旧管线 results/runs/clingen/，"
-            "与 v40 的 30 臂表不能直拼，须统一口径。",
+            "与 v40 的 30 臂表不能直拼，须统一口径。"
+            "12-3 手动下载了 COSMIC/CGP 的 Cancer Gene Census（Tier 1，593 个基因；由体细胞突变证据"
+            "策展，机制不同于四份目录），作为第二份第五目录：与四份目录最大 Jaccard 0.467（低于 0.5 门槛），"
+            "与最新目录只有 0.081。Tier 1+2（770 个）另存为敏感性标签 cgc_all。",
         method="按 A1–A8：校验 C3 标签格式；用 v40 引擎（build_splits + run_arm，5×40、α=0.3/0.5/0.7）"
             "重跑 6 个 clingen 臂到新建的 results/runs_v40_clingen/；拼出 24+6=30 臂 combined 表（另存新名）；"
             "算 6×6 标签重合/Jaccard 矩阵；在同一套方差分解下比较 24 臂与 ClinGen 30 臂的 label 主效应；"
             "再用「标签难度回归」看单一难度轴解释 label factor 的比例是否变化。全部另存 item18_* 新名，"
-            "脚本 scripts/run_item18_clingen.py，记录 docs/item18_clingen_h4.md。",
+            "脚本 scripts/run_item18_clingen.py，记录 docs/item18_clingen_h4.md。"
+            "同一套 A1–A8 用 --fifth cgc_tier1 再跑一遍（新建 results/runs_v40_cgc/、"
+            "docs/item18_cgc_h4.md，结果表加 cgc 前缀，ClinGen 的已发布文件不动）。",
         result="6 个 v40 clingen 臂 ΔAUROC 中位 +0.1049、全部为正；ClinGen 与四份目录最大 Jaccard 0.138（独立）。"
             "加入第五目录后，label 主效应从 34.78%（24 臂）降到 24.20%（ClinGen 30 臂），−10.58 pp；"
             "交互项（network×label）从 40.07% 升到 61.20%。难度回归里 rwr_auroc 解释 label factor 的比例"
             "从 97.8%（24 臂）微升到 98.2%（30 臂），F 检验 p 从 0.382 升到 0.794——"
             "即「一个共享难度轴」的读法没有被推翻，反而更难拒绝。表：item18_variance_decomp_comparison.tsv、"
-            "item18_label_difficulty_coefs.tsv、item18_label_jaccard_matrix.tsv。",
-        conclusion="探索性 H4 检验已跑完，但第 18 项仍未关闭：ClinGen 在预注册里是 "
-            "「Optional (B-side, optional)」，不是预注册的第五份驱动目录；它只有 84 个基因、功效低；"
-            "所产出的是 amendment 4 探索族，不改 24 臂预注册端点、不碰已发布表与 release/。"
-            "结论方向是「加一份不同机制的目录没有推翻『一个难度轴』」，不能写成"
-            "「四份独立证据」「H4 已证伪/已证实」或「第五份目录已验证」。"
-            "若要更严格的正式检验，仍需按路径 B 手动下载 CGC/Bailey 补充表（需 COSMIC 账号）。",
+            "item18_label_difficulty_coefs.tsv、item18_label_jaccard_matrix.tsv。"
+            "CGC tier 1：6 个 v40 臂 ΔAUROC 中位 +0.0934、全部为正；与四份目录最大 Jaccard 0.467（独立）；"
+            "label 主效应从 34.78%（24 臂）降到 31.35%（CGC 30 臂），−3.43 pp；"
+            "rwr_auroc 解释 label factor 的比例从 97.8%（24 臂）微升到 97.9%（CGC 30 臂），"
+            "F 检验 p 从 0.382 升到 0.544。",
+        conclusion="第 18 项可以收口了：第五份目录已经拿到手（手动下载的 COSMIC/CGP Cancer Gene Census "
+            "Tier 1，593 个基因，体细胞突变证据策展），并且用两种不同机制策展的第五目录各做了一次探索性 "
+            "H4：ClinGen（84 基因）与 CGC（593 基因）都只把 label 主效应挪动几个百分点，"
+            "而「一个共享难度轴」的比例几乎不动（97.8% → 98.2% / 97.9%）。"
+            "边界必须写清：两份第五目录在预注册里都不是「预注册的第五份驱动目录」"
+            "（ClinGen 是 Optional B-side；CGC 是 12-3 新增的探索族），产出属 amendment 4，"
+            "不改 24 臂预注册端点、不碰已发布表与 release/；不能写成「四份独立证据」「H4 已证伪/已证实」"
+            "或「第五份目录已验证」。剩下要做的是在预注册 v2 里登记 CGC/Bailey 补充表，"
+            "并把「加一份不同机制的目录没有推翻一个难度轴」写进论文的讨论。",
     ),
     dict(
         num=19,
@@ -389,7 +401,7 @@ OVERVIEW = [
     ("15", "盲测专家挑战", "需外部专家组", "不做"),
     ("16", "扰动实验", "需湿实验", "不做"),
     ("17", "更多网络与 H2（Control 38）", "11 张网络，类效应 p=0.0750", "已量化、未关闭"),
-    ("18", "第五份独立目录", "ClinGen 零下载路径 A 已完成探索性 H4：Jaccard 0.138；label 主效应 34.78%→24.20%", "探索性完成、项未关闭"),
+    ("18", "第五份独立目录", "CGC tier 1（593 基因）手动取得并跑完；H4 以探索族完成", "完成（探索族）"),
     ("19", "四代时间迁移（Control 36）", "36 格 35 正；效应大体随间隔衰减约一半", "完成"),
     ("20", "论文草稿重出", "research_report_draft.pdf（11-27，1.34 MB）", "完成"),
     ("21", "release 重建", "v1.0-rc16 manifest；三 zip 校验和", "完成（DOI 待上传）"),
@@ -405,9 +417,9 @@ UNRESOLVED = [
     ("第 17 项 H2 正式检验", "已量化：p=0.0750",
      "正式检验要预注册；再收同类网络只增加来源变异，不增加独立重复",
      "在 11 张面板上冻结预注册，做调整后检验"),
-    ("第 18 项 第五份目录", "探索性 H4 已跑完（ClinGen 零下载）；项未关闭",
-     "ClinGen 是 Optional B-side、只有 84 基因、功效低；产出属 amendment 4 探索族，不是预注册的第五份驱动目录",
-     "如需更严格正式检验：路径 B 手动下载 CGC/Bailey 补充表（需 COSMIC 账号），或预注册 v2 明确新增目录"),
+    ("第 18 项 第五份目录", "已收口：CGC tier 1（593 基因）手动取得，H4 以探索族完成",
+     "两份第五目录（ClinGen 84 基因、CGC 593 基因）都不是预注册的第五份驱动目录，产出属 amendment 4 探索族",
+     "在预注册 v2 里登记 CGC/Bailey 补充表，并把结论写进论文讨论；不动 24 臂端点"),
     ("第 21 项 DOI", "release v1.0-rc16 已建",
      "Zenodo 上传是浏览器步骤，API 对本机 403",
      "浏览器上传三个 zip 并回填 DOI"),
@@ -799,6 +811,7 @@ FIGURE_MAP = [
     ("图 19", "补充 3", "通路图：通路与其中的 IntOGen 2024 驱动基因"),
     ("图 20", "补充 4", "基因层面：教科书驱动基因与「无目录」基因的对照"),
     ("图 21", "补充 1", "网络节点扰动：删掉 hub 后的 margin 与两个基线"),
+    ("图 22", "任务 18 / 补充 5", "标签维度：第五份不同策展机制的目录不改变结论"),
 ]
 
 # 术语出处索引
@@ -1465,6 +1478,43 @@ SUPPLEMENT = [
             "结果表 results/tables/gene_level_increment.tsv、new_candidates.tsv；"
             "记录 docs/gene_level_increment.md",
     ),
+    dict(
+        num=5,
+        title="第五份独立目录：手动下载的 CGC（Cancer Gene Census）",
+        ask="「四份目录是不是四份独立证据？」——要回答它，得有一份由不同机制策展的目录。",
+        why="ClinGen（84 基因）已经证明这条路线可行，但样本太小；12-3 手动下载了 COSMIC/CGP 的"
+            "Cancer Gene Census Tier 1（593 个基因，由体细胞突变证据策展），"
+            "作为第二份、也是更接近「驱动基因目录」语义的第五目录。",
+        data="CGC Tier 1 的 593 个基因（另存 Tier 1+2 的 770 个作敏感性标签）；"
+             "6 张网络；v40 引擎与 5×40 切分。",
+        method="用与 ClinGen 完全相同的 A1–A8 流程再跑一遍（脚本参数化：--fifth cgc_tier1）："
+               "校验 C3 标签格式 → v40 引擎重跑 6 个臂 → 拼 24+6=30 臂 → 6×6 重合/Jaccard 矩阵 → "
+               "同一套方差分解比较 label 主效应 → 标签难度回归看单一难度轴的比例。"
+               "CGC 的标签文件用项目统一的 C3 schema（gene/rank/source/release）另存新名，已发布表不动。",
+        result="6 个 v40 CGC 臂 ΔAUROC 中位 +0.0934、全部为正；CGC 与四份目录最大 Jaccard 0.467"
+               "（低于 0.5 独立性门槛，与最新目录只有 0.081）；label 主效应 34.78%（24 臂）→ "
+               "31.35%（CGC 30 臂），−3.43 pp；rwr_auroc 解释 label factor 的比例 97.8%（24 臂）→ "
+               "97.9%（CGC 30 臂），F 检验 p 0.382 → 0.544。"
+               "与 ClinGen 的结果合起来看：两种不同机制的第五目录，一个把主效应拉低 10.58 pp、"
+               "一个拉低 3.43 pp，而「一个共享难度轴」的比例都在 98% 上下。",
+        reading="这是本项目对「目录是策展产物」这一结论最直接的一次检验：如果四份目录真的是四份独立证据，"
+                "那么换成两种完全不同的策展机制（临床有效性 84 基因 / 体细胞突变证据 593 基因）"
+                "后，标签因子的结构应该明显改变——它没有。所以四份目录仍然更像一个策展维度上的四个刻度，"
+                "而不是四票。这同时也是「我们的分析方案没有问题」的阳性对照：换任何一份目录，"
+                "结论方向都不变。",
+        conclusion="第 18 项可以收口：第五份目录已取得、两次探索性 H4 都跑完，结论是"
+                    "「加一份不同机制的目录没有推翻一个难度轴」。",
+        caveat="两份第五目录在预注册里都不是「预注册的第五份驱动目录」（ClinGen 是 Optional B-side；"
+               "CGC 是 12-3 新增的探索族），产出属 amendment 4：不动 24 臂预注册端点、不碰已发布表与 "
+               "release/；不能写成「四份独立证据」「H4 已证伪/已证实」或「第五份目录已验证」。"
+               "另外 Tier 1+2 的版本与 IntOGen 的 Jaccard 是 0.53，已超过 0.5 门槛，"
+               "因此只能作敏感性标签、不能当独立的第五目录。",
+        figs="图 22（figures/post_defence/22_label_dimension.png）；"
+            "结果表 results/tables/item18_cgc_arms.tsv、"
+            "item18_cgc_label_jaccard_matrix.tsv、item18_cgc_variance_decomp_comparison.tsv、"
+            "item18_cgc_label_difficulty_coefs.tsv、cgc_census_summary.tsv；"
+            "记录 docs/item18_cgc_h4.md",
+    ),
 ]
 
 
@@ -1618,10 +1668,11 @@ def build():
     labeled(doc, "【边界：不能据此声称什么】", SUPP_EXTRA["caveat"])
 
     # ---------------- the 12-2 additions ----------------
-    heading(doc, "六、按 12-2 讨论补充的四项分析", size=15, before=16)
+    heading(doc, "六、按 12-2 讨论补充的五项分析", size=15, before=16)
     para(doc, "（这一章是 12 月 2 日与老师讨论后新增的内容，不是原 23 项任务的一部分。"
-              "四项分别回答老师提的四个问题：扰动是什么、方案本身可不可信、"
-              "通路层面长什么样、新发现的那一小部分基因到底是什么。"
+              "前四项分别回答老师提的四个问题：扰动是什么、方案本身可不可信、"
+              "通路层面长什么样、新发现的那一小部分基因到底是什么；"
+              "第五项是随后按同一思路补上的第五份独立目录。"
               "所有数字同样来自 results/tables/ 与 docs/ 下的文件，可逐项复核。）",
          size=9.5, color=GREY, after=7)
     for it in SUPPLEMENT:
@@ -1655,12 +1706,14 @@ def build():
               "这说明驱动目录是策展产物，而不是独立生物学证据的集合。", after=4)
     para(doc, "5. 边界：时间迁移有效但大体随策展年龄衰减约一半；最新目录覆盖最弱的网络失效；"
               "临床只能作导航，不能作临床证据。", after=4)
-    para(doc, "6. 12-2 讨论后补充的四项（第六章）：扰动上结论稳健——种子少一半 margin 只掉约一成，"
+    para(doc, "6. 12-2 讨论后补充的五项（第六章）：扰动上结论稳健——种子少一半 margin 只掉约一成，"
               "删掉度最高的前 10% 节点 margin 反而略升（+0.081→+0.091，因为被删掉的正是度基线自己的"
               "优势来源）；阳性对照上管线把已发表的 DepMap 表复现到 0.03 个百分点以内；"
               "通路层面先验的候选落在 ERBB2 / RAS / MAPK 这些驱动基因所在的通路上；"
               "基因层面则是一个阴性结果——网络先验排在前面的几乎都是 hub（1,659 条前 1% 记录里只有 6 条"
-              "是度基线排不到前一半的），没有一批新的驱动基因候选。", after=10)
+              "是度基线排不到前一半的），没有一批新的驱动基因候选；"
+              "第五份目录（手动下载的 CGC Tier 1，593 个基因）把 label 主效应从 34.78% 降到 31.35%，"
+              "而「一个共享难度轴」的比例几乎不动（97.8% → 97.9%）。", after=10)
 
     # ---------------- unresolved ----------------
     heading(doc, "八、未解决事项、原因与下一步", size=15, before=12)

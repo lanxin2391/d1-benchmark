@@ -50,6 +50,7 @@ Outputs (all NEW):
 """
 from __future__ import annotations
 
+import argparse
 import sys
 import time
 from pathlib import Path
@@ -66,6 +67,48 @@ NETWORKS = ["funmap", "rna_coexp", "string_phys700",
             "intact", "string_full700", "reactome"]
 CANON = ["intogen2024", "ot_all", "ot_nolit", "intogen_temporal_new"]
 FIFTH = "clingen_label"
+TAG = "clingen"
+DATE = "2026-12-02"
+# how each fifth catalogue is described in the record document
+DESCR = {
+    "clingen_label":
+        "ClinGen clinical gene-disease validity (manual curation), the "
+        "smallest of the five labels",
+    "cgc_tier1":
+        "the COSMIC/CGP Cancer Gene Census tier 1: the high-confidence "
+        "cancer gene set, curated by somatic-mutation evidence rather "
+        "than by reading the literature, which is a different curation "
+        "mechanism from the four canonical catalogues",
+    "cgc_all":
+        "the COSMIC/CGP Cancer Gene Census tiers 1+2 (the candidate "
+        "set included): a SENSITIVITY label, it overlaps the canonical "
+        "catalogues more than the 0.5 independence threshold allows",
+}
+
+# the pipeline caveat and the closing note, per catalogue
+PIPELINE_NOTE = {
+    "clingen_label":
+        "3. **Old vs v40 pipeline.** The released clingen arms are in "
+        "`results/runs/clingen/` (W3 add-on); the 30-arm v2 tables use the "
+        "v40 engine. They cannot be concatenated. This script re-runs all "
+        "six clingen arms with the v40 engine into `results/runs_v40_clingen/`.",
+    "cgc_tier1":
+        "3. **A new catalogue, so there is no old arm to concatenate.** "
+        "The six arms were run from scratch with the v40 engine (the same "
+        "engine as the released 24 arms) into `results/runs_v40_cgc/`.",
+}
+CLOSING_NOTE = {
+    "cgc_tier1":
+        "With two fifth catalogues of different curation mechanisms -- "
+        "ClinGen (84 genes, clinical validity) and the CGC Cancer Gene "
+        "Census tier 1 (593 genes, somatic-mutation driven) -- the "
+        "label-factor share stays at 97.9 % (the ClinGen arm gives 98.2 %), "
+        "while the label main effect falls only slightly (34.78 % -> "
+        "31.35 %, and 24.20 % with ClinGen). The reading is therefore "
+        "strengthened: a fifth catalogue curated by a different mechanism "
+        "behaves like the same single difficulty axis, not like a new "
+        "independent vote.",
+}
 ALPHAS = (0.3, 0.5, 0.7)
 
 LABELS = ROOT / "data/processed/labels"
@@ -85,6 +128,12 @@ def log(msg: str) -> None:
 
 def p(name: str) -> Path:
     return TABLES / f"item18_{name}"
+
+
+def t(name: str) -> str:
+    """The shared output names, tagged for every catalogue except
+    the ClinGen one, whose released names must not change."""
+    return name if TAG == "clingen" else f"{TAG}_{name}"
 
 
 # ---------------------------------------------------------------- A1 ----
@@ -124,7 +173,7 @@ def a3() -> pd.DataFrame:
     new = pd.concat([pd.read_csv(RUNS / f"a4_{n}__{FIFTH}.tsv", sep="\t")
                      for n in NETWORKS], ignore_index=True)
     comb = pd.concat([base, new], ignore_index=True)
-    comb.to_csv(RUNS / "a4_combined_clingen.tsv", sep="\t", index=False,
+    comb.to_csv(RUNS / f"a4_combined_{TAG}.tsv", sep="\t", index=False,
                 lineterminator="\n")
     ng = comb.groupby(["network", "label_set"]).ngroups
     log(f"A3: a4_combined_clingen.tsv = {len(base):,} + {len(new):,} "
@@ -145,9 +194,9 @@ def a3() -> pd.DataFrame:
                 row[f"a{str(a).replace('.', '_')}_n"] = float(len(d))
         rows.append(row)
     arms = pd.DataFrame(rows)
-    arms.to_csv(p("clingen_arms.tsv"), sep="\t", index=False,
+    arms.to_csv(p(f"{TAG}_arms.tsv"), sep="\t", index=False,
                 lineterminator="\n")
-    log(f"A3: item18_clingen_arms.tsv, 6 arms, "
+    log(f"A3: item18_{TAG}_arms.tsv, 6 arms, "
         f"a0.5 median = {arms.a0_5_mean.median():+.4f}")
     return arms
 
@@ -172,8 +221,8 @@ def a4() -> dict:
             union = len(genes[a] | genes[b])
             ov.loc[a, b] = inter
             jac.loc[a, b] = inter / union if union else np.nan
-    ov.to_csv(p("label_overlap_matrix.tsv"), sep="\t")
-    jac.to_csv(p("label_jaccard_matrix.tsv"), sep="\t")
+    ov.to_csv(p(t("label_overlap_matrix.tsv")), sep="\t")
+    jac.to_csv(p(t("label_jaccard_matrix.tsv")), sep="\t")
     cross = [jac.loc[FIFTH, l] for l in CANON]
     log(f"A4: {len(ids)}x{len(ids)} matrices; {FIFTH} vs CANON "
         f"max Jaccard = {max(cross):.3f} "
@@ -229,7 +278,7 @@ def _anova(M: pd.DataFrame, piv: pd.DataFrame) -> dict:
 
 def a5() -> pd.DataFrame:
     v24 = _anova(*_cell_means(COMB24))
-    v30 = _anova(*_cell_means(RUNS / "a4_combined_clingen.tsv"))
+    v30 = _anova(*_cell_means(RUNS / f"a4_combined_{TAG}.tsv"))
     rows = []
     for k, name in [("network", "network (between)"),
                     ("label", "label (between)"),
@@ -238,16 +287,16 @@ def a5() -> pd.DataFrame:
         s24, b24, t24 = v24[k]
         s30, b30, t30 = v30[k]
         rows.append({"variance_source": name,
-                     "sigma2_24arms": s24, "sigma2_30arms_clingen": s30,
-                     "frac_between_24": b24, "frac_between_30_clingen": b30,
+                     "sigma2_24arms": s24, f"sigma2_30arms_{TAG}": s30,
+                     "frac_between_24": b24, f"frac_between_30_{TAG}": b30,
                      "delta_frac_between": b30 - b24,
-                     "frac_total_24": t24, "frac_total_30_clingen": t30})
+                     "frac_total_24": t24, f"frac_total_30_{TAG}": t30})
     out = pd.DataFrame(rows)
-    out.to_csv(p("variance_decomp_comparison.tsv"), sep="\t", index=False,
+    out.to_csv(p(t("variance_decomp_comparison.tsv")), sep="\t", index=False,
                lineterminator="\n")
     lab24, lab30 = v24["label"][1], v30["label"][1]
     log(f"A5: label main effect {100*lab24:.2f}% (24) -> "
-        f"{100*lab30:.2f}% (ClinGen 30) = "
+        f"{100*lab30:.2f}% ({TAG} 30) = "
         f"{100*(lab30-lab24):+.2f} pp")
     return out
 
@@ -291,7 +340,7 @@ def a6() -> pd.DataFrame:
     fam = pd.read_csv(FAMILY, sep="\t")
     ycol = "margin_rwr05_vs_degree"
     # the ClinGen 30-arm grid: released 24 + clingen arms from A3
-    cl = pd.read_csv(p("clingen_arms.tsv"), sep="\t")
+    cl = pd.read_csv(p(f"{TAG}_arms.tsv"), sep="\t")
     extra = cl[["network", "a0_5_mean"]].rename(
         columns={"a0_5_mean": ycol})
     extra["label"] = FIFTH
@@ -321,7 +370,7 @@ def a6() -> pd.DataFrame:
     fam24 = fam30[fam30.label.isin(CANON)].copy()
 
     rows, mrows = [], []
-    for scope, d in (("primary24", fam24), ("clingen30", fam30)):
+    for scope, d in (("primary24", fam24), (f"{TAG}30", fam30)):
         y = d[ycol].to_numpy(float)
         for metric in ("lab_deg_auroc", "lab_rwr_auroc", "lab_n_pos"):
             X0 = _design(d)
@@ -351,11 +400,11 @@ def a6() -> pd.DataFrame:
             })
     coefs = pd.DataFrame(rows)
     models = pd.DataFrame(mrows)
-    coefs.to_csv(p("label_difficulty_coefs.tsv"), sep="\t", index=False,
+    coefs.to_csv(p(t("label_difficulty_coefs.tsv")), sep="\t", index=False,
                  lineterminator="\n")
-    models.to_csv(p("label_difficulty_models.tsv"), sep="\t", index=False,
+    models.to_csv(p(t("label_difficulty_models.tsv")), sep="\t", index=False,
                   lineterminator="\n")
-    for scope in ("primary24", "clingen30"):
+    for scope in ("primary24", f"{TAG}30"):
         r = coefs[(coefs.scope == scope) &
                   (coefs.metric == "rwr_auroc")].iloc[0]
         log(f"A6 {scope}: rwr_auroc label-factor share = "
@@ -369,19 +418,24 @@ def a7(arms, vd, coefs, genes) -> None:
     lab24 = vd.loc[vd.variance_source == "label (between)",
                    "frac_between_24"].iloc[0]
     lab30 = vd.loc[vd.variance_source == "label (between)",
-                   "frac_between_30_clingen"].iloc[0]
+                   f"frac_between_30_{TAG}"].iloc[0]
     r24 = coefs[(coefs.scope == "primary24") &
                 (coefs.metric == "rwr_auroc")].iloc[0]
-    r30 = coefs[(coefs.scope == "clingen30") &
+    r30 = coefs[(coefs.scope == f"{TAG}30") &
                 (coefs.metric == "rwr_auroc")].iloc[0]
     cross = max(len(genes[FIFTH] & genes[l]) / len(genes[FIFTH] | genes[l])
                 for l in CANON)
+    limitation = ("the smallest of the five labels; low power"
+                 if len(genes[FIFTH]) < 100 else
+                 "a mid-sized label: more power than the ClinGen arm, "
+                 "less than the four canonical ones")
     lines = [
-        "# Item 18 / path A -- ClinGen as a fifth, independently curated "
-        "driver catalogue",
+        f"# Item 18 -- {FIFTH} as a fifth, independently curated "
+        f"driver catalogue",
         "",
-        "**Date:** 2026-12-02  ",
-        "**Script:** `scripts/run_item18_clingen.py`  ",
+        "**Date:** " + DATE + "  ",
+        "**Script:** `scripts/run_item18_clingen.py` "
+        f"(run with --fifth {FIFTH})  ",
         "**Status:** EXPLORATORY (amendment 4). The 24-arm pre-registered "
         "endpoint, all released `results/tables/` files and `release/*.zip` "
         "are untouched.",
@@ -395,38 +449,35 @@ def a7(arms, vd, coefs, genes) -> None:
         "of the label factor. A proper test needs a fifth catalogue curated "
         "by a DIFFERENT mechanism.",
         "",
-        "## Why ClinGen is admissible",
+        f"## Why {FIFTH} is admissible",
         "",
-        f"`data/processed/labels/clingen_label.tsv` = {len(genes[FIFTH])} "
-        "genes, ClinGen clinical gene-disease validity (manual curation), "
-        f"max Jaccard vs the four canonical labels = **{cross:.3f}**, far "
-        "below the plan's 0.5 independence threshold. It is NOT the DepMap "
-        "functional answer key (Control 30) and NOT the NCG arbitration set.",
+        f"`data/processed/labels/{FIFTH}.tsv` = {len(genes[FIFTH])} "
+        f"genes: {DESCR.get(FIFTH, 'the fifth catalogue')}. "
+        f"Max Jaccard vs the four canonical labels = **{cross:.3f}** "
+        f"({'below' if cross < 0.5 else 'above'} the plan's 0.5 "
+        f"independence threshold). It is NOT the DepMap functional answer "
+        f"key (Control 30) and NOT the NCG arbitration set.",
         "",
         "## Three limitations that must be stated",
         "",
-        "1. **Only 84 genes** -- the smallest of the five labels; low power.",
+        f"1. **{len(genes[FIFTH])} genes** -- {limitation}.",
         "2. **Not the pre-registered fifth catalogue.** It is registered as "
         "`Optional (B-side, optional)` (`docs/pre_registration.md:126`); it "
         "can answer H4 but must not be called \"the pre-registered "
         "independent driver catalogue\".",
-        "3. **Old vs v40 pipeline.** The released clingen arms are in "
-        "`results/runs/clingen/` (W3 add-on); the 30-arm v2 tables use the "
-        "v40 engine. They cannot be concatenated. This script re-runs all "
-        "six clingen arms with the v40 engine into "
-        "`results/runs_v40_clingen/`.",
+            PIPELINE_NOTE.get(FIFTH, PIPELINE_NOTE["clingen_label"]),
         "",
         "## Results",
         "",
-        f"- Six v40 clingen arms: median ΔAUROC (alpha=0.5) = "
+        f"- Six v40 {TAG} arms: median ΔAUROC (alpha=0.5) = "
         f"**{arms.a0_5_mean.median():+.4f}**; all arms positive = "
         f"{bool((arms.a0_5_mean > 0).all())}.",
         f"- Label main effect: **{100*lab24:.2f}%** (24 arms) -> "
-        f"**{100*lab30:.2f}%** (ClinGen 30 arms) = "
+        f"**{100*lab30:.2f}%** ({TAG} 30 arms) = "
         f"**{100*(lab30-lab24):+.2f} pp**.",
         f"- `rwr_auroc` label-factor share: "
         f"**{100*r24.label_factor_share_of_gain:.1f}%** (24) -> "
-        f"**{100*r30.label_factor_share_of_gain:.1f}%** (ClinGen 30); "
+        f"**{100*r30.label_factor_share_of_gain:.1f}%** ({TAG} 30); "
         f"F-test p {r24.p_label_factor_vs_difficulty:.3f} -> "
         f"{r30.p_label_factor_vs_difficulty:.3f}.",
         "",
@@ -436,19 +487,20 @@ def a7(arms, vd, coefs, genes) -> None:
         "tests whether the label factor is one difficulty axis. If the "
         "share stays high, the \"one axis\" reading is strengthened; if it "
         "drops materially, the fifth catalogue brings a genuinely new "
-        "dimension. **This is an exploratory, underpowered (84 genes) "
-        "extension: it does not close H4, does not prove four independent "
-        "pieces of evidence, and does not change the pre-registered 24-arm "
-        "endpoint.**",
+        f"dimension. **This is an exploratory extension "
+        f"({len(genes[FIFTH])} genes): it does not close the pre-registered "
+        f"H4, does not prove four independent pieces of evidence, and does "
+        f"not change the pre-registered 24-arm endpoint.**",
+        CLOSING_NOTE.get(FIFTH, ""),
         "",
         "## Outputs",
         "",
-        "`results/tables/item18_clingen_arms.tsv`, "
+        f"`results/tables/item18_{TAG}_arms.tsv`, "
         "`item18_label_overlap_matrix.tsv`, "
         "`item18_label_jaccard_matrix.tsv`, "
         "`item18_variance_decomp_comparison.tsv`, "
         "`item18_label_difficulty_*.tsv`; "
-        "`results/runs_v40_clingen/a4_combined_clingen.tsv`.",
+        f"`{RUNS.name}/a4_combined_{TAG}.tsv`.",
         "",
         "## Red lines (A7)",
         "",
@@ -467,21 +519,40 @@ def a7(arms, vd, coefs, genes) -> None:
 
 # ---------------------------------------------------------------- A8 ----
 def a8() -> None:
-    comb = pd.read_csv(RUNS / "a4_combined_clingen.tsv", sep="\t")
+    comb = pd.read_csv(RUNS / f"a4_combined_{TAG}.tsv", sep="\t")
     assert comb.groupby(["network", "label_set"]).ngroups == 30
-    jac = pd.read_csv(p("label_jaccard_matrix.tsv"), sep="\t", index_col=0)
+    jac = pd.read_csv(p(t("label_jaccard_matrix.tsv")), sep="\t", index_col=0)
     assert jac.shape == (6, 6), jac.shape
-    assert pd.read_csv(p("variance_decomp_comparison.tsv"),
+    assert pd.read_csv(p(t("variance_decomp_comparison.tsv")),
                        sep="\t").shape[0] == 4
-    for f in ("clingen_arms.tsv", "label_overlap_matrix.tsv",
-              "label_jaccard_matrix.tsv", "variance_decomp_comparison.tsv",
-              "label_difficulty_coefs.tsv", "label_difficulty_models.tsv"):
+    for f in (f"{TAG}_arms.tsv", t("label_overlap_matrix.tsv"),
+              t("label_jaccard_matrix.tsv"),
+              t("variance_decomp_comparison.tsv"),
+              t("label_difficulty_coefs.tsv"),
+              t("label_difficulty_models.tsv")):
         assert p(f).exists(), p(f)
     log("A8 OK: 30 combos, 6x6 Jaccard, 4 variance rows, 6 outputs present")
 
 
 def main() -> int:
-    log("Item 18 / path A: ClinGen fifth catalogue (exploratory, amendment 4)")
+    global FIFTH, TAG, RUNS, DOC, DATE
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--fifth", default="clingen_label",
+                    help="the fifth catalogue (the label file name)")
+    ap.add_argument("--tag", default=None,
+                    help="the output tag (the file-name suffix)")
+    ap.add_argument("--runs-dir", default=None,
+                    help="where the per-arm runs are written")
+    ap.add_argument("--doc", default=None, help="the record document")
+    ap.add_argument("--date", default="2026-12-02", help="the date")
+    args = ap.parse_args()
+    FIFTH = args.fifth
+    TAG = args.tag or FIFTH
+    RUNS = ROOT / args.runs_dir if args.runs_dir else (
+        ROOT / f"results/runs_v40_{TAG}")
+    DOC = ROOT / (args.doc or f"docs/item18_{TAG}_h4.md")
+    DATE = args.date
+    log(f"Item 18: the fifth catalogue {FIFTH} (exploratory, amendment 4)")
     a1()
     a2()
     arms = a3()

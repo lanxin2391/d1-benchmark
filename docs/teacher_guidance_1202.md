@@ -41,8 +41,30 @@
 | `docs/node_perturbation.md`、`docs/gene_level_increment.md` | 两项新分析的完整记录（问题、设计、结果、读法、边界） |
 | `figures/post_defence/16…21_*.png` | 六张新图 |
 | `docs/post_defence_explanation.docx` | 新增第六章与总结论第六条；图注、索引、概念出处同步更新 |
+| `scripts/build_cgc_label.py` + `data/processed/labels/cgc_tier1.tsv`（593 个）、`cgc_all.tsv`（770 个） | 把手动下载的 COSMIC/CGP Cancer Gene Census 转成项目统一的 C3 标签 schema，并记下与四份目录的重叠 |
 
 ---
+
+## 二之二、随后追加的一项：第 18 项的收口（12-3）
+
+老师没有直接要求第 18 项，但「阳性对照」与「四份目录是不是四份独立证据」是同一个问题的两面，
+所以我们把它一并做了：手动下载了 **COSMIC/CGP 的 Cancer Gene Census**（Tier 1，593 个基因），
+这是**由体细胞突变证据策展**的驱动目录，与 IntOGen（突变频率）/ Open Targets（多证据加权）机制不同。
+
+| | ClinGen（84 基因，临床有效性） | CGC Tier 1（593 基因，体细胞突变证据） |
+|---|---|---|
+| 与四份目录的最大 Jaccard | 0.138 | 0.467（门槛 0.5，以内=独立） |
+| 与最新目录（OT temporal）的 Jaccard | 0.09 | 0.081 |
+| 6 个 v40 臂的 ΔAUROC 中位 | +0.1049（全部为正） | +0.0934（全部为正） |
+| label 主效应（24 臂 → 30 臂） | 34.78% → 24.20%（−10.58 pp） | 34.78% → 31.35%（−3.43 pp） |
+| rwr_auroc 解释 label factor 的比例 | 97.8% → 98.2%（F p 0.382 → 0.794） | 97.8% → 97.9%（F p 0.382 → 0.544） |
+
+**读法**：两种完全不同的策展机制换上去，label 主效应只挪动几个到十个百分点，而「一个共享难度轴」
+的比例都在 98% 上下 —— 四份目录仍更像一个策展维度上的四个刻度，而不是四票。
+**边界**：两份第五目录都不是预注册的第五份驱动目录，产出属 amendment 4 探索族，不动 24 臂预注册端点。
+另外 Tier 1+2（770 个）与 IntOGen 的 Jaccard 是 0.53，已超门槛，只能作敏感性标签。
+
+产出：`docs/item18_cgc_h4.md`、图 22、`results/tables/item18_cgc_*`、`cgc_census_summary.tsv`。
 
 ## 三、这一轮**没有**做的事（以及为什么）
 
@@ -53,3 +75,4 @@
 | 第 18 项第五份独立目录 | 数据获取问题（ICGC 假阳性、CIViC 410 等） |
 | 湿实验扰动（第 16 项） | 需要湿实验资源，明确不做；报告里已把「计算扰动」与「湿实验扰动」分开写 |
 | 任何统计重跑 | 预注册端点不动；新增分析全部标为探索族（amendment 4） |
+| ICGC/PCAWG 驱动目录 | 门户 2024-06 已关闭，数据改为受控访问（DACO 申请），三周内不现实；改用 CGC |

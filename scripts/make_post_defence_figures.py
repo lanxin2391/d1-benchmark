@@ -1101,11 +1101,104 @@ def fig21() -> str:
     return save(fig, "21_node_perturbation.png")
 
 
+def fig22() -> str:
+    """The label dimension: a fifth, differently curated catalogue does not
+    add an independent vote."""
+    jac_c = pd.read_csv(T / "item18_cgc_label_jaccard_matrix.tsv", sep="\t",
+                        index_col=0)
+    jac_g = pd.read_csv(T / "item18_label_jaccard_matrix.tsv", sep="\t",
+                        index_col=0)
+    vd_c = pd.read_csv(T / "item18_cgc_variance_decomp_comparison.tsv",
+                       sep="\t")
+    vd_g = pd.read_csv(T / "item18_variance_decomp_comparison.tsv", sep="\t")
+    co_c = pd.read_csv(T / "item18_cgc_label_difficulty_coefs.tsv", sep="\t")
+    co_g = pd.read_csv(T / "item18_label_difficulty_coefs.tsv", sep="\t")
+
+    order = ["intogen2024", "ot_all", "ot_nolit", "intogen_temporal_new",
+             "cgc_tier1", "ncg_known"]
+    labels = {"intogen2024": "IntOGen 2024", "ot_all": "OT all",
+              "ot_nolit": "OT no-lit",
+              "intogen_temporal_new": "OT temporal (new)",
+              "cgc_tier1": "CGC tier 1", "ncg_known": "NCG known"}
+    M = jac_c.reindex(index=order, columns=order)
+
+    fig, axes = plt.subplots(1, 2, figsize=(10.4, 5.2),
+                             gridspec_kw={"width_ratios": [1.0, 1.05]})
+    fig.subplots_adjust(bottom=0.235, top=0.845, left=0.175, right=0.985,
+                        wspace=0.34)
+
+    ax = axes[0]
+    im = ax.imshow(M.values, cmap="YlGnBu", vmin=0, vmax=1)
+    for i in range(len(order)):
+        for j in range(len(order)):
+            v = M.values[i, j]
+            ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=9.2,
+                    color="white" if v > 0.55 else INK)
+    ax.set_xticks(range(len(order)))
+    ax.set_xticklabels([labels[k] for k in order], rotation=30, ha="right",
+                        fontsize=9.4)
+    ax.set_yticks(range(len(order)))
+    ax.set_yticklabels([labels[k] for k in order], fontsize=9.4)
+    cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02, shrink=0.88)
+    cb.set_label("the Jaccard overlap", fontsize=9.5)
+    cb.ax.tick_params(labelsize=8.5)
+    ax.set_title("A. A fifth catalogue, a different mechanism", loc="left",
+                 fontsize=12.5)
+
+    ax = axes[1]
+    names = ["the 24 released\narms", "+ ClinGen\n(84 genes)",
+             "+ CGC tier 1\n(593 genes)"]
+    main_effect = [vd_g.loc[vd_g.variance_source == "label (between)",
+                            "frac_between_24"].iloc[0],
+                   vd_g.loc[vd_g.variance_source == "label (between)",
+                            "frac_between_30_clingen"].iloc[0],
+                   vd_c.loc[vd_c.variance_source == "label (between)",
+                            "frac_between_30_cgc"].iloc[0]]
+    share = [co_g[(co_g.scope == "primary24") & (co_g.metric == "rwr_auroc")]
+             .label_factor_share_of_gain.iloc[0],
+             co_g[(co_g.scope == "clingen30") & (co_g.metric == "rwr_auroc")]
+             .label_factor_share_of_gain.iloc[0],
+             co_c[(co_c.scope == "cgc30") & (co_c.metric == "rwr_auroc")]
+             .label_factor_share_of_gain.iloc[0]]
+    y = np.arange(3)[::-1]
+    h = 0.34
+    b1 = ax.barh(y + h / 2, 100 * np.array(main_effect), h, color=BLUE,
+                 label="the label main effect", zorder=3)
+    b2 = ax.barh(y - h / 2, 100 * np.array(share), h, color=VIOLET,
+                 label="the label-factor share of the gain", zorder=3)
+    for bars in (b1, b2):
+        for r in bars:
+            ax.text(r.get_width() + 1.5, r.get_y() + r.get_height() / 2,
+                    f"{r.get_width():.1f}%", va="center", ha="left",
+                    fontsize=9.5, color=INK)
+    ax.set_yticks(y)
+    ax.set_yticklabels(names, fontsize=9.6)
+    ax.set_xlim(0, 118)
+    ax.set_xlabel("the share of the between-arm spread (%)")
+    ax.legend(frameon=False, loc="lower right", fontsize=9.4)
+    ax.set_title("B. One axis, not five votes", loc="left", fontsize=12.5)
+
+    fig.suptitle("Adding a catalogue curated by a different mechanism leaves "
+                 "the label factor where it was", x=0.012, ha="left",
+                 fontsize=14, color=INK, y=0.965)
+    caption(fig, "Panel A: the Jaccard overlap of the catalogues; the CGC tier 1 "
+            "set overlaps the four canonical catalogues at most 0.47, below the "
+            "plan's 0.5 independence threshold, while it is only 0.08 with the "
+            "newest catalogue. Panel B: the label main effect (the share of "
+            "the between-arm spread explained by the catalogue) and the "
+            "label-factor share of the gain in rwr_auroc, for the released 24 "
+            "arms and for the two fifth catalogues. Source: results/tables/"
+            "item18_cgc_label_jaccard_matrix.tsv, item18_cgc_variance_decomp_"
+            "comparison.tsv, item18_cgc_label_difficulty_coefs.tsv (and the "
+            "ClinGen counterparts).")
+    return save(fig, "22_label_dimension.png")
+
+
 def main() -> int:
     print("generating the publication-grade post-defence figures:")
     for f in (fig01, fig02, fig03, fig04, fig05, fig06, fig07, fig08,
               fig09, fig10, fig11, fig12, fig13, fig14, fig15,
-              fig16, fig17, fig18, fig19, fig20, fig21):
+              fig16, fig17, fig18, fig19, fig20, fig21, fig22):
         f()
     print("done")
     return 0
