@@ -36,6 +36,9 @@ plt.rcParams.update({
     "font.serif": ["Times New Roman", "DejaVu Serif"],
     "font.size": 13, "axes.titlesize": 15, "axes.labelsize": 13,
     "xtick.labelsize": 11, "ytick.labelsize": 11, "legend.fontsize": 11,
+    # an underscore in a file or network name must not turn into a
+    # subscript (matplotlib parses the text as math otherwise)
+    "text.parse_math": False,
 })
 
 
@@ -1194,11 +1197,71 @@ def fig22() -> str:
     return save(fig, "22_label_dimension.png")
 
 
+def fig23() -> str:
+    """The H2 adjusted test: the class term does not survive the panel."""
+    obs = pd.read_csv(T / "h2_adjusted_test_observations.tsv", sep="\t")
+    null = pd.read_csv(T / "h2_permutation_null.tsv", sep="\t")
+    summ = pd.read_csv(T / "h2_adjusted_test_summary.tsv", sep="\t")
+    reg = summ.iloc[0]
+    cols = {"protein": BLUE, "rna": AQUA, "curated-literature": GREY}
+
+    fig, axes = plt.subplots(1, 2, figsize=(9.8, 4.9),
+                             gridspec_kw={"width_ratios": [1.1, 1.0]})
+    fig.subplots_adjust(bottom=0.235, top=0.80, left=0.075, right=0.985,
+                        wspace=0.26)
+
+    ax = axes[0]
+    x = obs.fitted_size_coverage.values
+    y = obs.margin.values
+    lim = [min(x.min(), y.min()) - 0.008, max(x.max(), y.max()) + 0.008]
+    ax.plot(lim, lim, color=GREY, lw=1.0, ls="--", zorder=1)
+    for cls, col in cols.items():
+        s2 = obs[obs.provenance_frozen == cls]
+        ax.scatter(s2.fitted_size_coverage, s2.margin, s=70, color=col,
+                   edgecolor="white", linewidth=0.9, label=cls, zorder=3)
+    for r in obs.itertuples():
+        ax.annotate(r.network, (r.fitted_size_coverage, r.margin),
+                    textcoords="offset points", xytext=(7, -3), fontsize=8.4,
+                    color=MUTED, zorder=4)
+    ax.set_xlim(lim)
+    ax.set_ylim(lim)
+    ax.set_xlabel("the margin predicted by the network's size and coverage")
+    ax.set_ylabel("the observed median margin")
+    ax.set_title("A. What is left after size and coverage", loc="left",
+                 fontsize=12.5)
+    ax.legend(frameon=False, loc="upper left", fontsize=9.5)
+
+    ax = axes[1]
+    ax.hist(null.F_permutation, bins=40, color=GREY, alpha=0.65, zorder=2)
+    ax.axvline(reg.F_class, color=RED, lw=2.0, zorder=3)
+    ax.text(reg.F_class, ax.get_ylim()[1] * 0.92,
+            f"the observed F = {reg.F_class:.2f}\n"
+            f"the permutation p = {reg.p_permutation:.3f}", ha="left",
+            va="top", fontsize=10, color=INK)
+    ax.set_xlabel("the F for the class term under the permutation null")
+    ax.set_ylabel("the number of permutations")
+    ax.set_title("B. The null: the class labels shuffled", loc="left",
+                 fontsize=12.5)
+
+    fig.suptitle("H2, tested once with the test frozen in advance: no class "
+                 "effect is detectable", x=0.012, ha="left", fontsize=14,
+                 color=INK, y=0.965)
+    caption(fig, "Panel A: each network's observed median margin against what "
+            "its size and coverage predict; the colours are the frozen "
+            "provenance classes. Panel B: the null of the class term, 10,000 "
+            "permutations of the class labels among the eleven networks with "
+            "the class sizes kept (seed 20261203). The test was frozen in "
+            "docs/pre_registration_v2.md section 9 before it was run. Source: "
+            "results/tables/h2_adjusted_test_observations.tsv, "
+            "h2_permutation_null.tsv, h2_adjusted_test_summary.tsv.")
+    return save(fig, "23_h2_adjusted_test.png")
+
+
 def main() -> int:
     print("generating the publication-grade post-defence figures:")
     for f in (fig01, fig02, fig03, fig04, fig05, fig06, fig07, fig08,
               fig09, fig10, fig11, fig12, fig13, fig14, fig15,
-              fig16, fig17, fig18, fig19, fig20, fig21, fig22):
+              fig16, fig17, fig18, fig19, fig20, fig21, fig22, fig23):
         f()
     print("done")
     return 0
