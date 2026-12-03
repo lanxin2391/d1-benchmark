@@ -156,3 +156,85 @@ The families, with the script that produces each one.
 The upload itself: Zenodo's API refuses this machine (HTTP 403 ✓), so the
 record has to be created in a browser ✓ and the minted DOI pasted back
 into the README, the release note and this document ✓.
+
+---
+
+## 9. The H2 adjusted test, frozen on 2026-12-03
+
+**Status: FROZEN BEFORE THE TEST WAS EXECUTED.** This section was
+registered on 2026-12-03, before a single permutation was drawn. The
+commit that adds this text precedes the commit that carries the result
+(`scripts/run_h2_adjusted_test.py`, `docs/h2_adjusted_test.md`).
+
+### 9.1 The question
+
+H2 (version 1): the network prior's contribution is invariant to network
+provenance. Control 38 quantified a class effect on the 11-network panel
+(p = 0.0750, a Kruskal-Wallis test on the size-adjusted residuals) but
+could not close the question: with 11 networks in three classes the test
+has almost no power, and the class labels are partly confounded with the
+network size and coverage. This section freezes the adjusted test that
+closes it.
+
+### 9.2 The class assignment, frozen
+
+The assignment is the one Control 38 already used (`scripts/run_c38_h2_rescue.py`,
+`PROVENANCE`); it is restated here so that the test cannot be accused of
+re-classifying the networks after seeing the result.
+
+| network | class | why |
+|---|---|---|
+| funmap | curated-literature | FunMap aggregates the public curated interaction resources (IntAct, BioGRID, Reactome, ...) around the CPTAC proteome |
+| intact | curated-literature | IntAct: manually curated binary interactions |
+| reactome | curated-literature | Reactome: manually curated pathways |
+| biogrid_curated | curated-literature | BioGRID: manually curated interactions |
+| string_phys700 | protein | STRING physical (protein-protein) interactions |
+| string_full700 | protein | STRING full channel, protein interactions |
+| string_full400 | protein | STRING full400, protein interactions |
+| string_full900 | protein | STRING full900, protein interactions |
+| rna_coexp | rna | RNA co-expression |
+| rna_coexp_d150k | rna | RNA co-expression, d = 150k |
+| rna_coexp_d250k | rna | RNA co-expression, d = 250k |
+
+Class sizes: 4 protein, 3 RNA, 4 curated-literature.
+
+### 9.3 The test, frozen
+
+1. **The observation**: the per-network median margin over the four
+   catalogues (the same quantity Control 38 uses). The splits, the
+   locked learner, the endpoint and the label panel are unchanged.
+2. **The model**: margin ~ 1 + log10(n_nodes) + coverage + class, fitted
+   by ordinary least squares (the same two covariates Control 38
+   regresses out).
+3. **The statistic**: the partial F for the class term (2 degrees of
+   freedom).
+4. **The null**: the class labels are permuted at random among the 11
+   networks, keeping the class sizes (4 / 3 / 4); 10,000 permutations;
+   the random seed is 20261203.
+5. **The p-value**: (1 + the number of permutations with F >= F_observed)
+   / (1 + 10,000).
+6. **The decision rule, fixed in advance**: a p-value below 0.05 means
+   H2 is *supported* in the sense that the increment differs by source
+   class; a p-value of 0.05 or more means H2 is *not supported* in the
+   sense that no class effect is detectable on this panel. **Either
+   outcome closes the item**, and no further networks are collected:
+   adding more networks of the same three classes adds source variation
+   but not independent replicates.
+7. **An exploratory robustness run** (explicitly not the registered
+   test): the same permutation test on the released six-network panel.
+
+### 9.4 What the test cannot say
+
+* It cannot separate the size effect from the coverage effect (the two
+  are strongly correlated); it can only say whether a class term
+  survives both.
+* Eleven networks is a small panel. A non-significant result is "no
+  class effect is detectable here", not "the class effect is zero".
+* The panel is not a random sample of networks, so the p-value is a
+  permutation p-value for this panel, not a population statement.
+
+### 9.5 The family
+
+This test belongs to the **exploratory family** (amendment 4): the
+pre-registered endpoint, the 24 arms, the released tables and
+`release/*.zip` are not touched.
