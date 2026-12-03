@@ -1,0 +1,19 @@
+scope	metric	model	r2	n_obs	n_params
+primary24	lab_deg_auroc	M0 network only	0.3132318001894153	24	6
+primary24	lab_deg_auroc	M1 network + difficulty	0.8472953195843054	24	7
+primary24	lab_deg_auroc	M2 network + label factor	0.9047171045272508	24	9
+primary24	lab_rwr_auroc	M0 network only	0.3132318001894153	24	6
+primary24	lab_rwr_auroc	M1 network + difficulty	0.8916709825489885	24	7
+primary24	lab_rwr_auroc	M2 network + label factor	0.9047171045272508	24	9
+primary24	lab_n_pos	M0 network only	0.3132318001894153	24	6
+primary24	lab_n_pos	M1 network + difficulty	0.8312117683485962	24	7
+primary24	lab_n_pos	M2 network + label factor	0.9047171045272508	24	9
+clingen30	lab_deg_auroc	M0 network only	0.2735632072810511	30	6
+clingen30	lab_deg_auroc	M1 network + difficulty	0.7671349545558455	30	7
+clingen30	lab_deg_auroc	M2 network + label factor	0.8105780720971987	30	10
+clingen30	lab_rwr_auroc	M0 network only	0.2735632072810511	30	6
+clingen30	lab_rwr_auroc	M1 network + difficulty	0.8008186518523581	30	7
+clingen30	lab_rwr_auroc	M2 network + label factor	0.8105780720971987	30	10
+clingen30	lab_n_pos	M0 network only	0.2735632072810511	30	6
+clingen30	lab_n_pos	M1 network + difficulty	0.33422455504799864	30	7
+clingen30	lab_n_pos	M2 network + label factor	0.8105780720971987	30	10
