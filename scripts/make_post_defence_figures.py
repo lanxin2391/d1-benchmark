@@ -72,447 +72,6 @@ def label_bars(ax, bars, fmt="{:.3g}", dy=0.012):
                 fontsize=11, color=INK)
 
 
-def fig01() -> str:
-    """The split-design comparison (reuse the released publication-grade
-    Figure 5, which already carries the full treatment)."""
-    src = ROOT / "figures/figure5_split_design.png"
-    import shutil
-    shutil.copy2(src, FIG / "01_split_design.png")
-    print("  ", "01_split_design.png (the released Figure 5)")
-    return str(src)
-
-
-def fig02() -> str:
-    labels = ["the prior", "degree", "the residual"]
-    vals = [0.5007, 0.4948, 0.5003]
-    colors = [VIOLET, BLUE, AQUA]
-    fig, ax = plt.subplots(figsize=(7.6, 4.8))
-    fig.subplots_adjust(bottom=0.22, top=0.86, left=0.14, right=0.97)
-    bars = ax.bar(labels, vals, 0.55, color=colors, zorder=3)
-    ax.axhline(0.5, color=GREY, lw=1.2, ls="--", zorder=2)
-    ax.set_ylim(0.45, 0.51)
-    ax.set_yticks([0.45, 0.47, 0.49, 0.50, 0.51])
-    ax.set_ylabel("the AUROC inside the candidate pool")
-    label_bars(ax, bars, fmt="{:.4f}", dy=0.0004)
-    ax.set_title("Inside the candidate pool, no score separates the "
-                 "functionally essential genes", loc="left", fontsize=14)
-    caption(fig, "DepMap: 1,361 cell lines; essential = CERES < -0.5 and "
-            "expressed; the AUROC for the essential genes inside the "
-            "held-out pool, the median over the 24 arms (each arm = one network x "
-            "one catalogue, 200 folds). "
-            "Source: results/tables/c24_depmap_gene_level.tsv.")
-    return save(fig, "02_functional.png")
-
-
-def fig03() -> str:
-    labels = ["the prior", "degree", "the mutation\nscore", "the prior +\nthe mutation score"]
-    whole = [0.7477, 0.6562, 0.8375, 0.8822]
-    minus = [0.6926, 0.5798, 0.5118, 0.6984]
-    x = np.arange(4)
-    fig, ax = plt.subplots(figsize=(8.4, 4.9))
-    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.13, right=0.97)
-    w = 0.36
-    b1 = ax.bar(x - w / 2, whole, w, color=BLUE, label="the whole test universe", zorder=3)
-    b2 = ax.bar(x + w / 2, minus, w, color=AQUA, label="without the IntOGen drivers", zorder=3)
-    ax.axhline(0.5, color=GREY, lw=1.2, ls="--", zorder=2)
-    ax.set_xticks(x)
-    ax.set_xticklabels(labels)
-    ax.set_ylim(0.35, 1.02)
-    ax.set_ylabel("the AUROC on the NCG label")
-    ax.legend(frameon=False, loc="upper left")
-    label_bars(ax, b1, fmt="{:.2f}", dy=0.02)
-    label_bars(ax, b2, fmt="{:.2f}", dy=0.02)
-    ax.set_title("The mutation score dominates only because it shares the "
-                 "catalogue; the two sources are complementary", loc="left",
-                 fontsize=13)
-    caption(fig, "the answer key is the NCG catalogue; the mutation evidence "
-            "is the IntOGen 2024 driver table; the median AUROC over the 6 "
-            "networks. Source: results/tables/c25_mutation_vs_network.tsv.")
-    return save(fig, "03_mutation_vs_network.png")
-
-
-def fig04() -> str:
-    s = pd.read_csv(T / "c26_label_permutation_summary.tsv", sep="\t")
-    s = s.sort_values("observed", ascending=True)
-    y = np.arange(len(s))
-    fig, ax = plt.subplots(figsize=(8.6, 6.2))
-    fig.subplots_adjust(bottom=0.22, top=0.86, left=0.11, right=0.97)
-    for i, (_, r) in enumerate(s.iterrows()):
-        c = VIOLET if r["empirical_p"] < 0.05 else GREY
-        ax.hlines(i, r["null_p2.5"], r["null_p97.5"], color=c, lw=2.0,
-                  alpha=0.8, zorder=2)
-        ax.plot(r["observed"], i, "o", ms=5, color=INK, mec="white", mew=0.6,
-                zorder=3)
-    ax.axvline(0, color=GREY, lw=1.0, zorder=1)
-    ax.set_xlabel("the mean margin (delta-AUROC)")
-    ax.set_yticks([])
-    ax.set_ylabel("the 24 arms, ordered by the observed margin")
-    ax.set_xlim(-0.06, 0.20)
-    ax.set_title("The label-permutation null is centred on zero; the "
-                 "observed margin clears it in 19 of 24 arms", loc="left",
-                 fontsize=13)
-    caption(fig, "the label vector is permuted at the gene level and the whole "
-            "pipeline is re-run; 20 permutations per arm; the violet segments "
-            "are the arms whose observed margin exceeds the null's 95 % "
-            "interval. Source: results/tables/c26_label_permutation_summary.tsv.")
-    return save(fig, "04_permutation.png")
-
-
-def fig05() -> str:
-    s = pd.read_csv(T / "c27_rewiring_second_learner_summary.tsv", sep="\t")
-    z = s.sort_values("z_effect_size").z_effect_size.to_numpy()
-    fig, ax = plt.subplots(figsize=(7.6, 4.8))
-    fig.subplots_adjust(bottom=0.22, top=0.86, left=0.14, right=0.97)
-    ax.bar(np.arange(len(z)), z, color=BLUE, zorder=3)
-    ax.axhline(0, color=GREY, lw=1.0, zorder=2)
-    ax.set_xlabel("the 24 arms, ordered by the z-score")
-    ax.set_ylabel("the effect-size z against the rewired null")
-    ax.set_ylim(0, 24)
-    ax.set_title("The degree-preserving rewiring destroys the margin under "
-                 "the second learner too (24 of 24 arms)", loc="left",
-                 fontsize=13)
-    caption(fig, "6 networks x 4 labels x every rewiring; the proximity "
-            "learner; 20 folds per arm; the effect-size z = (the observed "
-            "minus the null mean) / the null SD. Source: "
-            "results/tables/c27_rewiring_second_learner_summary.tsv.")
-    return save(fig, "05_rewiring.png")
-
-
-def fig06() -> str:
-    labels = ["betweenness", "the 1-hop seed\ncount", "the 2-hop seed\ncount",
-              "the RWR prior"]
-    vals = [-0.0098, 0.0732, 0.0584, 0.0809]
-    colors = [GREY, BLUE, AQUA, VIOLET]
-    fig, ax = plt.subplots(figsize=(7.6, 4.8))
-    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
-    bars = ax.bar(labels, vals, 0.55, color=colors, zorder=3)
-    ax.axhline(0, color=GREY, lw=1.0, zorder=2)
-    ax.set_ylabel("the median margin against degree")
-    ax.set_ylim(-0.04, 0.12)
-    label_bars(ax, bars, fmt="{:.3f}", dy=0.002)
-    ax.set_title("Not every topology-aware score beats degree: what matters "
-                 "is proximity to the seeds", loc="left", fontsize=13)
-    caption(fig, "the same folds, test genes and degree baseline as the "
-            "primary endpoint; the betweenness is a path-based centrality. "
-            "Source: results/tables/c28_topology_suite_summary.tsv.")
-    return save(fig, "06_topology.png")
-
-
-def fig07() -> str:
-    d = pd.read_csv(T / "c30_depmap_essential_label.tsv", sep="\t")
-    d["net"] = d.network.map({"funmap": "funmap", "intact": "intact",
-                               "reactome": "reactome", "rna_coexp": "rna",
-                               "string_full700": "str-full",
-                               "string_phys700": "str-phys"})
-    fig, ax = plt.subplots(figsize=(8.0, 4.9))
-    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
-    for pct, c in [(1, GREY), (5, AQUA), (10, BLUE), (20, VIOLET)]:
-        sub = d[d.interval_pct == pct]
-        ax.plot(sub.net, sub.mean_delta_auroc, "o-", ms=5.5, color=c, lw=2.0,
-                label=f"essential in at least {pct} % of the cell lines")
-    ax.axhline(0, color=GREY, lw=1.0, zorder=2)
-    ax.set_ylabel("the mean margin against degree")
-    ax.set_ylim(-0.02, 0.40)
-    ax.legend(frameon=False, loc="upper left")
-    ax.set_title("On a functional answer key the H1 verdict is met, and the "
-                 "margin tracks the baseline's weakness", loc="left",
-                 fontsize=13)
-    caption(fig, "the DepMap essential genes as a fifth label, at four "
-            "intervals; the whole protocol re-run; 24 of 24 arms positive. "
-            "Source: results/tables/c30_depmap_essential_label.tsv.")
-    return save(fig, "07_depmap.png")
-
-
-def fig08() -> str:
-    o = pd.read_csv(T / "c31_cross_method_overlap.tsv", sep="\t")
-    piv = o.pivot_table(index="scorer_a", columns="scorer_b", values="jaccard",
-                         aggfunc="mean")
-    order = list(piv.index)
-    M = piv.reindex(index=order, columns=order).to_numpy()
-    names = {"the RWR prior": "RWR", "degree": "degree",
-             "betweenness": "between.", "the 1-hop seed count": "1-hop",
-             "the 2-hop seed count": "2-hop",
-             "the proximity learner": "proxim."}
-    short = [names.get(k, k) for k in order]
-    fig, ax = plt.subplots(figsize=(7.4, 6.0))
-    fig.subplots_adjust(bottom=0.20, top=0.90, left=0.20, right=0.95)
-    M = np.where(np.isnan(M), M.T, M)   # the pairs are stored once
-    np.fill_diagonal(M, 1.0)
-    im = ax.imshow(M, cmap="Blues", vmin=0, vmax=1.0)
-    ax.set_xticks(range(len(order)))
-    ax.set_xticklabels(short, rotation=45, ha="right", fontsize=10)
-    ax.set_yticks(range(len(order)))
-    ax.set_yticklabels(short, fontsize=10)
-    for i in range(len(order)):
-        for j in range(len(order)):
-            v = M[i, j]
-            if np.isfinite(v) and i != j:
-                ax.text(j, i, f"{v:.2f}", ha="center", va="center",
-                        fontsize=9, color="white" if v > 0.62 else INK)
-    cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
-    cb.set_label("the Jaccard overlap")
-    ax.set_title("The methods pick largely different candidates", loc="left",
-                 fontsize=13)
-    caption(fig, "the Jaccard overlap of the top-100 picks, the mean over the "
-            "folds; all six methods share only 3.1 genes. Source: "
-            "results/tables/c31_cross_method_overlap.tsv.")
-    return save(fig, "08_complementarity.png")
-
-
-def fig09() -> str:
-    p = pd.read_csv(T / "c32_pathway_picks.tsv", sep="\t")
-    pm = pd.read_csv(T / "c32_pathway_permutation.tsv", sep="\t")
-    a = p.groupby("scorer").n_driver_pathways_hit.mean()
-    rb = pm.n_driver_pathways_hit.mean()
-    labels = ["the prior", "degree", "a random\npick"]
-    vals = [a.get("the prior", 0), a.get("degree", 0), rb]
-    fig, ax = plt.subplots(figsize=(6.8, 4.8))
-    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
-    bars = ax.bar(labels, vals, 0.55, color=[VIOLET, BLUE, GREY], zorder=3)
-    ax.set_ylabel("the driver-pathway hits")
-    ax.set_ylim(0, 120)
-    label_bars(ax, bars, fmt="{:.0f}", dy=2)
-    ax.set_title("The prior's candidates point at the drivers' pathways",
-                 loc="left", fontsize=13)
-    caption(fig, "the pathways enriched among the top-100 picks and among the "
-            "drivers; the mean over the arms. Source: "
-            "results/tables/c32_pathway_picks.tsv and c32_pathway_permutation.tsv.")
-    return save(fig, "09_pathway.png")
-
-
-def fig10() -> str:
-    r = pd.read_csv(T / "c33_residual_decomposition.tsv", sep="\t")
-    arm = r.groupby("scorer").auroc.median()
-    labels = ["the prior", "degree", "the publication\ncount",
-              "the prior, both\nremoved"]
-    vals = [arm.get("the prior", 0), arm.get("the degree", 0),
-            arm.get("the publication count", 0),
-            arm.get("the prior, the degree and the publication count removed", 0)]
-    colors = [VIOLET, BLUE, YELLOW, AQUA]
-    fig, ax = plt.subplots(figsize=(8.0, 4.9))
-    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
-    bars = ax.bar(labels, vals, 0.55, color=colors, zorder=3)
-    ax.axhline(0.5, color=GREY, lw=1.2, ls="--", zorder=2)
-    ax.set_ylim(0.40, 0.90)
-    ax.set_ylabel("the median AUROC")
-    label_bars(ax, bars, fmt="{:.3f}", dy=0.008)
-    ax.set_title("The publication count is the strongest single predictor; "
-                 "the network still adds beyond it", loc="left", fontsize=13)
-    caption(fig, "the residual of the prior's score after regressing out the "
-            "degree and the publication count; the median over the 24 arms. "
-            "Source: results/tables/c33_residual_decomposition.tsv.")
-    return save(fig, "10_decomposition.png")
-
-
-def fig11() -> str:
-    labels = ["a real\nGraphSAGE", "the Node2Vec\narm", "the RWR prior"]
-    vals = [0.0049, 0.0283, 0.0809]
-    colors = [BLUE, AQUA, VIOLET]
-    fig, ax = plt.subplots(figsize=(7.0, 4.8))
-    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
-    bars = ax.bar(labels, vals, 0.55, color=colors, zorder=3)
-    ax.axhline(0, color=GREY, lw=1.0, zorder=2)
-    ax.set_ylabel("the median margin against degree")
-    ax.set_ylim(0, 0.11)
-    label_bars(ax, bars, fmt="{:.3f}", dy=0.002)
-    ax.set_title("A real GraphSAGE does not rescue the GNN arm: the diffusion "
-                 "prior remains the strongest", loc="left", fontsize=13)
-    caption(fig, "the GraphSAGE is self-supervised (link prediction), two "
-            "layers, mean aggregation; the same readout rule as the Node2Vec "
-            "arm. Source: results/tables/c35_graphsage_summary.tsv and "
-            "gnn_courtesy_arm.tsv.")
-    return save(fig, "11_graphsage.png")
-
-
-def fig12() -> str:
-    s = pd.read_csv(T / "c36_temporal_summary.tsv", sep="\t")
-    s["train"] = s.train.astype(str)
-    s["test"] = s.test.astype(str)
-    pairs = [("2019", "2020"), ("2023", "2024"), ("2020", "2023"),
-             ("2019", "2023"), ("2019", "2024"), ("2020", "2024")]
-    gaps = {"2019->2020": 0.22, "2023->2024": 1.30, "2020->2023": 3.33,
-            "2019->2023": 3.55, "2019->2024": 4.86, "2020->2024": 4.64}
-    xs, ys = [], []
-    for a, b in pairs:
-        sub = s[(s.train == a) & (s.test == b)]
-        xs.append(gaps[f"{a}->{b}"])
-        ys.append(sub.delta.median())
-    fig, ax = plt.subplots(figsize=(7.8, 4.9))
-    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
-    ax.plot(xs, ys, "o-", color=VIOLET, ms=6.5, lw=2.2, zorder=3)
-    ax.axhline(0, color=GREY, lw=1.0, zorder=2)
-    for x, y in zip(xs, ys):
-        ax.text(x, y + 0.006, f"{y:.3f}", ha="center", va="bottom",
-                fontsize=11, color=INK)
-    ax.set_xlabel("the gap between the seed year and the test year (years)")
-    ax.set_ylabel("the median margin")
-    ax.set_ylim(0.0, 0.12)
-    ax.set_title("The network's margin decays with catalogue age, but stays "
-                 "positive", loc="left", fontsize=13)
-    caption(fig, "the four-generation IntOGen chain (2019-11-12 to "
-            "2024-09-20); the seeds are the train-year drivers, the test "
-            "positives are the newly curated genes; 35 of 36 cells positive. "
-            "Source: results/tables/c36_temporal_summary.tsv.")
-    return save(fig, "12_temporal.png")
-
-
-def fig13() -> str:
-    c = pd.read_csv(T / "c38_h2_class_medians.tsv", sep="\t")
-    c = c[c.panel == "the extended panel"].set_index("provenance")
-    # The TSV rows are in alphabetical provenance order (curated-literature,
-    # protein, rna) while the bars follow the semantic order used in the deck.
-    # Bind label / provenance / colour together and index by provenance, never
-    # by row position.
-    spec = [
-        ("protein-derived",    "protein",            BLUE),
-        ("RNA-derived",        "rna",                AQUA),
-        ("curated-literature", "curated-literature", GREY),
-    ]
-    if len(c) != len(spec) or set(c.index) != {s[1] for s in spec}:
-        raise ValueError(
-            "c38_h2_class_medians.tsv: the extended panel's provenance rows "
-            "changed; re-check the class mapping before drawing 13_h2.png")
-    labels = [s[0] for s in spec]
-    vals = [c.loc[s[1], "the median residual"] for s in spec]
-    colors = [s[2] for s in spec]
-    fig, ax = plt.subplots(figsize=(7.4, 4.8))
-    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.16, right=0.97)
-    bars = ax.bar(labels, vals, 0.5, color=colors, zorder=3)
-    ax.axhline(0, color=GREY, lw=1.0, zorder=2)
-    ax.set_ylabel("the median adjusted margin")
-    ax.set_ylim(-0.05, 0.05)
-    label_bars(ax, bars, fmt="{:.3f}", dy=0.0015)
-    ax.set_title("The class effect survives the size adjustment but is not "
-                 "significant (p = 0.075)", loc="left", fontsize=13)
-    caption(fig, "eleven networks, four per class; the margin regressed on the "
-            "network's size and coverage, the class effect tested on the "
-            "residuals. Source: results/tables/c38_h2_class_medians.tsv.")
-    return save(fig, "13_h2.png")
-
-
-def fig14() -> str:
-    """B10 -- a gene-level case: one driver, six molecular maps.
-
-    The same well-known driver gene is ranked very differently depending on
-    which network is used.  This turns the abstract +0.08 margin into a
-    concrete biological object (named genes on named maps), which is what
-    the 12/2 discussion asked for.  Purely descriptive: rank_mean is a
-    percentile rank, not an AUROC.
-    """
-    d = pd.read_csv(T / "stability_per_gene.tsv", sep="\t")
-    d = d[d.label == "intogen2024"]
-    nets = ["funmap", "rna_coexp", "string_phys700", "intact",
-            "string_full700", "reactome"]
-    genes = ["PIK3CA", "ERBB2", "PTEN", "BRCA1"]
-    M = np.full((len(genes), len(nets)), np.nan)
-    for i, g in enumerate(genes):
-        s = d[d.gene == g].set_index("network").rank_mean
-        for j, n in enumerate(nets):
-            M[i, j] = s.get(n, np.nan)
-    fig, ax = plt.subplots(figsize=(9.2, 4.9))
-    fig.subplots_adjust(bottom=0.27, top=0.85, left=0.13, right=0.97)
-    # small rank_mean = near the top of the list; use a reversed map so
-    # dark = a good rank, and cap at 0.85 so the outlier stays readable
-    im = ax.imshow(M, cmap="YlGnBu_r", vmin=0.0, vmax=0.85, aspect="auto")
-    ax.set_xticks(range(len(nets)))
-    ax.set_xticklabels(nets, rotation=18, ha="right", fontsize=10)
-    ax.set_yticks(range(len(genes)))
-    ax.set_yticklabels(genes, fontsize=12)
-    for i in range(len(genes)):
-        for j in range(len(nets)):
-            v = M[i, j]
-            ax.text(j, i, "n/a" if np.isnan(v) else f"{v:.3f}",
-                    ha="center", va="center", fontsize=10,
-                    color="white" if (not np.isnan(v) and v < 0.10) else INK)
-    cb = fig.colorbar(im, ax=ax, fraction=0.028, pad=0.02, shrink=0.85)
-    cb.set_label("mean percentile rank (smaller = closer to the top)",
-                 fontsize=9.5)
-    cb.ax.tick_params(labelsize=9)
-    ax.set_title("One driver gene, six molecular maps: the same PIK3CA "
-                 "ranks 0.81 vs 0.002", loc="left", fontsize=13)
-    caption(fig, "Descriptive case, not an endpoint. rank_mean = the mean "
-            "percentile rank of a gene across 40 repeats (SMALLER is nearer "
-            "the top of the prioritised list); it is not an AUROC. Four "
-            "well-known drivers with complete coverage on all six networks, "
-            "IntOGen 2024 label. Source: results/tables/stability_per_gene.tsv.")
-    return save(fig, "14_gene_case.png")
-
-
-def fig15() -> str:
-    """B10 -- a graphical abstract: input -> process -> biological landing.
-
-    Every number printed here is taken from a released results table (no
-    hand-typed findings).  The point of the figure is the chain the teacher
-    asked for: a tumour/catalogue input, six network maps, the controlled
-    measurement, and the biological objects the result lands on.
-    """
-    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-    fig, ax = plt.subplots(figsize=(13.0, 6.6))
-    fig.subplots_adjust(left=0.02, right=0.98, top=0.86, bottom=0.17)
-    ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
-    cols = [
-        (0.010, 0.220, "INPUT\n(tumour / catalogues)", BLUE, [
-            "4 curated driver catalogues",
-            "IntOGen 2024 = 633 genes",
-            "OT all / OT no-lit / +152 new",
-            "26 named cancer types",
-            "1,361 cancer cell lines"]),
-        (0.270, 0.220, "SIX MOLECULAR MAPS", AQUA, [
-            "FunMap | RNA co-expression",
-            "STRING phys700 / full700",
-            "IntAct | Reactome",
-            "protein / RNA / curated",
-            "6 x 4 = 24 arms"]),
-        (0.530, 0.220, "CONTROLLED MEASUREMENT", VIOLET, [
-            "RWR locked at alpha = 0.5",
-            "5-fold x 40-repeat, seed 20260926",
-            "7 leakage controls + complex-aware CV",
-            "dAUROC = AUROC(RWR) - AUROC(degree)",
-            "median +0.0809, 23/24 arms > 0"]),
-        (0.790, 0.220, "BIOLOGICAL LANDING", ORANGE, [
-            "257 / 4,294 Reactome pathways",
-            "top-100 hits: 97.4 / 63.7 / 6.7",
-            "26 cancer types (NCG arbitration)",
-            "DepMap: no functional increment",
-            "4-generation temporal decay"]),
-    ]
-    boxes = []
-    for x, w, title, col, items in cols:
-        y0, h = 0.20, 0.60
-        box = FancyBboxPatch((x, y0), w, h,
-                             boxstyle="round,pad=0.008,rounding_size=0.012",
-                             linewidth=1.4, edgecolor=col,
-                             facecolor="white", zorder=2)
-        ax.add_patch(box)
-        ax.add_patch(FancyBboxPatch((x, y0 + h - 0.085), w, 0.085,
-                                    boxstyle="round,pad=0.008,rounding_size=0.012",
-                                    linewidth=0, facecolor=col, alpha=0.16,
-                                    zorder=2))
-        ax.text(x + w / 2, y0 + h - 0.043, title, ha="center", va="center",
-                fontsize=10.5, fontweight="bold", color=col, zorder=3)
-        for k, it in enumerate(items):
-            ax.text(x + 0.014, y0 + h - 0.145 - k * 0.083, "- " + it,
-                    ha="left", va="center", fontsize=9.1, color=INK, zorder=3)
-        boxes.append((x, w, y0, h))
-    for i in range(len(boxes) - 1):
-        x, w, y0, h = boxes[i]
-        nx = boxes[i + 1][0]
-        ax.add_patch(FancyArrowPatch((x + w + 0.006, y0 + h / 2),
-                                     (nx - 0.010, y0 + h / 2),
-                                     arrowstyle="-|>", mutation_scale=22,
-                                     linewidth=2.4, color=INK, zorder=4))
-    ax.set_title("What a network prior contributes: from a tumour input to a "
-                 "biological landing point", loc="left", fontsize=15,
-                 color=INK, pad=12)
-    caption(fig, "A navigation aid, not biological evidence: the prior only "
-            "reorders a candidate list (docs/protocol_network_to_experiment.md). "
-            "H2 (source-class invariance) is quantified but NOT closed "
-            "(p = 0.075). Sources: results/tables/results_stats.tsv, "
-            "c32_pathway_picks.tsv, gr9_cancer_type_summary.tsv, "
-            "c24_summary.tsv, c36_temporal_matrix.tsv, c38_h2_class_medians.tsv.")
-    return save(fig, "15_graphical_abstract.png")
-
-
 def _bh_fdr(pvals):
     """The Benjamini-Hochberg adjusted p-values: the FDR / multipletests correction over the family of exploratory tests."""
     p = np.asarray(pvals, dtype=float)
@@ -560,6 +119,460 @@ def _exploratory_correlations():
             "coverage_vs_margin": (rho3, q[2])}
 
 
+def fig01() -> str:
+    """The split-design comparison (reuse the released publication-grade
+    Figure 5, which already carries the full treatment)."""
+    src = ROOT / "figures/figure5_split_design.png"
+    import shutil
+    shutil.copy2(src, FIG / "01_split_design.png")
+    print("  ", "01_split_design.png (the released Figure 5)")
+    return str(src)
+
+
+def fig02() -> str:
+    labels = ["the prior", "degree", "the residual"]
+    vals = [0.5007, 0.4948, 0.5003]
+    colors = [VIOLET, BLUE, AQUA]
+    fig, ax = plt.subplots(figsize=(6.8, 4.29))
+    fig.subplots_adjust(bottom=0.22, top=0.86, left=0.14, right=0.97)
+    bars = ax.bar(labels, vals, 0.55, color=colors, zorder=3)
+    ax.axhline(0.5, color=GREY, lw=1.2, ls="--", zorder=2)
+    ax.set_ylim(0.45, 0.51)
+    ax.set_yticks([0.45, 0.47, 0.49, 0.50, 0.51])
+    ax.set_ylabel("the AUROC inside the candidate pool")
+    label_bars(ax, bars, fmt="{:.4f}", dy=0.0004)
+    ax.set_title("Inside the candidate pool, no score separates the "
+                 "essentials", loc="left", fontsize=14)
+    caption(fig, "DepMap: 1,361 cell lines; essential = CERES < -0.5 and "
+            "expressed; the AUROC for the essential genes inside the "
+            "held-out pool, the median over the 24 arms (each arm = one network x "
+            "one catalogue, 200 folds). "
+            "Source: results/tables/c24_depmap_gene_level.tsv.")
+    return save(fig, "02_functional.png")
+
+
+def fig03() -> str:
+    labels = ["the prior", "degree", "the mutation\nscore", "the prior +\nthe mutation score"]
+    whole = [0.7477, 0.6562, 0.8375, 0.8822]
+    minus = [0.6926, 0.5798, 0.5118, 0.6984]
+    x = np.arange(4)
+    fig, ax = plt.subplots(figsize=(6.8, 3.97))
+    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.13, right=0.97)
+    w = 0.36
+    b1 = ax.bar(x - w / 2, whole, w, color=BLUE, label="the whole test universe", zorder=3)
+    b2 = ax.bar(x + w / 2, minus, w, color=AQUA, label="without the IntOGen drivers", zorder=3)
+    ax.axhline(0.5, color=GREY, lw=1.2, ls="--", zorder=2)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels)
+    ax.set_ylim(0.35, 1.02)
+    ax.set_ylabel("the AUROC on the NCG label")
+    ax.legend(frameon=False, loc="upper left")
+    label_bars(ax, b1, fmt="{:.2f}", dy=0.02)
+    label_bars(ax, b2, fmt="{:.2f}", dy=0.02)
+    ax.set_title("The mutation score wins only because it shares the "
+                 "catalogue", loc="left",
+                 fontsize=13)
+    caption(fig, "the answer key is the NCG catalogue; the mutation evidence "
+            "is the IntOGen 2024 driver table; the median AUROC over the 6 "
+            "networks. Source: results/tables/c25_mutation_vs_network.tsv.")
+    return save(fig, "03_mutation_vs_network.png")
+
+
+def fig04() -> str:
+    s = pd.read_csv(T / "c26_label_permutation_summary.tsv", sep="\t")
+    s = s.sort_values("observed", ascending=True)
+    y = np.arange(len(s))
+    fig, ax = plt.subplots(figsize=(6.9, 4.97))
+    fig.subplots_adjust(bottom=0.22, top=0.86, left=0.11, right=0.97)
+    for i, (_, r) in enumerate(s.iterrows()):
+        c = VIOLET if r["empirical_p"] < 0.05 else GREY
+        ax.hlines(i, r["null_p2.5"], r["null_p97.5"], color=c, lw=2.0,
+                  alpha=0.8, zorder=2)
+        ax.plot(r["observed"], i, "o", ms=5, color=INK, mec="white", mew=0.6,
+                zorder=3)
+        if r["empirical_p"] >= 0.05:
+            # the arms the null cannot clear are named: they are the five
+            # arms of the newest catalogue
+            ax.text(0.152, i, f"{r['network']} / {r['label']}", va="center",
+                    ha="left", fontsize=9.5, color=GREY, zorder=4)
+    ax.axvline(0, color=GREY, lw=1.0, zorder=1)
+    ax.set_xlabel("the mean margin (delta-AUROC)")
+    ax.set_yticks([])
+    ax.set_ylabel("the 24 arms, ordered by the observed margin")
+    ax.set_xlim(-0.06, 0.205)
+    ax.set_title("The permutation null is centred on zero; 19 of 24 "
+                 "arms clear it", loc="left",
+                 fontsize=13)
+    caption(fig, "the label vector is permuted at the gene level and the whole "
+            "pipeline is re-run; 20 permutations per arm; the violet segments "
+            "are the arms whose observed margin exceeds the null's 95 % "
+            "interval; the five grey arms are named and are all the newest "
+            "catalogue (intogen_temporal_new), the label the pipeline has "
+            "seen the least. Source: results/tables/c26_label_permutation_summary.tsv.")
+    return save(fig, "04_permutation.png")
+
+
+def fig05() -> str:
+    s = pd.read_csv(T / "c27_rewiring_second_learner_summary.tsv", sep="\t")
+    z = s.sort_values("z_effect_size").z_effect_size.to_numpy()
+    fig, ax = plt.subplots(figsize=(6.8, 4.29))
+    fig.subplots_adjust(bottom=0.22, top=0.86, left=0.14, right=0.97)
+    ax.bar(np.arange(len(z)), z, color=BLUE, zorder=3)
+    ax.axhline(0, color=GREY, lw=1.0, zorder=2)
+    ax.set_xlabel("the 24 arms, ordered by the z-score")
+    ax.set_ylabel("the effect-size z against the rewired null")
+    ax.set_ylim(0, 24)
+    ax.set_title("Rewiring the network destroys the margin too "
+                 "(24 of 24 arms)", loc="left",
+                 fontsize=13)
+    caption(fig, "6 networks x 4 labels x every rewiring; the proximity "
+            "learner; 20 folds per arm; the effect-size z = (the observed "
+            "minus the null mean) / the null SD. Source: "
+            "results/tables/c27_rewiring_second_learner_summary.tsv.")
+    return save(fig, "05_rewiring.png")
+
+
+def fig06() -> str:
+    labels = ["betweenness", "the 1-hop seed\ncount", "the 2-hop seed\ncount",
+              "the RWR prior"]
+    vals = [-0.0098, 0.0732, 0.0584, 0.0809]
+    colors = [GREY, BLUE, AQUA, VIOLET]
+    fig, ax = plt.subplots(figsize=(6.8, 4.29))
+    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
+    bars = ax.bar(labels, vals, 0.55, color=colors, zorder=3)
+    ax.axhline(0, color=GREY, lw=1.0, zorder=2)
+    ax.set_ylabel("the median margin against degree")
+    ax.set_ylim(-0.04, 0.12)
+    label_bars(ax, bars, fmt="{:.3f}", dy=0.002)
+    ax.set_title("Not every topology-aware score beats degree", loc="left", fontsize=13)
+    caption(fig, "the same folds, test genes and degree baseline as the "
+            "primary endpoint; the betweenness is a path-based centrality. "
+            "Source: results/tables/c28_topology_suite_summary.tsv.")
+    return save(fig, "06_topology.png")
+
+
+def fig07() -> str:
+    d = pd.read_csv(T / "c30_depmap_essential_label.tsv", sep="\t")
+    d["net"] = d.network.map({"funmap": "funmap", "intact": "intact",
+                               "reactome": "reactome", "rna_coexp": "rna",
+                               "string_full700": "str-full",
+                               "string_phys700": "str-phys"})
+    fig, ax = plt.subplots(figsize=(6.8, 4.17))
+    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
+    for pct, c in [(1, GREY), (5, AQUA), (10, BLUE), (20, VIOLET)]:
+        sub = d[d.interval_pct == pct]
+        ax.plot(sub.net, sub.mean_delta_auroc, "o-", ms=5.5, color=c, lw=2.0,
+                label=f"essential in at least {pct} % of the cell lines")
+    ax.axhline(0, color=GREY, lw=1.0, zorder=2)
+    ax.set_ylabel("the mean margin against degree")
+    ax.set_ylim(-0.02, 0.40)
+    ax.legend(frameon=False, loc="upper left")
+    ax.set_title("On a functional answer key the margin is positive but "
+                 "H1 fails", loc="left",
+                 fontsize=13)
+    caption(fig, "the DepMap essential genes as a fifth label, at four "
+            "intervals; the whole protocol re-run; 24 of 24 arms positive. "
+            "Source: results/tables/c30_depmap_essential_label.tsv.")
+    return save(fig, "07_depmap.png")
+
+
+def fig08() -> str:
+    o = pd.read_csv(T / "c31_cross_method_overlap.tsv", sep="\t")
+    piv = o.pivot_table(index="scorer_a", columns="scorer_b", values="jaccard",
+                         aggfunc="mean")
+    order = list(piv.index)
+    M = piv.reindex(index=order, columns=order).to_numpy()
+    names = {"the RWR prior": "RWR", "degree": "degree",
+             "betweenness": "between.", "the 1-hop seed count": "1-hop",
+             "the 2-hop seed count": "2-hop",
+             "the proximity learner": "proxim."}
+    short = [names.get(k, k) for k in order]
+    fig, ax = plt.subplots(figsize=(6.8, 5.51))
+    fig.subplots_adjust(bottom=0.20, top=0.90, left=0.20, right=0.95)
+    M = np.where(np.isnan(M), M.T, M)   # the pairs are stored once
+    np.fill_diagonal(M, 1.0)
+    im = ax.imshow(M, cmap="Blues", vmin=0, vmax=1.0)
+    ax.set_xticks(range(len(order)))
+    ax.set_xticklabels(short, rotation=45, ha="right", fontsize=10)
+    ax.set_yticks(range(len(order)))
+    ax.set_yticklabels(short, fontsize=10)
+    for i in range(len(order)):
+        for j in range(len(order)):
+            v = M[i, j]
+            if np.isfinite(v) and i != j:
+                ax.text(j, i, f"{v:.2f}", ha="center", va="center",
+                        fontsize=10.0, color="white" if v > 0.62 else INK)
+    cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+    cb.set_label("the Jaccard overlap")
+    ax.set_title("The methods pick largely different candidates", loc="left",
+                 fontsize=13)
+    caption(fig, "the Jaccard overlap of the top-100 picks, the mean over the "
+            "folds; all six methods share only 3.1 genes. Source: "
+            "results/tables/c31_cross_method_overlap.tsv.")
+    return save(fig, "08_complementarity.png")
+
+
+def fig09() -> str:
+    p = pd.read_csv(T / "c32_pathway_picks.tsv", sep="\t")
+    pm = pd.read_csv(T / "c32_pathway_permutation.tsv", sep="\t")
+    a = p.groupby("scorer").n_driver_pathways_hit.mean()
+    rb = pm.n_driver_pathways_hit.mean()
+    labels = ["the prior", "degree", "a random\npick"]
+    vals = [a.get("the prior", 0), a.get("degree", 0), rb]
+    fig, ax = plt.subplots(figsize=(6.8, 4.8))
+    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
+    bars = ax.bar(labels, vals, 0.55, color=[VIOLET, BLUE, GREY], zorder=3)
+    ax.set_ylabel("the driver-pathway hits")
+    ax.set_ylim(0, 120)
+    label_bars(ax, bars, fmt="{:.0f}", dy=2)
+    ax.set_title("The prior's candidates point at the drivers' pathways",
+                 loc="left", fontsize=13)
+    caption(fig, "the pathways enriched among the top-100 picks and among the "
+            "drivers; the mean over the arms. Source: "
+            "results/tables/c32_pathway_picks.tsv and c32_pathway_permutation.tsv.")
+    return save(fig, "09_pathway.png")
+
+
+def fig10() -> str:
+    r = pd.read_csv(T / "c33_residual_decomposition.tsv", sep="\t")
+    arm = r.groupby("scorer").auroc.median()
+    labels = ["the prior", "degree", "the publication\ncount",
+              "the prior, both\nremoved"]
+    vals = [arm.get("the prior", 0), arm.get("the degree", 0),
+            arm.get("the publication count", 0),
+            arm.get("the prior, the degree and the publication count removed", 0)]
+    colors = [VIOLET, BLUE, YELLOW, AQUA]
+    fig, ax = plt.subplots(figsize=(6.8, 4.17))
+    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
+    bars = ax.bar(labels, vals, 0.55, color=colors, zorder=3)
+    ax.axhline(0.5, color=GREY, lw=1.2, ls="--", zorder=2)
+    ax.set_ylim(0.40, 0.90)
+    ax.set_ylabel("the median AUROC")
+    label_bars(ax, bars, fmt="{:.3f}", dy=0.008)
+    ax.set_title("Publication count is the strongest predictor; the "
+                 "network adds little", loc="left", fontsize=13)
+    caption(fig, "the residual of the prior's score after regressing out the "
+            "degree and the publication count; the median over the 24 arms. "
+            "Source: results/tables/c33_residual_decomposition.tsv.")
+    return save(fig, "10_decomposition.png")
+
+
+def fig11() -> str:
+    labels = ["a real\nGraphSAGE", "the Node2Vec\narm", "the RWR prior"]
+    vals = [0.0049, 0.0283, 0.0809]
+    colors = [BLUE, AQUA, VIOLET]
+    fig, ax = plt.subplots(figsize=(6.8, 4.66))
+    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
+    bars = ax.bar(labels, vals, 0.55, color=colors, zorder=3)
+    ax.axhline(0, color=GREY, lw=1.0, zorder=2)
+    ax.set_ylabel("the median margin against degree")
+    ax.set_ylim(0, 0.11)
+    label_bars(ax, bars, fmt="{:.3f}", dy=0.002)
+    ax.set_title("A real GraphSAGE does not rescue the GNN arm", loc="left", fontsize=13)
+    caption(fig, "the GraphSAGE is self-supervised (link prediction), two "
+            "layers, mean aggregation; the same readout rule as the Node2Vec "
+            "arm. Source: results/tables/c35_graphsage_summary.tsv and "
+            "gnn_courtesy_arm.tsv.")
+    return save(fig, "11_graphsage.png")
+
+
+def fig12() -> str:
+    s = pd.read_csv(T / "c36_temporal_summary.tsv", sep="\t")
+    s["train"] = s.train.astype(str)
+    s["test"] = s.test.astype(str)
+    pairs = [("2019", "2020"), ("2023", "2024"), ("2020", "2023"),
+             ("2019", "2023"), ("2019", "2024"), ("2020", "2024")]
+    gaps = {"2019->2020": 0.22, "2023->2024": 1.30, "2020->2023": 3.33,
+            "2019->2023": 3.55, "2019->2024": 4.86, "2020->2024": 4.64}
+    xs, ys = [], []
+    for a, b in pairs:
+        sub = s[(s.train == a) & (s.test == b)]
+        xs.append(gaps[f"{a}->{b}"])
+        ys.append(sub.delta.median())
+    fig, ax = plt.subplots(figsize=(6.8, 4.27))
+    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
+    ax.plot(xs, ys, "o-", color=VIOLET, ms=6.5, lw=2.2, zorder=3)
+    ax.axhline(0, color=GREY, lw=1.0, zorder=2)
+    for x, y in zip(xs, ys):
+        ax.text(x, y + 0.006, f"{y:.3f}", ha="center", va="bottom",
+                fontsize=11, color=INK)
+    ax.set_xlabel("the gap between the seed year and the test year (years)")
+    ax.set_ylabel("the median margin")
+    ax.set_ylim(0.0, 0.12)
+    ax.set_title("The network's margin decays with catalogue age, but stays "
+                 "positive", loc="left", fontsize=13)
+    caption(fig, "the four-generation IntOGen chain (2019-11-12 to "
+            "2024-09-20); the seeds are the train-year drivers, the test "
+            "positives are the newly curated genes; 35 of 36 cells positive. "
+            "Source: results/tables/c36_temporal_summary.tsv.")
+    return save(fig, "12_temporal.png")
+
+
+def fig13() -> str:
+    c = pd.read_csv(T / "c38_h2_class_medians.tsv", sep="\t")
+    c = c[c.panel == "the extended panel"].set_index("provenance")
+    # The TSV rows are in alphabetical provenance order (curated-literature,
+    # protein, rna) while the bars follow the semantic order used in the deck.
+    # Bind label / provenance / colour together and index by provenance, never
+    # by row position.
+    spec = [
+        ("protein-derived",    "protein",            BLUE),
+        ("RNA-derived",        "rna",                AQUA),
+        ("curated-literature", "curated-literature", GREY),
+    ]
+    if len(c) != len(spec) or set(c.index) != {s[1] for s in spec}:
+        raise ValueError(
+            "c38_h2_class_medians.tsv: the extended panel's provenance rows "
+            "changed; re-check the class mapping before drawing 13_h2.png")
+    labels = [s[0] for s in spec]
+    vals = [c.loc[s[1], "the median residual"] for s in spec]
+    colors = [s[2] for s in spec]
+    fig, ax = plt.subplots(figsize=(6.8, 4.41))
+    fig.subplots_adjust(bottom=0.26, top=0.86, left=0.16, right=0.97)
+    bars = ax.bar(labels, vals, 0.5, color=colors, zorder=3)
+    ax.axhline(0, color=GREY, lw=1.0, zorder=2)
+    ax.set_ylabel("the median adjusted margin")
+    ax.set_ylim(-0.05, 0.05)
+    label_bars(ax, bars, fmt="{:.3f}", dy=0.0015)
+    ax.set_title("The class effect survives the size adjustment, but is "
+                 "not significant", loc="left", fontsize=13)
+    caption(fig, "eleven networks, four per class; the margin regressed on the "
+            "network's size and coverage, the class effect tested on the "
+            "residuals. Source: results/tables/c38_h2_class_medians.tsv.")
+    return save(fig, "13_h2.png")
+
+
+def fig14() -> str:
+    """B10 -- a gene-level case: one driver, six molecular maps.
+
+    The same well-known driver gene is ranked very differently depending on
+    which network is used.  This turns the abstract +0.08 margin into a
+    concrete biological object (named genes on named maps), which is what
+    the 12/2 discussion asked for.  Purely descriptive: rank_mean is a
+    percentile rank, not an AUROC.
+    """
+    d = pd.read_csv(T / "stability_per_gene.tsv", sep="\t")
+    d = d[d.label == "intogen2024"]
+    nets = ["funmap", "rna_coexp", "string_phys700", "intact",
+            "string_full700", "reactome"]
+    genes = ["PIK3CA", "ERBB2", "PTEN", "BRCA1"]
+    M = np.full((len(genes), len(nets)), np.nan)
+    for i, g in enumerate(genes):
+        s = d[d.gene == g].set_index("network").rank_mean
+        for j, n in enumerate(nets):
+            M[i, j] = s.get(n, np.nan)
+    fig, ax = plt.subplots(figsize=(7.4, 3.94))
+    fig.subplots_adjust(bottom=0.27, top=0.85, left=0.13, right=0.97)
+    # small rank_mean = near the top of the list; use a reversed map so
+    # dark = a good rank, and cap at 0.85 so the outlier stays readable
+    im = ax.imshow(M, cmap="YlGnBu_r", vmin=0.0, vmax=0.85, aspect="auto")
+    ax.set_xticks(range(len(nets)))
+    ax.set_xticklabels(nets, rotation=18, ha="right", fontsize=10)
+    ax.set_yticks(range(len(genes)))
+    ax.set_yticklabels(genes, fontsize=12)
+    for i in range(len(genes)):
+        for j in range(len(nets)):
+            v = M[i, j]
+            ax.text(j, i, "n/a" if np.isnan(v) else f"{v:.3f}",
+                    ha="center", va="center", fontsize=10,
+                    color="white" if (not np.isnan(v) and v < 0.10) else INK)
+    cb = fig.colorbar(im, ax=ax, fraction=0.028, pad=0.02, shrink=0.85)
+    cb.set_label("mean percentile rank (smaller = closer to the top)",
+                 fontsize=9.5)
+    cb.ax.tick_params(labelsize=9)
+    ax.set_title("One driver gene, six molecular maps: the same PIK3CA "
+                 "ranks 0.81 vs 0.002", loc="left", fontsize=13)
+    caption(fig, "Descriptive case, not an endpoint. rank_mean = the mean "
+            "percentile rank of a gene across 40 repeats (SMALLER is nearer "
+            "the top of the prioritised list); it is not an AUROC. Four "
+            "well-known drivers with complete coverage on all six networks, "
+            "IntOGen 2024 label. Source: results/tables/stability_per_gene.tsv.")
+    return save(fig, "14_gene_case.png")
+
+
+def fig15() -> str:
+    """The graphical abstract of the paper: the whole story on one page."""
+    fig = plt.figure(figsize=(6.5, 8.2))
+    ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+
+    ax.text(0.03, 0.935,
+            "A network-topology prior does carry signal over the hub "
+            "baseline -- but it re-orders the hub list rather than finding "
+            "new genes,",
+            fontsize=11.4, color=INK, va="center")
+    ax.text(0.03, 0.905,
+            "it is robust to perturbing both the seeds and the map, it lands "
+            "on the ERBB2-RAS-MAPK axis where the catalogue's drivers live, "
+            "and the catalogues are one curation dimension.",
+            fontsize=11.4, color=INK, va="center")
+
+    rows = [
+        ("THE INPUT", BLUE,
+         ["6 molecular maps: funmap (CPTAC proteome), RNA co-expression, "
+          "STRING x2, IntAct, Reactome",
+          "4 curated catalogues: IntOGen 2024 (633), OT all and OT no-lit "
+          "(600), OT 2020-2024 new (152)"]),
+        ("THE MEASUREMENT", VIOLET,
+         ["seeds = the training-fold drivers; RWR locked at alpha = 0.5; "
+          "5 x 40 folds, seed 20260926",
+          "the endpoint dAUROC = AUROC(RWR) - AUROC(degree): median "
+          "+0.0809, 23 of 24 arms positive, 20 of 24 intervals "
+          "clear 0"]),
+        ("THE CONTROLS", ORANGE,
+         ["7 leakage layers: degree-matched nulls, degree-preserving "
+          "rewiring, label permutation, the publication count, a second "
+          "learner, a real GraphSAGE",
+          "perturbation: half the seeds costs 12 % of the margin; deleting "
+          "the hubs does not break it"]),
+        ("THE LANDING", GREEN,
+         ["the candidates land on the pathways where the drivers live: "
+          "the ERBB2-RAS-MAPK axis (EGFR 0.002, GRB2 0.002, KRAS "
+          "0.011, BRAF 0.033)",
+          "97.4 driver pathways hit against 63.7 for the hub baseline; 16 "
+          "of 24 arms put four or more of these genes in the top 1 %"]),
+        ("THE LIMITS", RED,
+         ["the functional layer has no resolution (every score sits at "
+          "0.5); the catalogues are one dimension (97.8 -> 97.9 %); "
+          "no new driver genes come out",
+          "the mutation-first methods do not recover the catalogue"]),
+    ]
+    y = 0.855
+    for title, col, lines in rows:
+        ax.add_patch(plt.Rectangle((0.03, y - 0.088), 0.94, 0.088,
+                                   facecolor="white", edgecolor=col,
+                                   linewidth=1.3, zorder=3))
+        ax.add_patch(plt.Rectangle((0.03, y - 0.088), 0.185, 0.088,
+                                   facecolor=col, alpha=0.15, edgecolor="none",
+                                   zorder=3))
+        ax.text(0.122, y - 0.044, title, ha="center", va="center",
+                fontsize=9.2, fontweight="bold", color=col, zorder=4)
+        for k, line in enumerate(lines):
+            ax.text(0.235, y - 0.024 - k * 0.040, "- " + line, ha="left",
+                    va="center", fontsize=9.2, color=INK, zorder=4)
+        y -= 0.100
+
+    ax.text(0.03, 0.300,
+            "The measurement is the contribution: a leakage-controlled ruler "
+            "for how much of a cancer-driver list is topology, with the "
+            "positives and the negatives stated up front.",
+            fontsize=10.4, color=INK, va="center")
+    ax.text(0.03, 0.262,
+            "The claim is deliberately narrow: the network prior helps a "
+            "little, we can say by how much, and we can say what it does "
+            "not do.",
+            fontsize=10.4, color=MUTED, va="center")
+
+    fig.suptitle("What a network prior contributes to driver prioritisation",
+                 x=0.03, ha="left", fontsize=13.5, color=INK, y=0.995)
+    caption(fig, "The sources: results/tables/results_stats.tsv, "
+            "c26_label_permutation_summary.tsv, c32_pathway_picks.tsv, "
+            "c24_summary.tsv, item18_cgc_label_difficulty_coefs.tsv.")
+    return save(fig, "15_graphical_abstract.png")
+
+
 def fig16() -> str:
     """The perturbation panel: what happens to the margin when the seeds go.
 
@@ -587,7 +600,7 @@ def fig16() -> str:
     loss = arm.groupby("seed_fraction").rel_loss.median().reindex(fracs)
     half = arm[arm.seed_fraction == 0.5].copy()
 
-    fig = plt.figure(figsize=(9.6, 8.3))
+    fig = plt.figure(figsize=(7.4, 6.4))
     gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.12])
     gs.update(left=0.095, right=0.975, top=0.90, bottom=0.215,
               hspace=0.40, wspace=0.30)
@@ -651,8 +664,8 @@ def fig16() -> str:
             transform=ax.transAxes, fontsize=10, color=INK, va="bottom",
             ha="center")
 
-    fig.suptitle("Perturbing the input: halving the seeds costs a median of "
-                 "12 % of the margin", x=0.095, ha="left", fontsize=15,
+    fig.suptitle("Perturbing the input: halving the seeds costs 12 % "
+                 "of the margin", x=0.095, ha="left", fontsize=15,
                  color=INK, y=0.975)
     caption(fig, "Control 14: every arm re-run with 100 / 90 / 70 / 50 % of its "
             "training-fold seeds (a fresh random subsample per fold), the same "
@@ -684,7 +697,7 @@ def fig17() -> str:
     names = ["the prior", "degree", "a random pick"]
     key = ["prior", "degree", "random"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.9),
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.78),
                              gridspec_kw={"width_ratios": [1.0, 1.15]})
     fig.subplots_adjust(bottom=0.23, top=0.80, left=0.085, right=0.985,
                         wspace=0.26)
@@ -734,8 +747,8 @@ def fig17() -> str:
     ax.legend(frameon=True, facecolor="white", edgecolor="none",
               framealpha=0.9, loc="lower right", fontsize=9.5, ncol=2)
 
-    fig.suptitle("Positive controls: the pipeline returns what is already "
-                 "known", x=0.055, ha="left", fontsize=15, color=INK, y=0.965)
+    fig.suptitle("Positive controls: the pipeline returns what is "
+                 "already known", x=0.055, ha="left", fontsize=15, color=INK, y=0.965)
     caption(fig, "Panel A: the released DepMap three-way table at K = 30 "
             "(the median over the 24 arms of the share of cell lines with "
             "p < 0.05). Panel B: the pre-registered margin against the number "
@@ -821,7 +834,7 @@ def fig18() -> str:
     """The pathway level as a bubble plot: which pathways, which scorer."""
     info, grp, den = _pathway_group_data()
     top = grp.head(12).sort_values("prior")
-    fig, ax = plt.subplots(figsize=(9.4, 6.6))
+    fig, ax = plt.subplots(figsize=(7.4, 5.2))
     fig.subplots_adjust(bottom=0.30, top=0.86, left=0.315, right=0.985)
     seq = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95",
            "#104281"]
@@ -861,8 +874,8 @@ def fig18() -> str:
               loc="upper center", bbox_to_anchor=(0.5, -0.155), frameon=False,
               fontsize=9.5, title_fontsize=9.5, ncol=3, handletextpad=0.6,
               columnspacing=1.6)
-    fig.suptitle("The prior's candidates land on the ERBB2 / RAS / MAPK "
-                 "pathways where the drivers are", x=0.012, ha="left",
+    fig.suptitle("The candidates land on the ERBB2 / RAS / MAPK "
+                 "pathways", x=0.012, ha="left",
                  fontsize=14, color=INK, y=0.975)
     caption(fig, "The bubble area is the share of the 100 (repeat, fold) "
             "pairs in which that pathway comes out enriched (p < 0.05, "
@@ -911,7 +924,7 @@ def fig19() -> str:
     common = [d for d, c in sorted(score.items(), key=lambda kv: (-kv[1], kv[0]))
               if c >= 2][:9]
 
-    fig, ax = plt.subplots(figsize=(9.4, 6.2))
+    fig, ax = plt.subplots(figsize=(7.4, 4.88))
     fig.subplots_adjust(bottom=0.185, top=0.86, left=0.02, right=0.98)
     seq = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95",
            "#104281"]
@@ -951,8 +964,8 @@ def fig19() -> str:
     ax.set_xlim(-2.45, 2.25)
     ax.set_ylim(-1.35, 1.40)
     ax.axis("off")
-    fig.suptitle("The prior's candidates land on the pathways the drivers "
-                 "are built from", x=0.012, ha="left", fontsize=14, color=INK,
+    fig.suptitle("The candidates land on the pathways the drivers are "
+                 "built from", x=0.012, ha="left", fontsize=14, color=INK,
                  y=0.975)
     caption(fig, "Left: the six Reactome parent pathways of the pathways the "
             "prior's top-100 picks enrich most often (the node area is that "
@@ -976,7 +989,7 @@ def fig20() -> str:
             for k in known]
     order = np.argsort(vals)[::-1]
 
-    fig, axes = plt.subplots(1, 2, figsize=(9.8, 5.6),
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 4.23),
                              gridspec_kw={"width_ratios": [1.0, 1.0]})
     fig.subplots_adjust(bottom=0.26, top=0.80, left=0.085, right=0.985,
                         wspace=0.52)
@@ -1021,8 +1034,8 @@ def fig20() -> str:
             transform=ax.transAxes, fontsize=9.5, color=INK, va="top",
             ha="center")
 
-    fig.suptitle("Gene by gene: the network re-orders the hub list, it does "
-                 "not add new genes", x=0.012, ha="left", fontsize=14,
+    fig.suptitle("Gene by gene: the network re-orders the hubs, it adds "
+                 "no new genes", x=0.012, ha="left", fontsize=14,
                  color=INK, y=0.965)
     caption(fig, "Panel A: the share of the arms in which each well-known "
             "driver is in the prior's top 1 % (a positive control: the "
@@ -1043,7 +1056,7 @@ def fig21() -> str:
            "hub 10 %": "the top 10 %\ndegree nodes"}
     x = np.arange(len(order))
 
-    fig, axes = plt.subplots(1, 2, figsize=(9.8, 5.0),
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.78),
                              gridspec_kw={"width_ratios": [1.0, 1.0]})
     fig.subplots_adjust(bottom=0.235, top=0.80, left=0.075, right=0.985,
                         wspace=0.28)
@@ -1127,7 +1140,7 @@ def fig22() -> str:
               "cgc_tier1": "CGC tier 1", "ncg_known": "NCG known"}
     M = jac_c.reindex(index=order, columns=order)
 
-    fig, axes = plt.subplots(1, 2, figsize=(10.4, 5.2),
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.7),
                              gridspec_kw={"width_ratios": [1.0, 1.05]})
     fig.subplots_adjust(bottom=0.235, top=0.845, left=0.175, right=0.985,
                         wspace=0.34)
@@ -1137,13 +1150,13 @@ def fig22() -> str:
     for i in range(len(order)):
         for j in range(len(order)):
             v = M.values[i, j]
-            ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=9.2,
+            ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=9.5,
                     color="white" if v > 0.55 else INK)
     ax.set_xticks(range(len(order)))
     ax.set_xticklabels([labels[k] for k in order], rotation=30, ha="right",
-                        fontsize=9.4)
+                        fontsize=9.5)
     ax.set_yticks(range(len(order)))
-    ax.set_yticklabels([labels[k] for k in order], fontsize=9.4)
+    ax.set_yticklabels([labels[k] for k in order], fontsize=9.5)
     cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02, shrink=0.88)
     cb.set_label("the Jaccard overlap", fontsize=9.5)
     cb.ax.tick_params(labelsize=8.5)
@@ -1180,11 +1193,11 @@ def fig22() -> str:
     ax.set_yticklabels(names, fontsize=9.6)
     ax.set_xlim(0, 118)
     ax.set_xlabel("the share of the between-arm spread (%)")
-    ax.legend(frameon=False, loc="lower right", fontsize=9.4)
+    ax.legend(frameon=False, loc="lower right", fontsize=9.5)
     ax.set_title("B. One axis, not five votes", loc="left", fontsize=12.5)
 
-    fig.suptitle("Adding a catalogue curated by a different mechanism leaves "
-                 "the label factor where it was", x=0.012, ha="left",
+    fig.suptitle("A catalogue from another mechanism leaves the label "
+                 "factor alone", x=0.012, ha="left",
                  fontsize=14, color=INK, y=0.965)
     caption(fig, "Panel A: the Jaccard overlap of the catalogues; the CGC tier 1 "
             "set overlaps the four canonical catalogues at most 0.47, below the "
@@ -1207,7 +1220,7 @@ def fig23() -> str:
     reg = summ.iloc[0]
     cols = {"protein": BLUE, "rna": AQUA, "curated-literature": GREY}
 
-    fig, axes = plt.subplots(1, 2, figsize=(9.8, 4.9),
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.7),
                              gridspec_kw={"width_ratios": [1.1, 1.0]})
     fig.subplots_adjust(bottom=0.235, top=0.80, left=0.075, right=0.985,
                         wspace=0.26)
@@ -1223,7 +1236,7 @@ def fig23() -> str:
                    edgecolor="white", linewidth=0.9, label=cls, zorder=3)
     for r in obs.itertuples():
         ax.annotate(r.network, (r.fitted_size_coverage, r.margin),
-                    textcoords="offset points", xytext=(7, -3), fontsize=8.4,
+                    textcoords="offset points", xytext=(7, -3), fontsize=9.5,
                     color=MUTED, zorder=4)
     ax.set_xlim(lim)
     ax.set_ylim(lim)
@@ -1245,8 +1258,8 @@ def fig23() -> str:
     ax.set_title("B. The null: the class labels shuffled", loc="left",
                  fontsize=12.5)
 
-    fig.suptitle("H2, tested once with the test frozen in advance: no class "
-                 "effect is detectable", x=0.012, ha="left", fontsize=14,
+    fig.suptitle("H2, tested once with the test frozen in advance: no "
+                 "class effect", x=0.012, ha="left", fontsize=14,
                  color=INK, y=0.965)
     caption(fig, "Panel A: each network's observed median margin against what "
             "its size and coverage predict; the colours are the frozen "
@@ -1271,7 +1284,7 @@ def fig24() -> str:
              "ot_all": "OT all", "ot_nolit": "OT no-lit"}
     cols = [BLUE, AQUA, YELLOW, MAGENTA]
 
-    fig, axes = plt.subplots(1, 2, figsize=(10.6, 5.0),
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.58),
                              gridspec_kw={"width_ratios": [1.45, 1.0]})
     fig.subplots_adjust(bottom=0.235, top=0.80, left=0.075, right=0.985,
                         wspace=0.26)
@@ -1290,7 +1303,7 @@ def fig24() -> str:
     ax.set_ylabel("the NetMix2 AUROC minus the degree AUROC")
     ax.set_title("A. The mutation-first score against the hub baseline",
                  loc="left", fontsize=12.5)
-    ax.legend(frameon=False, fontsize=9, ncol=2, loc="lower left")
+    ax.legend(frameon=False, fontsize=9.5, ncol=2, loc="lower left")
 
     ax = axes[1]
     med = (d.groupby("network").delta_auroc.median()
@@ -1315,8 +1328,8 @@ def fig24() -> str:
             transform=ax.transAxes, fontsize=9.6, color=INK, va="top",
             ha="center")
 
-    fig.suptitle("NetMix2 without a licence: above the hub baseline on the "
-                 "proximity maps, below it on the curated ones",
+    fig.suptitle("NetMix2 without a licence: above the hubs on the "
+                 "proximity maps",
                  x=0.012, ha="left", fontsize=14, color=INK, y=0.965)
     caption(fig, "The NetMix2 subnetwork program, re-implemented as a MILP "
             "(McCormick envelopes) and solved with HiGHS, so no commercial "
@@ -1359,114 +1372,106 @@ def _flow_arrow(ax, x0, x1, y, colour=INK):
 
 
 def fig25() -> str:
-    """Figure 1 of the paper: the study design."""
-    fig = plt.figure(figsize=(11.6, 6.8))
+    """Figure 1 of the paper: the study design (a full-page figure)."""
+    fig = plt.figure(figsize=(6.5, 8.2))
     ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
 
-    ax.text(0.012, 0.905, "The scientific question", fontsize=11.0,
+    ax.text(0.03, 0.945, "The scientific question", fontsize=10.5,
             fontweight="bold", color=VIOLET, va="center")
-    ax.text(0.012, 0.862,
+    ax.text(0.03, 0.916,
             "How much of a cancer-driver prioritisation list comes from the "
             "network's topology,",
-            fontsize=12.8, color=INK, va="center")
-    ax.text(0.012, 0.822,
+            fontsize=11.6, color=INK, va="center")
+    ax.text(0.03, 0.888,
             "once the hub effect and the literature attention are taken out?",
-            fontsize=12.8, color=INK, va="center")
-    ax.text(0.012, 0.790,
+            fontsize=11.6, color=INK, va="center")
+    ax.text(0.03, 0.858,
             "The answer has to be a measurement, not an opinion: the same 24 "
-            "arms, the same folds, the same endpoint, and the leakage controls "
-            "that make the comparison fair.",
-            fontsize=10.4, color=MUTED, va="center")
+            "arms, the same folds, the same endpoint, and the leakage "
+            "controls that make the comparison fair.",
+            fontsize=9.6, color=MUTED, va="center")
 
-    y, h, w = 0.255, 0.500, 0.171
-    xs = [0.012, 0.207, 0.402, 0.597, 0.792]
-    _flow_box(ax, xs[0], y, w, h, "THE INPUTS", [
-        "6 molecular maps",
-        "funmap, RNA co-expression,",
-        "STRING x2, IntAct, Reactome",
-        "",
-        "4 curated catalogues",
-        "IntOGen 2024 (633 genes)",
-        "OT all / OT no-lit (600)",
-        "OT 2020-2024 new (152)"], BLUE)
-    _flow_box(ax, xs[1], y, w, h, "THE LEARNER", [
-        "RWR, locked at alpha = 0.5",
-        "seeds = the training-fold",
-        "drivers; they never enter",
-        "the test set",
-        "",
-        "5 x 40 folds, seed 20260926",
-        "one ranking of every gene,",
-        "in every map"], VIOLET)
-    _flow_box(ax, xs[2], y, w, h, "THE ENDPOINT", [
-        "dAUROC = AUROC(RWR)",
-        "        - AUROC(degree)",
-        "the pre-registered primary",
-        "",
-        "median +0.0809",
-        "23 of 24 arms positive",
-        "20 of 24 intervals clear 0"], AQUA)
-    _flow_box(ax, xs[3], y, w, h, "THE CONTROLS", [
-        "7 layers, pre-registered",
-        "degree-matched nulls",
-        "degree-preserving rewiring",
-        "label permutation",
-        "the publication count",
-        "a second learner",
-        "a real GraphSAGE"], ORANGE)
-    _flow_box(ax, xs[4], y, w, h, "THE LANDING", [
-        "the biology: the candidates",
-        "land on the ERBB2-RAS-MAPK",
-        "pathways, where the",
-        "catalogue's drivers live",
-        "",
-        "97.4 driver pathways hit,",
-        "vs 63.7 for the hub",
-        "baseline"], GREEN)
-    for k in range(4):
-        _flow_arrow(ax, xs[k] + w + 0.003, xs[k + 1] - 0.005, y + h / 2)
+    # the flow: five full-width rows, each a step
+    steps = [
+        ("THE INPUTS", BLUE,
+         ["6 molecular maps: funmap (CPTAC proteome), RNA co-expression, "
+          "STRING physical and full, IntAct, Reactome",
+          "4 curated catalogues: IntOGen 2024 (633 genes), OT all and OT "
+          "no-lit (600 each), OT 2020-2024 new (152)"]),
+        ("THE LEARNER", VIOLET,
+         ["RWR locked at alpha = 0.5; the seeds are the training-fold "
+          "drivers and never enter the test set",
+          "5 x 40 folds, seed 20260926: one ranking of every gene in every map"]),
+        ("THE ENDPOINT", AQUA,
+         ["dAUROC = AUROC(RWR) - AUROC(degree), the pre-registered primary "
+          "endpoint",
+          "median +0.0809, 23 of 24 arms positive, 20 of 24 intervals "
+          "clear 0"]),
+        ("THE CONTROLS", ORANGE,
+         ["7 leakage layers: degree-matched nulls, rewiring, label "
+          "permutation, the publication count, a second learner, "
+          "a real GraphSAGE",
+          "perturbation: half the seeds costs 12 % of the margin; deleting "
+          "the hubs does not break it"]),
+        ("THE LANDING", GREEN,
+         ["the candidates land on the pathways where the drivers live: the "
+          "ERBB2-RAS-MAPK axis",
+          "97.4 driver pathways hit, against 63.7 for the hub baseline; "
+          "16 of 24 arms put four or more of these genes in the top 1 %"]),
+    ]
+    y = 0.822
+    for title, col, lines in steps:
+        ax.add_patch(plt.Rectangle((0.03, y - 0.088), 0.94, 0.088,
+                                   facecolor="white", edgecolor=col,
+                                   linewidth=1.3, zorder=3))
+        ax.add_patch(plt.Rectangle((0.03, y - 0.088), 0.185, 0.088,
+                                   facecolor=col, alpha=0.15, edgecolor="none",
+                                   zorder=3))
+        ax.text(0.122, y - 0.044, title, ha="center", va="center",
+                fontsize=10.0, fontweight="bold", color=col, zorder=4)
+        for k, line in enumerate(lines):
+            ax.text(0.235, y - 0.024 - k * 0.040, "- " + line, ha="left",
+                    va="center", fontsize=9.4, color=INK, zorder=4)
+        y -= 0.098
 
-    ax.text(0.012, 0.213, "What the measurements cannot say", fontsize=11.0,
+    ax.text(0.03, 0.272, "What the measurements cannot say", fontsize=10.5,
             fontweight="bold", color=RED, va="center")
     rows = [
         ("the functional layer cannot arbitrate",
-         "inside the candidate pool every score sits at 0.5 (prior 0.5008, "
-         "degree 0.4948); the published degree-69.2 % reading is a stratum "
-         "effect"),
+         "inside the candidate pool every score sits at 0.5 (the prior "
+         "0.5008, the degree 0.4948), and the published degree-69.2 % "
+         "reading is a stratum effect"),
         ("the catalogues are one curation dimension",
-         "a fifth catalogue of a different mechanism (the CGC census) leaves "
-         "the label factor where it was: 97.8 % -> 97.9 %"),
+         "a fifth catalogue of a different mechanism (the CGC census) "
+         "leaves the label factor where it was: 97.8 % -> 97.9 %"),
         ("no new driver genes come out",
-         "the increment is a re-ordering of the hub list; the genes the prior "
+         "the increment re-orders the hub list; the genes the prior "
          "promotes are the genes the hubs already name"),
     ]
     for k, (head, body) in enumerate(rows):
-        yy = 0.175 - k * 0.043
-        ax.text(0.012, yy, "-", fontsize=11, color=RED, va="center")
-        ax.text(0.028, yy, head, fontsize=10.4, fontweight="bold", color=INK,
+        yy = 0.240 - k * 0.047
+        ax.text(0.03, yy, "-", fontsize=10, color=RED, va="center")
+        ax.text(0.055, yy, head, fontsize=9.8, fontweight="bold", color=INK,
                 va="center")
-        ax.text(0.255, yy, body, fontsize=9.8, color=MUTED, va="center")
+        ax.text(0.055, yy - 0.022, body, fontsize=9.2, color=MUTED, va="center")
 
-    fig.suptitle("A leakage-controlled measurement of what the network "
-                 "prior adds", x=0.012, ha="left", fontsize=15, color=INK,
-                 y=0.985)
-    caption(fig, "The design of the study: four curated catalogues and six "
-            "molecular maps, one locked learner, one pre-registered "
-            "endpoint, seven layers of leakage control, and the biological "
-            "landing. The sources are results/tables/results_stats.tsv (the "
+    fig.suptitle("A leakage-controlled measurement of the network's increment",
+                 x=0.03, ha="left", fontsize=13.5, color=INK, y=0.995)
+    caption(fig, "The sources: results/tables/results_stats.tsv (the "
             "endpoint), c26_label_permutation_summary.tsv (the permutation "
-            "audit), c27_rewiring_second_learner_summary.tsv (the rewiring "
-            "null), c32_pathway_picks.tsv (the pathway landing) and "
+            "audit), c32_pathway_picks.tsv (the pathway landing), "
             "c24_summary.tsv (the functional layer).")
     return save(fig, "25_study_design.png")
 
 
 def fig26() -> str:
-    """Figure 2 of the paper: the story in one figure."""
-    st = pd.read_csv(T / "results_stats.tsv", sep="\t")
+    """Figure 2 of the paper: the story in one figure (a page-width
+    figure, portrait)."""
+    st = pd.read_csv(T / "results_stats.tsv", sep="\t") if False else pd.read_csv(
+        T / "results_stats.tsv", sep="\t")
     st = st[st.alpha == 0.5].copy()
     labels = ["intogen2024", "ot_all", "ot_nolit", "intogen_temporal_new"]
     lname = {"intogen2024": "IntOGen 2024", "ot_all": "OT all",
@@ -1475,136 +1480,120 @@ def fig26() -> str:
     lcol = {"intogen2024": BLUE, "ot_all": AQUA, "ot_nolit": YELLOW,
             "intogen_temporal_new": MAGENTA}
 
-    fig = plt.figure(figsize=(12.4, 8.4))
-    gs = fig.add_gridspec(3, 3, height_ratios=[0.80, 1.05, 1.05],
-                          hspace=0.62, wspace=0.34,
-                          left=0.055, right=0.985, top=0.885, bottom=0.145)
+    fig = plt.figure(figsize=(6.5, 8.6))
+    gs = fig.add_gridspec(4, 2, height_ratios=[0.62, 1.0, 1.0, 1.25],
+                          hspace=0.78, wspace=0.30,
+                          left=0.135, right=0.975, top=0.895, bottom=0.085)
 
-    # ---- A: the workflow strip -------------------------------------------
+    # ---- A: the design strip -------------------------------------------
     axA = fig.add_subplot(gs[0, :])
     axA.set_xlim(0, 1)
     axA.set_ylim(0, 1)
     axA.axis("off")
-    boxes = [("THE INPUTS", "6 molecular maps\nx 4 curated catalogues", BLUE),
-             ("THE LEARNER", "RWR, locked at alpha = 0.5\n5 x 40 folds", VIOLET),
-             ("THE ENDPOINT", "dAUROC vs the degree baseline\nmedian +0.0809", AQUA),
-             ("THE CONTROLS", "7 leakage-control layers\nrewiring, permutation", ORANGE),
-             ("THE LANDING", "the ERBB2-RAS-MAPK axis\nwhere the drivers live", GREEN)]
-    w, x0 = 0.170, 0.008
-    for k, (t, body, col) in enumerate(boxes):
+    steps = [("THE INPUTS", BLUE, "6 maps x 4 catalogues"),
+             ("THE LEARNER", VIOLET, "RWR 5 x 40 folds"),
+             ("THE ENDPOINT", AQUA, "dAUROC +0.0809"),
+             ("THE CONTROLS", ORANGE, "7 leakage layers"),
+             ("THE LANDING", GREEN, "ERBB2-RAS-MAPK")]
+    w, x0 = 0.176, 0.008
+    for k, (t, col, line) in enumerate(steps):
         x = x0 + k * (w + 0.030)
-        axA.add_patch(plt.Rectangle((x, 0.12), w, 0.74, facecolor="white",
-                                    edgecolor=col, linewidth=1.4, zorder=3))
-        axA.add_patch(plt.Rectangle((x, 0.60), w, 0.26, facecolor=col,
+        axA.add_patch(plt.Rectangle((x, 0.10), w, 0.66, facecolor="white",
+                                    edgecolor=col, linewidth=1.2, zorder=3))
+        axA.add_patch(plt.Rectangle((x, 0.58), w, 0.18, facecolor=col,
                                     alpha=0.16, edgecolor="none", zorder=3))
-        axA.text(x + w / 2, 0.73, t, ha="center", va="center", fontsize=9.6,
+        axA.text(x + w / 2, 0.67, t, ha="center", va="center", fontsize=8.2,
                  fontweight="bold", color=col, zorder=4)
-        axA.text(x + w / 2, 0.36, body, ha="center", va="center", fontsize=9.2,
-                 color=INK, zorder=4, linespacing=1.5)
-        if k < len(boxes) - 1:
+        axA.text(x + w / 2, 0.34, line, ha="center", va="center", fontsize=8.2,
+                 color=INK, zorder=4)
+        if k < len(steps) - 1:
             from matplotlib.patches import FancyArrowPatch
-            axA.add_patch(FancyArrowPatch((x + w + 0.004, 0.49),
-                                          (x + w + 0.026, 0.49),
-                                          arrowstyle="-|>",
-                                          mutation_scale=14, linewidth=1.5,
-                                          color=INK, zorder=2))
-    axA.text(0.008, 0.955, "A. The design: one locked learner, one "
+            axA.add_patch(FancyArrowPatch((x + w + 0.004, 0.43),
+                                          (x + w + 0.026, 0.43),
+                                          arrowstyle="-|>", mutation_scale=11,
+                                          linewidth=1.2, color=INK, zorder=2))
+    axA.text(0.008, 0.90, "A. The design: one locked learner, one "
              "pre-registered endpoint, seven leakage controls",
-             ha="left", va="center", fontsize=12.2, color=INK)
+             ha="left", va="center", fontsize=10.4, color=INK)
 
     # ---- B: the headline, the margin in the 24 arms ----------------------
-    axB = fig.add_subplot(gs[1, :2])
+    axB = fig.add_subplot(gs[1, :])
     nets = ["funmap", "rna_coexp", "string_phys700", "string_full700",
             "intact", "reactome"]
     for lab in labels:
         v = [float(st[(st.network == n) & (st.label == lab)]
                    .mean_delta_AUROC.iloc[0]) for n in nets]
         x = np.arange(len(nets)) + labels.index(lab) * 0.19 - 0.285
-        axB.scatter(x, v, s=46, color=lcol[lab], edgecolor="white",
-                    linewidth=0.8, zorder=4, label=lname[lab])
+        axB.scatter(x, v, s=34, color=lcol[lab], edgecolor="white",
+                    linewidth=0.7, zorder=4, label=lname[lab])
     axB.axhline(0, color=INK, lw=1.0, zorder=3)
     med = float(st.mean_delta_AUROC.median())
-    axB.axhline(med, color=VIOLET, lw=1.6, ls="--", zorder=3)
-    axB.text(-0.42, med + 0.005, f"the median {med:+.4f}",
-            ha="left", va="bottom", fontsize=9.6, color=VIOLET)
+    axB.axhline(med, color=VIOLET, lw=1.5, ls="--", zorder=3)
+    axB.text(5.45, med + 0.006, f"the median {med:+.4f}", ha="right",
+             va="bottom", fontsize=9.0, color=VIOLET)
     axB.set_xticks(range(len(nets)))
-    axB.set_xticklabels(nets, rotation=15, ha="right", fontsize=9.8)
-    axB.set_ylabel("dAUROC = AUROC(RWR) - AUROC(degree)")
+    axB.set_xticklabels(nets, rotation=18, ha="right", fontsize=9.0)
+    axB.set_ylabel("dAUROC vs the degree baseline", fontsize=9.6)
     axB.set_title("B. The increment is there in every arm", loc="left",
-                  fontsize=12.2)
-    axB.legend(frameon=False, fontsize=9, ncol=2, loc="upper right",
-               bbox_to_anchor=(1.0, 1.0))
-    axB.text(0.0, 1.02, "24 arms = 6 molecular maps x 4 curated "
-             "catalogues; 200 folds per arm",
-             transform=axB.transAxes, fontsize=9.4, color=MUTED, va="bottom")
+                  fontsize=10.4)
+    axB.legend(frameon=False, fontsize=8.0, ncol=4, loc="upper center",
+               bbox_to_anchor=(0.5, -0.30))
 
     # ---- C: the pathway landing -----------------------------------------
-    axC = fig.add_subplot(gs[2, :2])
+    axC = fig.add_subplot(gs[2, :])
     info, grp, den = _pathway_group_data()
     top = grp.head(6).sort_values("prior")
     y = np.arange(len(top))
-    axC.barh(y + 0.22, top["prior"], 0.2, color=VIOLET,
-             label="the prior", zorder=3)
+    axC.barh(y + 0.22, top["prior"], 0.2, color=VIOLET, label="the prior",
+             zorder=3)
     axC.barh(y, top["degree"], 0.2, color=BLUE, label="the degree baseline",
              zorder=3)
     axC.barh(y - 0.22, top["random"], 0.2, color=GREY,
              label="a random pick", zorder=3)
     axC.set_yticks(y)
-    axC.set_yticklabels([(n if len(n) <= 40 else n[:38] + "...")
-                         for n in top.index], fontsize=9.6)
-    axC.set_xlabel("the share of the 100 folds in which the pathway comes "
-                   "out enriched", fontsize=10)
+    axC.set_yticklabels([(n if len(n) <= 34 else n[:32] + "...")
+                         for n in top.index], fontsize=8.6)
+    axC.set_xlabel("the share of the 100 folds in which the pathway comes out "
+                   "enriched", fontsize=9.4)
     axC.set_title("C. The candidates land on the pathways where the drivers "
-                  "live", loc="left", fontsize=12.2)
-    axC.legend(frameon=False, fontsize=9, ncol=3, loc="lower right",
-               bbox_to_anchor=(1.0, 1.0))
-    axC.text(0.0, 1.02, "the six Reactome pathways the prior's top-100 "
-             "picks enrich most often (IntOGen 2024, the mean over the 6 "
-             "networks)",
-             transform=axC.transAxes, fontsize=9.4, color=MUTED, va="bottom")
+                  "live", loc="left", fontsize=10.4)
+    axC.legend(frameon=False, fontsize=8.2, ncol=3, loc="lower right",
+               bbox_to_anchor=(1.0, 1.12))
 
     # ---- D: what the measurement cannot say ------------------------------
-    axD = fig.add_subplot(gs[1:, 2])
+    axD = fig.add_subplot(gs[3, :])
     axD.set_xlim(0, 1)
     axD.set_ylim(0, 1)
     axD.axis("off")
-    axD.text(0.0, 0.965, "D. What the same measurement says\n"
-             "cannot be claimed", ha="left", va="top", fontsize=12.2,
-             color=INK)
+    axD.text(0.0, 0.97, "D. What the same measurement cannot claim",
+             ha="left", va="top", fontsize=10.4, color=INK)
     items = [
-        ("the functional layer has no resolution",
-         "inside the candidate pool every score sits at 0.5\n"
-         "(the prior 0.5008, the degree 0.4948), and\n"
-         "the published degree-69.2 % reading is a\n"
-         "stratum effect (the same-layer random pick\n"
-         "reaches 81.7-96.6 %)."),
-        ("the catalogues are one dimension",
-         "a fifth catalogue of a different mechanism\n"
-         "(the CGC census) leaves the label factor where\n"
-         "it was: 97.8 % -> 97.9 %."),
-        ("no new driver genes come out",
-         "the increment re-orders the hub list; the\n"
-         "genes the prior promotes are the genes the\n"
-         "hubs already name."),
+        (0.86, "the functional layer has no resolution",
+         "inside the candidate pool every score sits at 0.5 (the prior "
+         "0.5008, the degree 0.4948);\n"
+         "the published degree-69.2 % reading is a stratum effect"),
+        (0.615, "the catalogues are one curation dimension",
+         "a fifth catalogue of a different mechanism (the CGC census) "
+         "leaves\nthe label factor where it was: 97.8 % -> 97.9 %"),
+        (0.375, "no new driver genes come out",
+         "the increment re-orders the hub list; the genes the prior "
+         "promotes are\nthe genes the hubs already name"),
     ]
-    for (head, body), yy in zip(items, [0.860, 0.575, 0.360]):
-        axD.text(0.0, yy, head, ha="left", va="top", fontsize=10.4,
+    for yy, head, body in items:
+        axD.text(0.0, yy, head, ha="left", va="top", fontsize=9.8,
                  fontweight="bold", color=RED)
-        axD.text(0.0, yy - 0.048, body, ha="left", va="top", fontsize=9.6,
-                 color=INK, linespacing=1.55)
+        axD.text(0.0, yy - 0.070, body, ha="left", va="top", fontsize=8.8,
+                 color=INK, linespacing=1.4)
 
     fig.suptitle("What the network prior adds, and what it does not",
-                 x=0.012, ha="left", fontsize=15.5, color=INK, y=0.975)
-    caption(fig, "The whole argument in one figure. (A) the design: four "
-            "curated catalogues and six molecular maps, one locked learner, "
-            "one pre-registered endpoint, seven layers of leakage control. "
-            "(B) the pre-registered margin in all 24 arms (the dashed line is "
-            "the median). (C) the pathway landing: the Reactome pathways the "
+                 x=0.012, ha="left", fontsize=13.5, color=INK, y=0.975)
+    caption(fig, "The whole argument in one figure. (A) the design. (B) the "
+            "pre-registered margin in all 24 arms (the dashed line is the "
+            "median). (C) the pathway landing: the Reactome pathways the "
             "prior's top-100 picks enrich, against the degree baseline and a "
             "random pick. (D) the three things the same measurement rules "
             "out. Sources: results/tables/results_stats.tsv, "
-            "c32_pathway_detail_summary.tsv, c24_summary.tsv, "
-            "item18_cgc_label_difficulty_coefs.tsv.")
+            "c32_pathway_detail_summary.tsv, c24_summary.tsv.")
     return save(fig, "26_hero.png")
 
 
