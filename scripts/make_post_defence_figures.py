@@ -1329,12 +1329,300 @@ def fig24() -> str:
     return save(fig, "24_netmix2_milp.png")
 
 
+def _flow_box(ax, x, y, w, h, title, lines, colour, title_size=11.0,
+              body_size=9.6):
+    """One box of the design flow (a rounded panel with a coloured header)."""
+    from matplotlib.patches import FancyBboxPatch
+    box = FancyBboxPatch((x, y), w, h,
+                         boxstyle="round,pad=0.006,rounding_size=0.012",
+                         linewidth=1.3, edgecolor=colour, facecolor="white",
+                         zorder=3)
+    ax.add_patch(box)
+    head = FancyBboxPatch((x, y + h - 0.100), w, 0.100,
+                          boxstyle="round,pad=0.006,rounding_size=0.012",
+                          linewidth=0, facecolor=colour, alpha=0.15, zorder=4)
+    ax.add_patch(head)
+    ax.text(x + w / 2, y + h - 0.050, title, ha="center", va="center",
+            fontsize=title_size, fontweight="bold", color=colour, zorder=5)
+    for k, line in enumerate(lines):
+        ax.text(x + 0.018, y + h - 0.140 - k * 0.0445, line, ha="left",
+                va="center", fontsize=body_size, color=INK, zorder=5)
+
+
+def _flow_arrow(ax, x0, x1, y, colour=INK):
+    from matplotlib.patches import FancyArrowPatch
+    ax.add_patch(FancyArrowPatch((x0, y), (x1, y), arrowstyle="-|>",
+                                 mutation_scale=18, linewidth=1.8,
+                                 color=colour, zorder=2))
+
+
+def fig25() -> str:
+    """Figure 1 of the paper: the study design."""
+    fig = plt.figure(figsize=(11.6, 6.8))
+    ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+
+    ax.text(0.012, 0.905, "The scientific question", fontsize=11.0,
+            fontweight="bold", color=VIOLET, va="center")
+    ax.text(0.012, 0.862,
+            "How much of a cancer-driver prioritisation list comes from the "
+            "network's topology,",
+            fontsize=12.8, color=INK, va="center")
+    ax.text(0.012, 0.822,
+            "once the hub effect and the literature attention are taken out?",
+            fontsize=12.8, color=INK, va="center")
+    ax.text(0.012, 0.790,
+            "The answer has to be a measurement, not an opinion: the same 24 "
+            "arms, the same folds, the same endpoint, and the leakage controls "
+            "that make the comparison fair.",
+            fontsize=10.4, color=MUTED, va="center")
+
+    y, h, w = 0.255, 0.500, 0.171
+    xs = [0.012, 0.207, 0.402, 0.597, 0.792]
+    _flow_box(ax, xs[0], y, w, h, "THE INPUTS", [
+        "6 molecular maps",
+        "funmap, RNA co-expression,",
+        "STRING x2, IntAct, Reactome",
+        "",
+        "4 curated catalogues",
+        "IntOGen 2024 (633 genes)",
+        "OT all / OT no-lit (600)",
+        "OT 2020-2024 new (152)"], BLUE)
+    _flow_box(ax, xs[1], y, w, h, "THE LEARNER", [
+        "RWR, locked at alpha = 0.5",
+        "seeds = the training-fold",
+        "drivers; they never enter",
+        "the test set",
+        "",
+        "5 x 40 folds, seed 20260926",
+        "one ranking of every gene,",
+        "in every map"], VIOLET)
+    _flow_box(ax, xs[2], y, w, h, "THE ENDPOINT", [
+        "dAUROC = AUROC(RWR)",
+        "        - AUROC(degree)",
+        "the pre-registered primary",
+        "",
+        "median +0.0809",
+        "23 of 24 arms positive",
+        "20 of 24 intervals clear 0"], AQUA)
+    _flow_box(ax, xs[3], y, w, h, "THE CONTROLS", [
+        "7 layers, pre-registered",
+        "degree-matched nulls",
+        "degree-preserving rewiring",
+        "label permutation",
+        "the publication count",
+        "a second learner",
+        "a real GraphSAGE"], ORANGE)
+    _flow_box(ax, xs[4], y, w, h, "THE LANDING", [
+        "the biology: the candidates",
+        "land on the ERBB2-RAS-MAPK",
+        "pathways, where the",
+        "catalogue's drivers live",
+        "",
+        "97.4 driver pathways hit,",
+        "vs 63.7 for the hub",
+        "baseline"], GREEN)
+    for k in range(4):
+        _flow_arrow(ax, xs[k] + w + 0.003, xs[k + 1] - 0.005, y + h / 2)
+
+    ax.text(0.012, 0.213, "What the measurements cannot say", fontsize=11.0,
+            fontweight="bold", color=RED, va="center")
+    rows = [
+        ("the functional layer cannot arbitrate",
+         "inside the candidate pool every score sits at 0.5 (prior 0.5008, "
+         "degree 0.4948); the published degree-69.2 % reading is a stratum "
+         "effect"),
+        ("the catalogues are one curation dimension",
+         "a fifth catalogue of a different mechanism (the CGC census) leaves "
+         "the label factor where it was: 97.8 % -> 97.9 %"),
+        ("no new driver genes come out",
+         "the increment is a re-ordering of the hub list; the genes the prior "
+         "promotes are the genes the hubs already name"),
+    ]
+    for k, (head, body) in enumerate(rows):
+        yy = 0.175 - k * 0.043
+        ax.text(0.012, yy, "-", fontsize=11, color=RED, va="center")
+        ax.text(0.028, yy, head, fontsize=10.4, fontweight="bold", color=INK,
+                va="center")
+        ax.text(0.255, yy, body, fontsize=9.8, color=MUTED, va="center")
+
+    fig.suptitle("A leakage-controlled measurement of what the network "
+                 "prior adds", x=0.012, ha="left", fontsize=15, color=INK,
+                 y=0.985)
+    caption(fig, "The design of the study: four curated catalogues and six "
+            "molecular maps, one locked learner, one pre-registered "
+            "endpoint, seven layers of leakage control, and the biological "
+            "landing. The sources are results/tables/results_stats.tsv (the "
+            "endpoint), c26_label_permutation_summary.tsv (the permutation "
+            "audit), c27_rewiring_second_learner_summary.tsv (the rewiring "
+            "null), c32_pathway_picks.tsv (the pathway landing) and "
+            "c24_summary.tsv (the functional layer).")
+    return save(fig, "25_study_design.png")
+
+
+def fig26() -> str:
+    """Figure 2 of the paper: the story in one figure."""
+    st = pd.read_csv(T / "results_stats.tsv", sep="\t")
+    st = st[st.alpha == 0.5].copy()
+    labels = ["intogen2024", "ot_all", "ot_nolit", "intogen_temporal_new"]
+    lname = {"intogen2024": "IntOGen 2024", "ot_all": "OT all",
+             "ot_nolit": "OT no-lit",
+             "intogen_temporal_new": "OT 2020-2024 new"}
+    lcol = {"intogen2024": BLUE, "ot_all": AQUA, "ot_nolit": YELLOW,
+            "intogen_temporal_new": "#e87ba4"}
+
+    fig = plt.figure(figsize=(12.4, 8.4))
+    gs = fig.add_gridspec(3, 3, height_ratios=[0.80, 1.05, 1.05],
+                          hspace=0.62, wspace=0.34,
+                          left=0.055, right=0.985, top=0.885, bottom=0.145)
+
+    # ---- A: the workflow strip -------------------------------------------
+    axA = fig.add_subplot(gs[0, :])
+    axA.set_xlim(0, 1)
+    axA.set_ylim(0, 1)
+    axA.axis("off")
+    boxes = [("THE INPUTS", "6 molecular maps\nx 4 curated catalogues", BLUE),
+             ("THE LEARNER", "RWR, locked at alpha = 0.5\n5 x 40 folds", VIOLET),
+             ("THE ENDPOINT", "dAUROC vs the degree baseline\nmedian +0.0809", AQUA),
+             ("THE CONTROLS", "7 leakage-control layers\nrewiring, permutation", ORANGE),
+             ("THE LANDING", "the ERBB2-RAS-MAPK axis\nwhere the drivers live", GREEN)]
+    w, x0 = 0.170, 0.008
+    for k, (t, body, col) in enumerate(boxes):
+        x = x0 + k * (w + 0.030)
+        axA.add_patch(plt.Rectangle((x, 0.12), w, 0.74, facecolor="white",
+                                    edgecolor=col, linewidth=1.4, zorder=3))
+        axA.add_patch(plt.Rectangle((x, 0.60), w, 0.26, facecolor=col,
+                                    alpha=0.16, edgecolor="none", zorder=3))
+        axA.text(x + w / 2, 0.73, t, ha="center", va="center", fontsize=9.6,
+                 fontweight="bold", color=col, zorder=4)
+        axA.text(x + w / 2, 0.36, body, ha="center", va="center", fontsize=9.2,
+                 color=INK, zorder=4, linespacing=1.5)
+        if k < len(boxes) - 1:
+            from matplotlib.patches import FancyArrowPatch
+            axA.add_patch(FancyArrowPatch((x + w + 0.004, 0.49),
+                                          (x + w + 0.026, 0.49),
+                                          arrowstyle="-|>",
+                                          mutation_scale=14, linewidth=1.5,
+                                          color=INK, zorder=2))
+    axA.text(0.008, 0.955, "A. The design: one locked learner, one "
+             "pre-registered endpoint, seven leakage controls",
+             ha="left", va="center", fontsize=12.2, color=INK)
+
+    # ---- B: the headline, the margin in the 24 arms ----------------------
+    axB = fig.add_subplot(gs[1, :2])
+    nets = ["funmap", "rna_coexp", "string_phys700", "string_full700",
+            "intact", "reactome"]
+    for lab in labels:
+        v = [float(st[(st.network == n) & (st.label == lab)]
+                   .mean_delta_AUROC.iloc[0]) for n in nets]
+        x = np.arange(len(nets)) + labels.index(lab) * 0.19 - 0.285
+        axB.scatter(x, v, s=46, color=lcol[lab], edgecolor="white",
+                    linewidth=0.8, zorder=4, label=lname[lab])
+    axB.axhline(0, color=INK, lw=1.0, zorder=3)
+    med = float(st.mean_delta_AUROC.median())
+    axB.axhline(med, color=VIOLET, lw=1.6, ls="--", zorder=3)
+    axB.text(-0.42, med + 0.005, f"the median {med:+.4f}",
+            ha="left", va="bottom", fontsize=9.6, color=VIOLET)
+    axB.set_xticks(range(len(nets)))
+    axB.set_xticklabels(nets, rotation=15, ha="right", fontsize=9.8)
+    axB.set_ylabel("dAUROC = AUROC(RWR) - AUROC(degree)")
+    axB.set_title("B. The increment is there in every arm", loc="left",
+                  fontsize=12.2)
+    axB.legend(frameon=False, fontsize=9, ncol=2, loc="upper right",
+               bbox_to_anchor=(1.0, 1.0))
+    axB.text(0.0, 1.02, "24 arms = 6 molecular maps x 4 curated "
+             "catalogues; 200 folds per arm",
+             transform=axB.transAxes, fontsize=9.4, color=MUTED, va="bottom")
+
+    # ---- C: the pathway landing -----------------------------------------
+    axC = fig.add_subplot(gs[2, :2])
+    info, grp, den = _pathway_group_data()
+    top = grp.head(6).sort_values("prior")
+    y = np.arange(len(top))
+    axC.barh(y + 0.22, top["prior"], 0.2, color=VIOLET,
+             label="the prior", zorder=3)
+    axC.barh(y, top["degree"], 0.2, color=BLUE, label="the degree baseline",
+             zorder=3)
+    axC.barh(y - 0.22, top["random"], 0.2, color=GREY,
+             label="a random pick", zorder=3)
+    axC.set_yticks(y)
+    axC.set_yticklabels([(n if len(n) <= 40 else n[:38] + "...")
+                         for n in top.index], fontsize=9.6)
+    axC.set_xlabel("the share of the 100 folds in which the pathway comes "
+                   "out enriched", fontsize=10)
+    axC.set_title("C. The candidates land on the pathways where the drivers "
+                  "live", loc="left", fontsize=12.2)
+    axC.legend(frameon=False, fontsize=9, ncol=3, loc="lower right",
+               bbox_to_anchor=(1.0, 1.0))
+    axC.text(0.0, 1.02, "the six Reactome pathways the prior's top-100 "
+             "picks enrich most often (IntOGen 2024, the mean over the 6 "
+             "networks)",
+             transform=axC.transAxes, fontsize=9.4, color=MUTED, va="bottom")
+
+    # ---- D: what the measurement cannot say ------------------------------
+    axD = fig.add_subplot(gs[1:, 2])
+    axD.set_xlim(0, 1)
+    axD.set_ylim(0, 1)
+    axD.axis("off")
+    axD.text(0.0, 0.965, "D. What the same measurement says\n"
+             "cannot be claimed", ha="left", va="top", fontsize=12.2,
+             color=INK)
+    items = [
+        ("the functional layer has no resolution",
+         "inside the candidate pool every score sits at 0.5\n"
+         "(the prior 0.5008, the degree 0.4948), and\n"
+         "the published degree-69.2 % reading is a\n"
+         "stratum effect (the same-layer random pick\n"
+         "reaches 81.7-96.6 %)."),
+        ("the catalogues are one dimension",
+         "a fifth catalogue of a different mechanism\n"
+         "(the CGC census) leaves the label factor where\n"
+         "it was: 97.8 % -> 97.9 %."),
+        ("no new driver genes come out",
+         "the increment re-orders the hub list; the\n"
+         "genes the prior promotes are the genes the\n"
+         "hubs already name."),
+    ]
+    for (head, body), yy in zip(items, [0.860, 0.575, 0.360]):
+        axD.text(0.0, yy, head, ha="left", va="top", fontsize=10.4,
+                 fontweight="bold", color=RED)
+        axD.text(0.0, yy - 0.048, body, ha="left", va="top", fontsize=9.6,
+                 color=INK, linespacing=1.55)
+
+    fig.suptitle("What the network prior adds, and what it does not",
+                 x=0.012, ha="left", fontsize=15.5, color=INK, y=0.975)
+    caption(fig, "The whole argument in one figure. (A) the design: four "
+            "curated catalogues and six molecular maps, one locked learner, "
+            "one pre-registered endpoint, seven layers of leakage control. "
+            "(B) the pre-registered margin in all 24 arms (the dashed line is "
+            "the median). (C) the pathway landing: the Reactome pathways the "
+            "prior's top-100 picks enrich, against the degree baseline and a "
+            "random pick. (D) the three things the same measurement rules "
+            "out. Sources: results/tables/results_stats.tsv, "
+            "c32_pathway_detail_summary.tsv, c24_summary.tsv, "
+            "item18_cgc_label_difficulty_coefs.tsv.")
+    return save(fig, "26_hero.png")
+
+
+def fig27() -> str:
+    """The mechanism figure, built by scripts/make_mechanism_figure.py."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "make_mechanism_figure", ROOT / "scripts/make_mechanism_figure.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.main()
+    return str(FIG / "27_mechanism.png")
+
+
 def main() -> int:
     print("generating the publication-grade post-defence figures:")
     for f in (fig01, fig02, fig03, fig04, fig05, fig06, fig07, fig08,
               fig09, fig10, fig11, fig12, fig13, fig14, fig15,
               fig16, fig17, fig18, fig19, fig20, fig21, fig22, fig23,
-              fig24):
+              fig24, fig25, fig26, fig27):
         f()
     print("done")
     return 0

@@ -36,6 +36,9 @@ FIGURES = [
     ("19_pathway_network.png", "通路图：通路与其中的 IntOGen 2024 驱动基因"),
     ("20_new_candidates.png", "基因层面：教科书驱动基因 vs 无目录基因"),
     ("21_node_perturbation.png", "网络扰动：删掉 hub 后 margin 不降反升"),
+    ("25_study_design.png", "图 1｜研究设计：输入、锁定学习器、端点、对照与落地"),
+    ("26_hero.png", "图 2｜一个图讲完整个故事：增量在哪、落地在哪、不能声称什么"),
+    ("27_mechanism.png", "图 8 机制图｜先验把 ERBB2-RAS-MAPK 级联排在最前"),
 ]
 
 EXPLANATIONS = [
