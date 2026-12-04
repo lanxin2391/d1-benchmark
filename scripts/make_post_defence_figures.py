@@ -30,6 +30,7 @@ BLUE, AQUA, YELLOW, GREEN, VIOLET, RED, ORANGE = (
     "#2a78d6", "#1baf7a", "#eda100", "#008300", "#4a3aa7", "#e34948",
     "#eb6834")
 GREY = "#9aa0a6"
+MAGENTA = "#e87ba4"
 
 plt.rcParams.update({
     "font.family": "serif",
@@ -84,7 +85,7 @@ def fig01() -> str:
 def fig02() -> str:
     labels = ["the prior", "degree", "the residual"]
     vals = [0.5007, 0.4948, 0.5003]
-    colors = [VIOLET, GREY, BLUE]
+    colors = [VIOLET, BLUE, AQUA]
     fig, ax = plt.subplots(figsize=(7.6, 4.8))
     fig.subplots_adjust(bottom=0.22, top=0.86, left=0.14, right=0.97)
     bars = ax.bar(labels, vals, 0.55, color=colors, zorder=3)
@@ -97,7 +98,8 @@ def fig02() -> str:
                  "functionally essential genes", loc="left", fontsize=14)
     caption(fig, "DepMap: 1,361 cell lines; essential = CERES < -0.5 and "
             "expressed; the AUROC for the essential genes inside the "
-            "held-out pool, the median over the 24 arms (CERES < -0.5). "
+            "held-out pool, the median over the 24 arms (each arm = one network x "
+            "one catalogue, 200 folds). "
             "Source: results/tables/c24_depmap_gene_level.tsv.")
     return save(fig, "02_functional.png")
 
@@ -286,7 +288,7 @@ def fig10() -> str:
     vals = [arm.get("the prior", 0), arm.get("the degree", 0),
             arm.get("the publication count", 0),
             arm.get("the prior, the degree and the publication count removed", 0)]
-    colors = [VIOLET, GREY, AQUA, BLUE]
+    colors = [VIOLET, BLUE, YELLOW, AQUA]
     fig, ax = plt.subplots(figsize=(8.0, 4.9))
     fig.subplots_adjust(bottom=0.26, top=0.86, left=0.14, right=0.97)
     bars = ax.bar(labels, vals, 0.55, color=colors, zorder=3)
@@ -1068,9 +1070,9 @@ def fig21() -> str:
     ax = axes[1]
     piv = (s.groupby(["perturbation"])[["auroc_prior", "auroc_degree"]]
            .median().reindex(order))
-    ax.plot(x, piv.auroc_prior.values, color=BLUE, lw=2.2, marker="o", ms=7,
+    ax.plot(x, piv.auroc_prior.values, color=VIOLET, lw=2.2, marker="o", ms=7,
             label="the prior", zorder=4)
-    ax.plot(x, piv.auroc_degree.values, color=GREY, lw=2.2, marker="s", ms=6.5,
+    ax.plot(x, piv.auroc_degree.values, color=BLUE, lw=2.2, marker="s", ms=6.5,
             label="the degree baseline", zorder=4)
     for xi, (p, d) in enumerate(zip(piv.auroc_prior.values,
                                     piv.auroc_degree.values)):
@@ -1086,9 +1088,9 @@ def fig21() -> str:
     ax.set_title("B. The hubs are what the degree baseline lives on",
                  loc="left", fontsize=12.5)
     ax.text(4.08, piv.auroc_prior.iloc[-1], "the prior", ha="left",
-            va="center", fontsize=10.5, color=BLUE)
+            va="center", fontsize=10.5, color=VIOLET)
     ax.text(4.08, piv.auroc_degree.iloc[-1], "the degree\nbaseline", ha="left",
-            va="center", fontsize=10.5, color=GREY)
+            va="center", fontsize=10.5, color=BLUE)
     ax.text(0.03, 0.62, "delete the hubs and the degree baseline loses\n"
             "more than the prior does", transform=ax.transAxes, fontsize=9.6,
             color=INK, va="top")
@@ -1267,7 +1269,7 @@ def fig24() -> str:
     labels = ["intogen2024", "intogen_temporal_new", "ot_all", "ot_nolit"]
     lname = {"intogen2024": "IntOGen 2024", "intogen_temporal_new": "OT new",
              "ot_all": "OT all", "ot_nolit": "OT no-lit"}
-    cols = [BLUE, AQUA, YELLOW, VIOLET]
+    cols = [BLUE, AQUA, YELLOW, MAGENTA]
 
     fig, axes = plt.subplots(1, 2, figsize=(10.6, 5.0),
                              gridspec_kw={"width_ratios": [1.45, 1.0]})
@@ -1471,7 +1473,7 @@ def fig26() -> str:
              "ot_nolit": "OT no-lit",
              "intogen_temporal_new": "OT 2020-2024 new"}
     lcol = {"intogen2024": BLUE, "ot_all": AQUA, "ot_nolit": YELLOW,
-            "intogen_temporal_new": "#e87ba4"}
+            "intogen_temporal_new": MAGENTA}
 
     fig = plt.figure(figsize=(12.4, 8.4))
     gs = fig.add_gridspec(3, 3, height_ratios=[0.80, 1.05, 1.05],

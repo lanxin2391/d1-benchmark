@@ -468,6 +468,8 @@ INDEX = [
              "h2_permutation_null.tsv；docs/h2_adjusted_test.md"),
     ("9（NetMix2）", "c37_netmix2_milp.tsv；c37_netmix2_milp_arms.tsv；"
                    "docs/c37_netmix2_milp.md"),
+    ("论文图 1–2、8", "figures/post_defence/25_study_design.png、26_hero.png、"
+                      "27_mechanism.png；docs/paper_figure_plan.md"),
 ]
 
 
@@ -829,6 +831,9 @@ FIGURE_MAP = [
     ("图 22", "任务 18 / 补充 5", "标签维度：第五份不同策展机制的目录不改变结论"),
     ("图 23", "任务 17 / 补充 6", "H2 的调整后检验：类别项的置换零分布"),
     ("图 24", "任务 9", "NetMix2（无许可的 MILP 重实现）相对度基线的逐臂结果"),
+    ("图 25", "论文图 1", "研究设计：问题、输入、锁定学习器、端点、对照与落地"),
+    ("图 26", "论文图 2", "一个图讲完整个故事：增量、落地与不能声称的三件事"),
+    ("图 27", "论文图 8", "机制图：ERBB2-RAS-MAPK 级联与先验排名"),
 ]
 
 # 术语出处索引
@@ -1615,6 +1620,7 @@ def build():
               "预注册 H1 的判定规则是“24 个臂的 95% 区间全部排除 0”，不是“多数臂的 margin 为正”。",
          after=8)
 
+    para(doc, "图是给审稿人先看的：本稿的图按论文的顺序排（论文图 1 = 研究设计、图 2 = 一个图讲完整个故事、图 8 = 机制图，其余为支撑图），每张图的标题是一句结论、面板有字母、图注给数字与出处；图的清单与排布见 docs/paper_figure_plan.md，逐张核对结果见 docs/figure_audit.md。", after=4)
     para(doc, "与上一版说明稿的三处更正（为满足“所有数据可复核”）：", bold=True, after=3)
     para(doc, "（1）功能层：上一版把“同层随机 81.7%”当作唯一口径，并与 c24 文档表的 96.6% 混用。"
               "经复核，81.7% 是 c24_summary 的 24 臂均值（q2_th-0.5_st4_random=0.8171），"
