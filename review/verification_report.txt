@@ -253,6 +253,24 @@ states something the tables do not support.
          §3.17 of the draft must carry the same disclosure
   [PASS] c19.abstract             manuscript_intro_abstract.md
          the abstract must qualify the headline against the strongest baseline
+  [PASS] h2.frozen.draft          research_report_draft.md
+         §3.8 of the draft must give the frozen H2 test and its p-value
+  [PASS] h2.decision.draft        research_report_draft.md
+         §3.8 of the draft must give the registered decision
+  [PASS] h2.abstract.draft        research_report_draft.md
+         the abstract must carry the closed H2 result
+  [PASS] cgc.draft                research_report_draft.md
+         §3.13 of the draft must give the fifth-catalogue decomposition
+  [PASS] cgc.share.draft          research_report_draft.md
+         §3.13 of the draft must give the label-factor share with the CGC panel
+  [PASS] netmix.draft             research_report_draft.md
+         §3.22 of the draft must give the licence-free NetMix2 result
+  [PASS] nodep.draft              research_report_draft.md
+         §3.30 of the draft must give the node-perturbation result
+  [PASS] genelevel.draft          research_report_draft.md
+         §3.30b of the draft must give the gene-level negative result
+  [PASS] figures.legend.draft     research_report_draft.md
+         the draft must carry the legend of the eleven main figures
   [PASS] c23.manuscript           manuscript_a_sections.md
          §F.25 must state that the verdicts do not move between designs
   [PASS] c23.draft                research_report_draft.md
@@ -474,5 +492,5 @@ states something the tables do not support.
   [PASS] second learner, median         manuscript=+0.0112  table=+0.0112  tol=0.002
 
 ========================================================================
-RESULT: 297 PASS / 0 FAIL
+RESULT: 306 PASS / 0 FAIL
 ========================================================================

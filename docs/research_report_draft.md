@@ -6,7 +6,7 @@
 **Pre-registration:** Zenodo DOI [10.5281/zenodo.23121762](https://doi.org/10.5281/zenodo.23121762) (frozen 2026-09-27; amendments 1–5 in `docs/pre_registration_amendments.md`)
 **Code and data:** <https://github.com/lanxin2391/d1-benchmark>, tag `v1.0-rc16`
 **Reproducibility:** `python scripts/audit_reproducibility.py` → 50 PASS / 0 FAIL; `python scripts/verify_claims.py` → 63 PASS / 0 FAIL
-**Date:** 2026-11-11
+**Date:** 2026-12-04
 
 ---
 
@@ -56,9 +56,14 @@ tercile of the seeds (mean ΔAUROC +0.053 / +0.061 / +0.054 for
 low / mid / high seed degree), so it is not a hub artefact; and it
 survives adjustment for network size and label coverage (23/24 cells
 positive after adjustment, pooled Spearman ρ between ΔAUROC and
-log₁₀ network size −0.02, permutation p = 0.93). H2 is **not
-testable** with this panel: provenance is confounded with network
-size and coverage (3 / 1 / 2 networks per class). Cross-catalogue
+log₁₀ network size −0.02, permutation p = 0.93). H2 was tested
+**once**, with the test frozen in the pre-registration before it was
+run: with network size and coverage regressed out, the class term is
+F = 4.13 against a permutation null of 10,000 shuffles of the class
+labels among eleven networks (p = 0.087, seed 20261203), so the
+provenance effect is **not supported**; the panel, the statistic, the
+null and the decision rule are in the pre-registration v2 §9.
+Cross-catalogue
 transfer retains 39.8 % of the within-label magnitude (59 of 66
 transfer cells positive). Publication-bias adjustment leaves the
 margin essentially unchanged in the literature-matched null
@@ -110,6 +115,37 @@ publication-matched null removes a quarter to a third of the positives'
 advantage in 24 of 24 arms, and the newest-driver label falls to chance
 under both learners.
 
+**Four analyses added after the supervisor's reading of this
+manuscript.** A **fifth catalogue curated by a different mechanism** --
+the Cancer Gene Census tier-1 set, 593 genes collected from somatic
+mutation evidence rather than from the literature -- overlaps the four
+canonical catalogues with a maximum Jaccard of 0.467 (below the plan's
+0.5 independence threshold) and leaves the label factor where it was:
+the label-factor share of the gain moves from 97.8 % to 97.9 % (ClinGen:
+98.2 %), so the catalogues are one curation dimension and not four
+independent votes. A **licence-free re-implementation of NetMix2** (the
+subnetwork program written as a MILP with McCormick envelopes and
+solved with HiGHS, with the published local FDR, PPR kernel and
+parameters) confirms that the mutation-first family does not recover
+the catalogue positives: its median margin over the hub baseline is
+−0.032, it beats the hub baseline in 11 of 24 arms, and it is positive
+only on the two proximity maps (FunMap +0.077, RNA co-expression
++0.087) and negative on the curated interaction maps. A **second
+perturbation layer** removes the hubs from the map itself rather than
+the seeds from the input: deleting the top 1 %, 5 % and 10 % of the
+degree nodes leaves the median margin intact (+0.081 -> +0.082 ->
++0.089 -> +0.091) while the degree baseline collapses (the median
+catalogue AUROC 0.582 -> 0.575 against the prior's 0.649 -> 0.655), so
+the increment is not a hub effect in the map. **At the gene level** the
+increment adds no new driver candidates: of the 1,659 (gene, arm) rows
+in which the prior puts a gene in its top 1 %, only 6 have the degree
+baseline ranking that gene in the bottom half of the network, and the
+127 genes no catalogue lists are hubs rather than new drivers (12 of
+them core machinery). And **the candidates land where the
+drivers live**: the prior's top-100 picks enrich the ERBB2 / RAS /
+MAPK pathways in 97.4 of the 100 repeats, against 63.7 for the hub
+baseline and 6.7 for a random pick.
+
 **Conclusions.** A network prior contributes to cancer-driver
 prioritisation beyond node degree, and the contribution is not
 explained by seed degree, by network size, or by the degree
@@ -129,15 +165,106 @@ one negative cell — Reactome's failure on the 2020-2024 newly-discovered
 drivers — is a coverage failure (a curator-lag failure) rather than evidence of
 a negative effect, and is reported as such: the same network is
 positive on a 2019 catalogue (+0.089), which is the prediction the
-curator-lag explanation makes. The provenance question (H2) remains
-open: separating provenance from size and coverage requires a larger
-network panel than this design supports. We report how AI was used in
+curator-lag explanation makes. The provenance question (H2) is now
+closed within this panel: the class effect does not survive the
+adjustment for size and coverage (F = 4.13, permutation p = 0.087), so
+what looked like a provenance pattern is the size-and-coverage pattern
+that §3.4 had already identified. The increment is also **a
+re-ordering of the hub list rather than a set of new genes**, it is
+**robust to perturbing both the seeds and the map**, and the four
+catalogues are **one curation dimension** rather than four votes. We report how AI was used in
 this project -- literature triage, adversarial reading of our own
 conclusions, and fully scripted presentation -- and the three
 principles it taught us: the model's most productive role is the
 adversary and the checker rather than the generator, anything a model
 touches has to be machine-verifiable, and a model inherits the bias of
 the training set, so the unfavourable controls have to be run by us.
+
+---
+
+## The figures of the paper
+
+A reader meets the figures first, so they carry the argument on their own:
+every title is a conclusion, every panel is lettered, and every caption
+says what the panel shows without naming a file on our machine. The
+files are in `figures/post_defence/`; the provenance of every number
+(the result table it comes from) is in `results/tables/figure_provenance.tsv`.
+
+**Figure 1. The design of the measurement.** The scientific question, the
+inputs (six molecular maps, four curated catalogues), the locked learner
+(RWR at alpha = 0.5, 5 x 40 folds, seed 20260926), the pre-registered
+endpoint (dAUROC = AUROC(RWR) - AUROC(degree); median +0.0809, 23 of 24
+arms positive, 20 of 24 intervals clear 0), the seven leakage controls,
+the biological landing (the ERBB2-RAS-MAPK axis; 97.4 driver pathways
+hit against 63.7 for the hub baseline), and the three things the
+measurement rules out. (`25_study_design.png`.)
+
+**Figure 2. The argument in one figure.** (A) the design; (B) the
+pre-registered margin in all 24 arms (the dashed line is the median);
+(C) the pathway landing; (D) the three things the same measurement rules
+out. (`26_hero.png`; the graphical abstract is `15_graphical_abstract.png`.)
+
+**Figure 3. The increment is neither degree nor attention.** (A) the
+decomposition: the publication count is the strongest single predictor of
+the prior's score (0.805) and the network's own part, once degree and the
+publication count are regressed out, is 0.586; (B) the degree-preserving
+rewiring null: 24 of 24 arms clear it, the median effect-size z +10.16.
+(`10_decomposition.png`, `05_rewiring.png`.)
+
+**Figure 4. The increment is a re-ordering of the hub list, not a set of
+new genes.** (A) the positive control: the drivers the literature already
+knows; (B) the genes no catalogue lists are hubs, not new drivers; (C) the
+gene-level case: one driver, six maps, the same PIK3CA at 0.812 and 0.002.
+(`20_new_candidates.png`, `14_gene_case.png`.)
+
+**Figure 5. The increment is robust to perturbing the input and the map.**
+(A) halving the seeds costs 12 % of the margin; (B) deleting the hubs from
+the map does not break it (+0.081 -> +0.091) while the degree baseline
+collapses. (`16_perturbation.png`, `21_node_perturbation.png`.)
+
+**Figure 6. The function layer cannot arbitrate.** Inside the candidate
+pool every score sits at 0.5 (the prior 0.5007, the degree 0.4948), and
+the published "degree 69.2 %" reading is a stratum-composition effect (the
+same-layer random pick reaches 81.7-96.6 %). (`02_functional.png`.)
+
+**Figure 7. The catalogues are one curation dimension, and the class
+effect does not survive.** (A) the Jaccard matrix of the four
+catalogues, the fifth catalogue of a different mechanism (CGC tier 1, 593
+genes) and the arbitration set; (B) the label main effect and the
+label-factor share of the gain; (C) the H2 class test closed by a frozen
+permutation test: F = 4.13, p = 0.087. (`22_label_dimension.png`,
+`23_h2_adjusted_test.png`.)
+
+**Figure 8. The candidates land where the drivers live.** (A) the pathway
+bubble: the Reactome pathways the prior's top-100 picks enrich, against
+the degree baseline and a random pick; (B) the mechanism map: the
+ERBB2-RAS-MAPK cascade with the catalogue drivers marked and the prior's
+rank on each gene. (`18_pathway_bubble.png`, `27_mechanism.png`.)
+
+**Figure 9. The margin decays with the catalogue's age but survives it.**
+Four generations of the IntOGen chain (2019-11-12 to 2024-09-20); 35 of 36
+cells positive. (`12_temporal.png`.)
+
+**Figure 10. The external methods.** (A) the mutation-first family does
+not recover the catalogue positives; (B) NetMix2, re-implemented as a
+licence-free MILP, against the hub baseline, arm by arm; (C) a real
+GraphSAGE does not rescue the GNN arm. (`24_netmix2_milp.png`,
+`03_mutation_vs_network.png`, `11_graphsage.png`.)
+
+**Figure 11. The design does not manufacture the margin.** (A) the
+split-design comparison: five alternative cross-validation designs, the
+pre-registered design marked, the margin moving by less than 0.0075
+AUROC; (B) the label-permutation audit: the machine does not manufacture
+the margin. (`01_split_design.png`, `04_permutation.png`.)
+
+**The supplementary figures** carry the evidence behind the argument:
+S1 the topology prior suite (`06_topology.png`), S2 the DepMap functional
+label (`07_depmap.png`), S3 the cross-method complementarity
+(`08_complementarity.png`), S4 the pathway enrichment of the drivers
+(`09_pathway.png`), S5 the H2 class medians (`13_h2.png`), S6 the positive
+controls (`17_positive_control.png`), S7 the pathway network
+(`19_pathway_network.png`); the released working-figure set of the
+repository is `P01`-`P16`.
 
 ---
 
@@ -535,7 +662,7 @@ against that class of error recurring.
 
 Across the 24 (network × label) cells at α = 0.5, ΔAUROC ranged from
 **−0.0125** (Reactome × `intogen_temporal_new`) to **+0.1711** (STRING
-physical × `ot_nolit`); **23 of 24 cells were positive** (Fig. 1, Table 1). The median cell was +0.0809 and the mean +0.0787.
+physical × `ot_nolit`); **23 of 24 cells were positive** (Figure 2B, Table 1). The median cell was +0.0809 and the mean +0.0787.
 
 Per label, the mean ΔAUROC over the six networks was +0.0821
 (`intogen2024`), +0.1058 (`ot_all`), +0.1062 (`ot_nolit`) and +0.0208
@@ -650,6 +777,12 @@ panel (§3.8).
 | Common-size cap (D-11) | the number of positives per arm | 22 of 24 arms positive after capping every network to its per-network minimum |
 | Publication-count adjustment (Control 7) | the literature volume of the positives and of the background | the literature-matched null leaves the margin essentially unchanged (mean difference **+0.0010**); the matched endpoint is positive in 28 of 30 arms |
 
+Figure 3 shows the two controls that carry the argument on their own:
+the decomposition, in which the publication count is the strongest single
+predictor of the prior's score (0.805) and the network's own part is
+0.586, and the degree-preserving rewiring null, which 24 of 24 arms
+clear (the median effect-size z +10.16).
+
 The cross-catalogue retention of 39.8 % is the honest headline for
 Control 5: the prior carries **partial** catalogue-independent signal.
 The floor is set by the `intogen_temporal_new` target, whose positives
@@ -705,27 +838,77 @@ median single network is negative (−0.0110) while the consensus is
 That is the first quantitative statement of the price of curation lag at
 the level of an ensemble.
 
-### 3.8 Provenance: an untested hypothesis
+### 3.8 Provenance: tested once, with the test frozen in advance
 
-**H2 is not tested by this design, and the paper does not claim it.** The
-provenance ablation has three classes holding three, one and two
-networks. A Kruskal–Wallis test on such a design cannot return a
-p-value below 0.1173, the smallest value attainable over all 3! = 6
-assignments of the six networks to the three classes. The published
-p = 0.50 is the absence of evidence, and the absence is *structural*
-rather than empirical: with this panel the hypothesis could not have
-been rejected even if the classes were perfectly separated.
+**H2 was tested once, and the test is registered before it was run.**
+An earlier draft of this paper argued that H2 could not be tested on
+the six-network panel at all: the provenance ablation has three classes
+holding three, one and two networks, a Kruskal–Wallis test on such a
+design cannot return a p-value below 0.1173 (the smallest value
+attainable over all 3! = 6 assignments of the six networks to the three
+classes), and the published p = 0.50 is an absence of evidence that is
+*structural* rather than empirical. That argument was right about the
+six networks and wrong as a conclusion: the panel was not the reason
+the question could not be asked.
 
-Control 11 quantifies why. Coverage is the strongest single covariate
-in the panel (partial R² = 0.47) and provenance is correlated with it
-— Reactome is both the smallest network and the least curated. Testing
-H2 properly needs a panel in which the provenance classes are separated
-from network size and coverage: more networks per class than three, one
-and two. That is a follow-up, not a result of this paper.
+**The registered test.** The pre-registration v2 §9 freezes the
+following, in this order, before any of it is computed: the
+observation is the per-network median margin over the four catalogues;
+the model is `margin ~ 1 + log10(n_nodes) + coverage + class` by
+ordinary least squares; the statistic is the partial F for the class
+term (2 degrees of freedom); the null permutes the class labels among
+the networks with the class sizes kept, 10,000 permutations, seed
+20261203; and the p-value is (1 + #{F_perm ≥ F_obs}) / (1 + 10,000).
+The panel is the **extended** one of eleven networks (the six released
+networks plus five that were already in the repository: `biogrid_curated`,
+`rna_coexp_d150k`, `rna_coexp_d250k`, `string_full400` and
+`string_full900`), so that the classes hold four protein-derived, four
+RNA-derived and three curated networks instead of three, one and two.
 
-The descriptive pattern, which we report as description and not as
-evidence, is that the RNA-derived network is the weakest class on every
-label.
+**The result.** On the eleven networks the class term gives
+**F = 4.129**, the permutation p = **0.0870**. Under the registered
+decision rule the answer is **H2 not supported: no class effect is
+detectable on this panel.** The exploratory robustness run on the
+released six-network panel gives F = 5.284, p = 0.219 (one residual
+degree of freedom; it is a note, not a test).
+
+| network | class | n nodes | coverage | the median margin |
+|---|---|---|---|---|
+| biogrid_curated | curated-literature | 15,218 | 0.890 | +0.0446 |
+| funmap | curated-literature | 10,189 | 0.673 | +0.0817 |
+| intact | curated-literature | 17,918 | 0.982 | +0.0718 |
+| reactome | curated-literature | 3,953 | 0.552 | +0.0712 |
+| rna_coexp | RNA | 9,152 | 0.595 | +0.0644 |
+| rna_coexp_d150k | RNA | 8,091 | 0.538 | +0.0778 |
+| rna_coexp_d250k | RNA | 10,103 | 0.646 | +0.0570 |
+| string_full400 | protein | 19,486 | 0.995 | +0.0745 |
+| string_full700 | protein | 15,882 | 0.973 | +0.1167 |
+| string_full900 | protein | 11,693 | 0.899 | +0.1425 |
+| string_phys700 | protein | 9,830 | 0.846 | +0.1386 |
+
+**Reading.** The class coefficients (protein as the reference, the same
+model) are RNA −0.0632 and curated-literature −0.0582, and in the raw
+medians the protein class sits about six percentage points above the
+other two (0.128 against 0.072 and 0.064). That difference does not
+survive the permutation test: p = 0.087 on eleven networks is what
+this difference looks like when the class labels carry no information.
+Control 11 explains why: coverage is the strongest single covariate in
+the panel (partial R² = 0.47) and provenance is correlated with it --
+Reactome is both the smallest network and the least curated. **The
+provenance question is therefore closed in the negative, not in the
+positive: what looked like a provenance pattern is the size-and-coverage
+pattern of §3.4, and the paper's claim does not rest on it.** A panel in
+which the classes are separated from size and coverage would still be
+the way to detect a provenance effect of the size the raw medians
+suggest; this panel cannot, and now says so with a test rather than
+with an argument.
+
+(`scripts/run_h2_adjusted_test.py`; `results/tables/h2_adjusted_test_observations.tsv`,
+`results/tables/h2_permutation_null.tsv`, `results/tables/h2_adjusted_test_summary.tsv`;
+`docs/h2_adjusted_test.md`; the frozen text in `docs/pre_registration_v2.md` §9.)
+
+Figure 7 (panels A and C) shows the Jaccard matrix this section is a
+part of and the permutation null the test is read against.
 
 ---
 
@@ -768,6 +951,9 @@ consequential limitation and it belongs in the abstract, not in a
 footnote: **the prior's contribution is a global-ranking contribution
 on the curated label systems, and it is largely a literature effect on
 newly discovered drivers.**
+
+Figure 1 is the design this control belongs to, and Figure 3 is the
+decomposition it is the counterpart of.
 
 The reader should also note what this does *not* say: the positive arms
 on the three curated labels still beat a degree-matched, literature-
@@ -1079,6 +1265,50 @@ across five catalogues of quite different provenance, a quarter of the
 between-arm spread is the network and a third is the label, and the
 largest single piece is the interaction — which network you use depends
 on which catalogue you are trying to predict.
+#### The fifth catalogue of a different mechanism: the CGC tier-1 set
+
+The fifth label above (NCG) is 65 % identical to IntOGen, so it tests
+whether a *redundant* label changes the decomposition. The question the
+teacher actually asked is sharper: are the catalogues **four independent
+pieces of evidence, or roughly one curation dimension?** Only a
+catalogue curated by a different mechanism can answer that.
+
+**The catalogue.** The Cancer Gene Census tier-1 set (593 genes) is
+curated from somatic-mutation evidence rather than by reading the
+literature, which is a different curation mechanism from the four
+canonical catalogues. It is not the DepMap functional answer key
+(Control 30) and not the NCG arbitration set. Its maximum Jaccard
+overlap with the four canonical catalogues is **0.467** (against IntOGen
+2024), below the plan's 0.5 independence threshold; with the three
+others it is 0.236, 0.153 and 0.081, and with NCG 0.744. It is
+registered as an optional fifth catalogue, not as the pre-registered
+one, so it is reported as an exploratory extension.
+
+**The result.** Six new arms were run from scratch with the released
+engine: the median ΔAUROC is **+0.0934** and all six arms are positive.
+The label main effect moves from **34.78 % to 31.35 %** of the
+between-arm spread (−3.43 pp) and the interaction from 40.07 % to
+42.53 %. The decisive number is the label-factor share of the gain:
+**97.8 % → 97.9 %** for the canonical panel against the CGC panel (the
+ClinGen panel gives 98.2 %). The F-test against the single-difficulty
+axis model is p = 0.544 (canonical: 0.382).
+
+**Reading.** A catalogue curated by a genuinely different mechanism
+**does not** add an independent vote: the share of the gain that the
+label factor explains is unchanged to within a tenth of a percentage
+point. The four catalogues are one curation dimension, and the earlier
+reading (four labels, 34.8 % of the spread) was already pointing at
+this; the fifth catalogue makes it a test rather than an inference.
+This is the strongest form of the paper's label-dimension claim
+(Figure 7A, B), and it is a negative result about the field's
+benchmark design rather than about the prior.
+
+(`scripts/run_item18_clingen.py --fifth cgc_tier1`;
+`results/tables/item18_cgc_label_jaccard_matrix.tsv`,
+`results/tables/item18_cgc_variance_decomp_comparison.tsv`,
+`results/tables/item18_cgc_label_difficulty_coefs.tsv`;
+`docs/item18_cgc_h4.md`.)
+
 ### 3.14 Where the stability of the prior comes from
 
 I.1 What is stable, and what is not
@@ -1095,7 +1325,8 @@ partitions of the *same* universe. A re-partition changes the answer
 for a gene far more than it changes the answer for the panel.
 
 That asymmetry is the result: **the benchmark's numbers are
-reproducible; the individual genes it ranks are not.** (Figure 5.)
+reproducible; the individual genes it ranks are not.** (The stability
+figures are in the supplement.)
 I.2 What drives the instability — and what does not
 
 Two things predict a gene's rank instability, and one thing we expected
@@ -1178,7 +1409,7 @@ stable ones are again not the ones with the best topology:
 correlation with the mean ΔAUROC has q ≥ 0.70). Which network
 contributes a lot and which network gives a reproducible estimate are
 two different questions, and only the second one has a topological
-answer (Figure 6).
+answer (the stability figures are in the supplement).
 
 The label matters too, in the direction the variance decomposition
 already indicated: the temporal label is the least stable label in
@@ -1227,7 +1458,8 @@ the price of curation lag at the level of an ensemble.
 The result is robust to the aggregation rule (mean of ranks, median of
 ranks and reciprocal rank fusion agree to within 0.019 on every label)
 and improves when the networks are weighted by their measured
-reliability (+0.0388 on the temporal label). (Figure 7.)
+reliability (+0.0388 on the temporal label). (The consensus figures are
+in the supplement; Figure 9 carries the temporal part of the argument.)
 
 **And the stability axis shows the cost.** The consensus is *less*
 stable per gene than any of its members (rank SD 0.0364–0.0528 against
@@ -1503,6 +1735,8 @@ specific question: are the genes the prior puts at the top of the
 ranking -- excluding the label's own positives -- more likely to be
 **required** in a cancer cell line?
 
+(Figure S2 carries the functional validation itself.)
+
 We use DepMap's CRISPR gene-effect matrix (**1,361 cell lines**) and
 its expression matrix. A gene counts as essential in a cell line when
 its CERES score is below **−0.5** and it is expressed
@@ -1761,11 +1995,15 @@ designs after seeing this table would be exactly the post-hoc choice this
 project is built to avoid -- and report the comparison as a sensitivity
 analysis.
 
-**Figure 5.** (A) 每个臂的 margin 在六种设计之间的取值范围，预注册设计的取值单独标出，
-唯一的负臂已标注；每段都很短——任何臂的 margin 在设计之间变动不超过 0.0075 AUROC。
-(B) 唯一会变的量：最保守的基因簇区间宽度，以预注册设计为基准表示，柱上标注绝对宽度；
-10 折的两个设计最宽（+1.6 % 与 +2.3 %）。每种设计下都是 23/24 个臂为正、
-repeat 层区间认证 24/24、基因簇 bootstrap 认证 20/24。
+**Figure 11A.** (A) The range of the margin of each arm across the six
+designs, with the pre-registered design marked on its own and the only
+negative arm labelled; every segment is short -- no arm's margin moves by
+more than 0.0075 AUROC between designs. (B) The only quantity that does
+move: the width of the most conservative gene-cluster interval, shown
+relative to the pre-registered design with the absolute width on the bar;
+the two ten-fold designs are the widest (+1.6 % and +2.3 %). Under every
+design 23 of 24 arms are positive, the repeat-level interval certifies
+24 of 24 and the gene-cluster bootstrap 20 of 24.
 
 **Source:** `scripts/run_c23_split_design.py`,
 `results/tables/c23_split_design_arms.tsv`,
@@ -1785,6 +2023,9 @@ hubness is accounted for. Control 24 asks both, on the same held-out
 negative pools as §F.21 (the pool holds 753 candidate genes at the median,
 384 to 1,082 across the arms), the same 24 arms, the same folds and the
 same alpha = 0.5.
+
+Figure 6 is this control: inside the candidate pool every score sits at
+0.5, so the functional layer cannot arbitrate between the methods.
 
 **Q1 -- the gene level.** For every arm, fold and cell line, the AUROC for
 discriminating the functionally essential genes *inside the candidate pool*,
@@ -1942,6 +2183,59 @@ pre-registered endpoint is touched.
 `results/tables/c25_mutation_vs_network.tsv`,
 `results/tables/c25_recurrence.tsv`, `results/tables/c25_summary.tsv`;
 `docs/c25_mutation_vs_network.md`.)
+
+---
+
+**25c -- the mutation-first family without a commercial solver.** The
+comparison above is between two *readouts* of the same mutation data.
+The stronger version of the teacher's question is whether a mutation-first
+*method* -- one that searches the network for a subnetwork whose mutation
+profile is unusually dense -- finds the catalogue's drivers without the
+catalogue. The canonical method of that family is NetMix2, and its
+subnetwork step is a MIQCP that the size-limited licence refuses, so it
+could not be run here as published.
+
+**What we ran.** The same program written as a **MILP** (McCormick
+envelopes for the binary products) and solved with **HiGHS** through
+`scipy.optimize.milp`, which needs no licence; the rest of the pipeline
+is the published one (the mutation heat, the Poisson p-values of the
+mutation count against the background rate, the upstream's own local
+FDR, the PPR kernel, the similarity threshold, the same alpha and rho).
+Six networks x four catalogues, 24 arms, every solve optimal. What this
+is **not** is the original Gurobi run: the McCormick relaxation of a
+bilinear term is an approximation, so every number below reads as "the
+NetMix2 objective solved without a commercial solver".
+
+| | the median AUROC over the 24 arms | the arms above the hub baseline |
+|---|---|---|
+| the NetMix2-MILP score minus the degree baseline | **−0.0324** | **11 of 24** |
+
+Per network (the median over the four catalogues): FunMap **+0.077**
+and RNA co-expression **+0.087** are above the hub baseline; STRING
+physical −0.026, Reactome −0.072 and IntAct −0.090 are below it, and
+STRING full −0.121 is the weakest.
+
+**Reading.** The mutation-first family **does not recover the
+catalogue positives without the catalogue**: it wins on the two
+*proximity* maps, where a dense protein neighbourhood carries
+co-expression signal, and it loses on the curated interaction maps,
+where the hub baseline is the better predictor. The pattern is the same
+one the earlier mutation-score comparison found from the other side
+(§3.22a): where a direct mutation count exists it dominates, and the
+network-only methods do not replace it. The licence-free re-implementation
+removes the one excuse that the comparison could not be made at all, and
+the answer it gives is the negative one.
+
+**Caveats.** The MILP is an approximation of the published program, the
+comparison is one family member against the hub baseline rather than
+against the whole literature of mutation-first methods, and the
+exploratory status is unchanged (amendment 4). The HotNet2 family is
+covered by the earlier comparison (`03_mutation_vs_network.png`).
+
+(`scripts/run_netmix2_milp.py`; `results/tables/c37_netmix2_milp.tsv`,
+`results/tables/c37_netmix2_milp_arms.tsv`; `docs/c37_netmix2_milp.md`.)
+
+Figure 10 shows the comparison arm by arm.
 
 ---
 
@@ -2352,6 +2646,8 @@ all three are zero are the newest-driver label, whose 152 drivers are not
 concentrated in any significantly enriched pathway at all -- which is
 itself the answer for that label.
 
+Figure 8A is the pathway-level picture of the same result.
+
 **What this means for the claim.** It gives the gene-level result a
 biological reading: the increment over degree is not a shift of the
 ranking among near-equals, it is a shift towards the genes that sit in
@@ -2460,6 +2756,114 @@ is touched.
 
 ---
 
+### 3.30 The map itself can be perturbed without breaking the margin
+
+Control 14 perturbs the *input* of the prior (it drops a fraction of the
+training seeds). The harder version of the same question perturbs the
+**map**: if the increment is a topological effect, deleting the hubs --
+the very nodes the increment is built on -- should destroy it; if the
+increment is a re-ordering of the hub list, deleting them should not.
+
+**The design.** Three networks (funmap = protein, rna_coexp = RNA,
+reactome = curated), two catalogues (`intogen2024`, `ot_all`), 50 folds
+per arm (10 of the 40 released repeats), the locked learner and the
+released splits. The top 1 %, 5 % and 10 % of the degree nodes are
+deleted, and a **size-matched random** set of nodes is deleted as the
+control. The seeds and the test genes are never deleted, so only the
+network changes.
+
+| the perturbation | the median margin | the prior's median catalogue AUROC | the degree baseline's |
+|---|---|---|---|
+| none (the released map) | +0.0813 | 0.6492 | 0.5819 |
+| a size-matched random 5 % | +0.0839 | 0.6513 | 0.5816 |
+| the top 1 % of the hubs | +0.0816 | 0.6501 | 0.5804 |
+| the top 5 % of the hubs | **+0.0890** | 0.6546 | 0.5748 |
+| the top 10 % of the hubs | **+0.0910** | 0.6547 | 0.5745 |
+
+**Reading.** Deleting the hubs does not break the margin: it rises
+slightly (+0.081 -> +0.091) while the **degree baseline collapses** (the
+median catalogue AUROC 0.582 -> 0.575, against the prior's 0.649 ->
+0.655). The removal of the hubs takes away exactly what the baseline
+lives on and leaves the increment intact, which is the strongest single
+statement the project can make about the mechanism: **the network signal
+is not the hubs**. The rank correlation with the unperturbed ranking
+stays at 0.95-0.999 and the top-100 overlap at 0.74-0.98, so the
+*ordering* of the candidates also survives the deletion of a tenth of
+the network.
+
+Two controls are worth naming because they cut against the reading if
+ignored: deleting a size-matched random set of nodes changes the margin
+by +0.003 (so the effect is not simply "a smaller network"), and the
+per-arm changes are not uniform (reactome x ot_all falls by 0.008 at
+the 10 % level while rna_coexp x intogen2024 rises by 0.016).
+
+**Caveats.** Six arms, not 24; 50 folds per arm, not 200; the deleted
+nodes are the degree hubs by construction, so this is the strongest
+version of the perturbation, not a neutral one. **Exploratory**
+(amendment 4): the pre-registered endpoint is untouched.
+
+(`scripts/run_node_perturbation.py`; `results/tables/node_perturbation.tsv`,
+`results/tables/node_perturbation_summary.tsv`; `docs/node_perturbation.md`.)
+
+Figure 5 (panel B) is the picture of this experiment.
+
+---
+
+### 3.30b At the gene level the increment adds no new drivers
+
+The endpoint so far is an AUROC per arm, which cannot say **which
+genes** the increment moves. The teacher's question -- what does the
+network prior actually find? -- needs the gene level.
+
+**The atlas.** The per-gene stability table scores every gene of every
+network with the fold's seeds, so the prior's percentile rank and the
+degree baseline's percentile rank live in the same universe and can be
+compared gene by gene.
+
+1. **The topology almost never finds a gene the hub baseline misses.**
+   In the 1,659 (gene, arm) rows in which the prior puts a gene in its
+   top 1 %, only **6** have the degree baseline ranking that gene in the
+   bottom half of the network, and the median degree percentile of the
+   top-1 % genes is 0.012 (smaller = a bigger hub). The network's list
+   is a re-ordering of the hubs.
+2. **The genes the prior ranks at the top are the textbook drivers.**
+   239 genes are in the prior's top 1 % in at least a quarter of their
+   arms, and 112 of them are catalogue drivers (TP53, EGFR, KRAS, PTEN,
+   MYC, BRCA1, ERBB2, AKT1, SMAD4, JAK2, ...). This is the positive
+   control: the pipeline returns what everyone already knows.
+3. **The 127 genes no catalogue lists are not missed drivers.** Their
+   median degree percentile is 0.285, so they are hubs. 12 of the 127
+   are core machinery by name (the histones, the ribosomal and the
+   proteasome genes: H3C12, RPS3, RPS27A, UBB, UBC, ...), and the other
+   115 are uncurated genes of the ordinary kind (JUN, SOX2, TRAF6,
+   CDC42, CD44, DISC1, ...). None of the 127 is a catalogue driver, and
+   none of them is a driver in any Reactome pathway.
+
+**Reading.** **The answer is a negative result, and it is the honest
+one.** The network prior does not surface a special set of new driver
+candidates: at the gene level it promotes the same genes the hub
+baseline promotes, and the handful of genes it puts at the top that no
+catalogue lists are housekeeping hubs. The +0.08 AUROC increment is a
+diffuse re-ordering of the hub list, not a different set of genes --
+which is consistent with the decomposition of §3.29 (the contribution
+beyond degree *and* the publication count is 0.578) and with the
+pathway result (§3.28: the prior's candidates point at the drivers'
+pathways, but so do the hubs'). A gene in none of the four catalogues is
+a **candidate**, not a driver, and this table does not change that.
+
+**Caveats.** The ranks are percentile ranks inside the network, not
+AUROC, so the comparison is descriptive; the "promoted" counts are
+counts of rows, not tests, and no p-value is attached to them.
+**Exploratory** (amendment 4).
+
+(`scripts/build_gene_level_findings.py`; `results/tables/gene_level_increment.tsv`,
+`results/tables/new_candidates.tsv`; `docs/gene_level_increment.md`.)
+
+Figure 4 (panels A and B) is the gene-level picture; Figure 8 (panel B)
+is the pathway-level consequence of the same fact.
+
+---
+
 ### 4.1 What the benchmark establishes
 
 The headline is a negative-space claim with a positive-space
@@ -2495,7 +2899,7 @@ removed:
 
 ### 3.31 A real GraphSAGE control
 
-Control 35: a real GraphSAGE control
+Control 35: a real GraphSAGE control (Figure 10C)
 
 The GNN arm in this paper is a self-written Node2Vec with p = q = 1, that
 is the DeepWalk limit, and it was found to have four protocol defects
@@ -2552,7 +2956,7 @@ therefore self-contained: the rest of the benchmark does not need it.
 
 ### 3.32 The temporal transfer matrix
 
-Control 36: the temporal transfer matrix
+Control 36: the temporal transfer matrix (Figure 9)
 
 IntOGen has no 2021 or 2022 release, so the plan's per-year split cannot
 be built from it; what the catalogue offers is a **four-generation chain**
@@ -2762,9 +3166,16 @@ The two additions to the results above change what this study can claim. **First
 
 ### 4.4 Limitations
 
-1. **H2 is untested** (structural; §3.8).
+1. **H2 is tested once and not supported** (F = 4.13, permutation
+   p = 0.087; §3.8). The test is registered and run on eleven networks,
+   but eleven networks and three classes is still a thin panel, and the
+   raw class medians (the protein class about six points above the other
+   two) are what a larger panel would have to reproduce before the
+   negative answer could be called final.
 2. **Provenance is confounded with coverage**, and coverage is the
-   strongest covariate in the panel (§3.4, §3.8).
+   strongest covariate in the panel (§3.4, §3.8). The frozen test adjusts
+   for size and coverage, so what it rules out is a class effect *beyond*
+   them; it cannot rule out a class effect that coverage generates.
 3. **The `intogen_temporal_new` label is partly a cohort-size slice**
    rather than a pure time slice: driver detection is confounded with
    cohort size (Martínez-Jiménez et al. 2020; Repana et al. 2019), and
@@ -2813,7 +3224,12 @@ The two additions to the results above change what this study can claim. **First
 
 ### 4.5 What would change the conclusion
 
-Four experiments, in order of how much they would move the paper. (i) **Re-derive the background** from NCG and ClinGen with explicit exclusion and re-run the factorial: this is the cheapest and the most likely to change the numbers. (ii) **A blind expert-panel challenge** on a held-out set of candidates, the way Boutros et al. recommend: our evaluation is still self-referential, and a hidden answer key is the only cure. (iii) **A seed-perturbation experiment**: delete 10 % and 30 % of the seed drivers and measure how the prediction changes, which tests the seed-count law directly and separates "topology" from "seed count". (iv) **A second fixed learner.** Two thirds of this is now done: a
+Four experiments, in order of how much they would move the paper. (i) **Re-derive the background** from NCG and ClinGen with explicit exclusion and re-run the factorial: this is the cheapest and the most likely to change the numbers. (ii) **A blind expert-panel challenge** on a held-out set of candidates, the way Boutros et al. recommend: our evaluation is still self-referential, and a hidden answer key is the only cure. (iii) ~~**A seed-perturbation experiment**~~ **done**: the seeds were
+cut to 90 / 70 / 50 % (the margin falls by 2 / 6 / 12 %), and a second
+perturbation layer deletes the hubs from the map itself (§3.30). What
+would still move the paper is a **node-perturbation panel of the full
+24 arms** and a **gene-level answer key** that does not come from the
+four catalogues. (iv) **A second fixed learner.** Two thirds of this is now done: a
 seed-using learner from a different family (the proximity learner of
 Control 17: 16 of 24 arms, median +0.011) and a stronger baseline from
 the centrality family (Control 19: closeness beats degree in all 24
@@ -2932,9 +3348,14 @@ arms, and against the strongest baseline the margin is positive in 19
 of 24 arms with a median of +0.046), and the label main effect is one
 difficulty axis rather than five curation philosophies. The single
 negative cell is a coverage failure rather than evidence of a negative
-effect, and the provenance question remains open — not because the data
-are inadequate but because the panel is too small to separate provenance
-from size and coverage.
+effect, and the provenance question is now closed in the negative
+within this panel: the class effect does not survive the adjustment for
+network size and coverage (F = 4.13, permutation p = 0.087), so what
+looked like a provenance pattern is the size-and-coverage pattern of
+§3.4 and the paper does not rest on it. The increment is also a
+re-ordering of the hub list rather than a set of new genes, it survives
+perturbing both the seeds and the map, and the four catalogues are one
+curation dimension rather than four independent votes.
 
 ---
 
@@ -2946,6 +3367,7 @@ from size and coverage.
 * **Co-primary endpoints.** `results/tables/pauc_top10.tsv`, `pauc_top10_summary.tsv`, `docs/pauc_top10.md`.
 * **Per-control tables.** `results/tables/control8_seed_degree_summary.tsv`, `control9_size_adjustment.tsv`, `control9_size_model.tsv`, `control10_random_input_summary.tsv`; the pre-existing controls in `a5_p_values.tsv`, `w5_p_values.tsv`, `d09_table.tsv`, `d11_table.tsv`, `d12_table.tsv`, `d3_split_invariants.tsv`, `d4_v1_vs_v2_comparison.tsv`, `control7_matched_null.tsv`.
 * **Ground truth and manuscript verification.** `review/ground_truth.tsv` (1007 recomputed quantities) and `review/verification_report.txt`.
+* **The figure set of the paper.** `figures/post_defence/` -- the eleven main figures and the supplementary ones (27 drawn figures plus the released working-figure set `P01`-`P16`); the order and the caption of each are in `docs/paper_figure_plan.md` and in the manuscript's own figure legend, and the result table every number comes from is in `results/tables/figure_provenance.tsv`.
 
 ## Author contributions
 

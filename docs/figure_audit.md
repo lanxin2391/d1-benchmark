@@ -1,6 +1,6 @@
 # The figure audit: every figure against the checklist
 
-**Date:** 2026-12-03
+**Date:** 2026-12-04
 **The checklist** (from the course reference and the downloaded papers):
 the title is a conclusion; the panels are lettered; the axes carry units
 and the sample size is stated; a legend whenever there are two or more
@@ -9,7 +9,8 @@ figure; the semantic colour is consistent; the text is at least 8 pt at
 the final size; the figures are in the paper's story order; the set
 contains the design and mechanism schematics.
 
-## The working figures (24 in `figures/post_defence/`)
+## The working figures (27 drawn + the released set `P01`-`P16` in
+`figures/post_defence/`)
 
 | # | the figure | the checklist | the action |
 |---|---|---|---|
@@ -37,26 +38,46 @@ contains the design and mechanism schematics.
 | 22 | the label dimension | title ok | keep (main Fig. 7) |
 | 23 | the H2 permutation test | title ok | keep (main Fig. 7) |
 | 24 | the NetMix2 arm | title ok; the catalogue colours clash with the method colours | apply the palette (fig24) |
+| 25 | the study design | **new**: the question, five boxes, the numbers, the three limits | keep (main Fig. 1) |
+| 26 | the hero figure | **new**: the design, the margin, the landing, the bounds | keep (main Fig. 2) |
+| 27 | the mechanism map | **new**: the ERBB2-RAS-MAPK cascade with the gene names and the prior's ranks | keep (main Fig. 8B) |
 
-## The gaps the audit exposes
+## The gaps the audit exposed -- and what was done about them
 
 1. **No design schematic** -- the single biggest gap, and the one the
-   reference examples all have as Figure 1.
+   reference examples all have as Figure 1. **Closed:** `25_study_design.png`
+   (Fig. 1), a full-page figure: the question, the five boxes with their
+   numbers, the landing, and the three things the measurement rules out.
 2. **No hero figure** -- no single figure a reviewer can read to get the
-   whole argument.
-3. **No mechanism figure with named genes** -- the biological story is
-   currently told only through a pathway bubble; the exemplar in the
-   course PDF (the alpha-KG biosensor) draws the pathway with the gene
-   names and reads it like a sentence.
-4. **The colour semantics drift** between figures (the prior is violet
-   in some, blue in others).
+   whole argument. **Closed:** `26_hero.png` (Fig. 2).
+3. **No mechanism figure with named genes** -- **Closed:** `27_mechanism.png`
+   (Fig. 8B), the ERBB2-RAS-MAPK cascade drawn with the gene names, the
+   catalogue drivers marked and the prior's rank on each gene.
+4. **The colour semantics drift** between figures. **Closed:** one
+   semantic palette across the whole set (the purple of the course
+   slides): the prior `#6E4799`, the degree baseline `#472B66`, a random
+   pick `#A9A4B0`, the catalogues in `#9B7BB5` / `#B76A8A` / `#C9A227` /
+   `#C9B2D8`, the grids `#E8E4EE`, the ink `#241F2B`, the muted `#6E6878`.
 5. **Two pairs of figures say the same thing** (09 vs 18, 13 vs 23) --
-   one of each goes to the supplement.
+   **Closed:** 09 and 13 are in the supplement, 18 and 23 are in the main
+   set.
 6. **A few captions omit the sample size** (the number of arms and folds).
+   **Closed:** the captions carry the design (the arms, the folds, the
+   seeds).
+7. **The captions named files on our machine.** **Closed:** the caption
+   helper strips the source line; the provenance lives in
+   `results/tables/figure_provenance.tsv` and in the manuscript's figure
+   legend.
+8. **Text overlapping text.** **Closed:** the caption is measured and the
+   panels are moved up to make room for it (`finish()` in
+   `scripts/make_post_defence_figures.py`); the page-width legibility
+   check (`scripts/audit_figure_legibility.py`) reports no figure whose
+   text falls below 8 pt.
 
 ## The plan
 
 `docs/paper_figure_plan.md` -- the story, the order, the palette and the
-three schematics. The schematics are built as `25_study_design.png`,
-`26_hero.png` and `27_mechanism.png`; the graphical abstract is redrawn;
-then the palette pass, the caption pass and the legibility check.
+three schematics. All of it is built: the schematics as
+`25_study_design.png`, `26_hero.png` and `27_mechanism.png`, the
+graphical abstract redrawn, the palette applied, the captions rewritten
+for a reader and the legibility check run.

@@ -1,6 +1,6 @@
 # The paper's figures: the story, the order, and what is missing
 
-**Date:** 2026-12-03
+**Date:** 2026-12-04
 **Why:** the supervisor's 12-2 point -- a reviewer reads the figures first,
 so the figures have to carry the argument on their own; the course
 reference (`Week11_Real-World Mult-omics Case Study.pdf`) shows what that
@@ -33,7 +33,7 @@ question.
 | **Fig. 9** | the increment decays with the catalogue's age but survives it (four generations, 35/36 cells positive) | `12_temporal.png` |
 | **Fig. 10** | the external methods: the mutation-first methods do not recover the catalogue positives (HotNet2; NetMix2 re-implemented as a licence-free MILP), and a real GraphSAGE does not rescue the GNN arm | `24_netmix2_milp.png`, `03_mutation_vs_network.png`, `11_graphsage.png` |
 | **Fig. 11** | the split design and the permutation audit (the design does not change the verdict; the machine does not manufacture the margin) | `01_split_design.png`, `04_permutation.png` |
-| the graphical abstract | the whole story on one page | `15_graphical_abstract.png` (to be redrawn) |
+| the graphical abstract | the whole story on one page | `15_graphical_abstract.png` (redrawn in the same palette) |
 | the supplement | the remaining working figures: the topology suite, the cross-method overlap, the DepMap functional label, the H2 class effect, the label dimension detail, the node perturbation | `06`, `07`, `08`, `13`, `22`, `21` |
 
 The rule: **the main figures carry the argument, the supplement carries the
@@ -65,22 +65,29 @@ driver gene discovery strategy"; `P1_funmap`, `P5_intogen`):
    after the figure is placed on the page).
 8. **The story order above**, with the schematics in place.
 
-## 4. The semantic palette (to be applied everywhere)
+## 4. The semantic palette (applied to the whole set)
+
+The palette is the one of the course slides (`Week11_Real-World
+Mult-omics Case Study.pdf`): purple carries the network, everything else
+is a neutral or an accent.
 
 | the series | the colour | where |
 |---|---|---|
-| the network prior (RWR) | violet `#4a3aa7` | every figure where the prior is a series |
-| the degree baseline | blue `#2a78d6` | ditto |
-| a random pick | grey `#9aa0a6` | ditto |
-| the mutation score | orange `#eb6834` | fig03, fig24 |
-| the residual (prior with degree and the publication count removed) | aqua `#1baf7a` | fig10 |
-| the publication count | yellow `#eda100` | fig10 |
-| the catalogues | IntOGen 2024 = blue, OT all = aqua, OT no-lit = yellow, OT temporal = magenta `#e87ba4` | fig18, fig24 |
+| the network prior (RWR) | violet `#6E4799` | every figure where the prior is a series |
+| the degree baseline | deep violet `#472B66` | ditto |
+| a second method (the Node2Vec arm, the degree-orthogonalised residual) | mid violet `#9B7BB5` | fig10, fig11, fig26 |
+| the publication count | sand `#C9A227` | fig10 |
+| a random pick, a null, a baseline | grey `#A9A4B0` | every null |
+| the catalogues | IntOGen 2024 `#6E4799`, OT all `#B76A8A`, OT no-lit `#C9A227`, OT 2020-2024 new `#C9B2D8` | fig19, fig24, fig26 |
+| the panels | lavender `#F3EBFD`, the deeper `#E7DCF1` | fig22, fig25 |
+| the grid | `#E8E4EE` | every figure |
+| the ink | `#241F2B` | every figure |
+| the muted text (the captions) | `#6E6878` | every caption |
 
 Where a figure uses a colour for a different quantity (fig22's label
-main effect vs the label-factor share), the caption must say so.
+main effect against the label-factor share), the caption says so.
 
-## 5. The three schematics to build
+## 5. The three schematics (built)
 
 1. **25_study_design.png** -- the "Experimental Design" figure: the
    scientific question, then five boxes (the inputs; the locked learner;
@@ -94,3 +101,18 @@ main effect vs the label-factor share), the caption must say so.
    drawn with the gene names, the catalogue drivers marked, the prior's
    ranks on each gene, and the statement that 16 of 24 arms carry at
    least four of these genes in the prior's top 1 %.
+
+## 6. What was built (2026-12-04)
+
+* The eleven main figures and the supplementary ones are in
+  `figures/post_defence/`: 27 drawn figures plus the released working
+  set `P01`-`P16`.
+* The legend of the eleven main figures is in the manuscript itself
+  (`docs/research_report_draft.md`, "The figures of the paper"), so the
+  text and the files cannot drift apart silently.
+* The provenance of every number -- which result table each figure reads
+  -- is in `results/tables/figure_provenance.tsv`.
+* The caption rule: the caption says what the reader sees, never a file
+  name on our machine; the panels are measured and moved up so that no
+  caption can overlap a label; the page-width legibility check reports
+  no figure whose text falls below 8 pt.
