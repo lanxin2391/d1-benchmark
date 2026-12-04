@@ -23,10 +23,25 @@ from matplotlib.patches import FancyArrowPatch
 ROOT = Path(r"D:\Grade3\swxxx\final\D1\d1-benchmark")
 OUT = ROOT / "figures" / "post_defence" / "27_mechanism.png"
 
-INK, MUTED = "#2a2723", "#8c877d"
-BLUE, AQUA, YELLOW, VIOLET, RED, ORANGE = (
-    "#2a78d6", "#1baf7a", "#eda100", "#4a3aa7", "#e34948", "#eb6834")
-GREY = "#9aa0a6"
+# the palette of the course slides: one deep purple carries the focus
+INK = "#241F2B"
+MUTED = "#6E6878"
+PURPLE = "#6E4799"
+PURPLE_DEEP = "#472B66"
+PURPLE_MID = "#9B7BB5"
+PURPLE_PALE = "#C9B2D8"
+LAVENDER = "#F3EBFD"
+ROSE = "#B76A8A"
+SAND = "#C9A227"
+GREY = "#A9A4B0"
+GRID = "#E8E4EE"
+VIOLET = PURPLE
+BLUE = PURPLE_MID
+AQUA = ROSE
+YELLOW = SAND
+ORANGE = ROSE
+RED = "#A8455F"
+MAGENTA = PURPLE_PALE
 
 # the cascade: (the step name, the genes) from the receptor down to MAPK
 STEPS = [
@@ -72,8 +87,8 @@ def main() -> int:
         r_pt = 10.5 + 5.0 * (1 - min(rank, 0.4) / 0.4) if np.isfinite(
             rank) else 11.0
         ax.scatter([x], [y], s=3.4 * r_pt ** 2, color=core,
-                   edgecolor=ORANGE if in_cat >= 3 else INK, linewidth=1.1,
-                   zorder=3)
+                   edgecolor=ORANGE if in_cat >= 3 else INK,
+                   linewidth=1.1, zorder=3)
         ax.text(x, y, g, ha="center", va="center", fontsize=8.2,
                 color="white" if in_cat >= 2 else INK, zorder=4,
                 fontweight="bold")
@@ -144,11 +159,10 @@ def main() -> int:
            "says in how many of the four curated catalogues a gene is a "
            "driver, the number under each gene is the prior's median "
            "percentile rank over the arms in which the gene appears "
-           "(smaller = nearer the top of the prioritised list). Source: "
-           "results/tables/stability_per_gene.tsv, "
-           "data/processed/labels/*.tsv.")
-    fig.text(0.03, 0.012, "\n".join(textwrap.wrap(cap, width=92)),
-             fontsize=8.8, color=MUTED, va="bottom", ha="left")
+           "(smaller = nearer the top of the prioritised list).")
+    fig.text(0.03, 0.012, "\n".join(textwrap.wrap(cap, width=88)),
+             fontsize=8.8, color=MUTED, va="bottom", ha="left",
+             linespacing=1.45)
     fig.savefig(OUT, dpi=200, bbox_inches="tight", facecolor="white")
     print("  ", OUT.name)
     return 0

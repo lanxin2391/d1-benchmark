@@ -1,50 +1,47 @@
-"""The legibility audit: the smallest text in every figure, at the width the
-figure will have on the page (16.4 cm, the report's text width)."""
+"""The legibility audit, measured on the saved files (the ground truth)."""
 import pathlib
 import re
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-SRC = (ROOT / 'scripts/make_post_defence_figures.py').read_text(
-    encoding='utf-8')
-PAGE_CM = 16.4
+from PIL import Image
 
-funcs = re.split(r'\ndef ', SRC)
-rows = []
-for f in funcs[1:]:
-    name = f.split('(')[0]
-    if not name.startswith('fig'):
-        continue
-    m = re.search(r'figsize=\(([\d.]+),\s*([\d.]+)\)', f)
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+PAGE_CM = 16.4
+FIG = ROOT / "figures" / "post_defence"
+
+SRC = (ROOT / "scripts/make_post_defence_figures.py").read_text(
+    encoding="utf-8")
+MECH = (ROOT / "scripts/make_mechanism_figure.py").read_text(encoding="utf-8")
+
+# the minimum font used in each figure, from the source
+mins = {}
+for part in re.split(r'(?=\ndef )', SRC):
+    m = re.match(r'\s*def (fig\d+)\(\)', part)
     if not m:
         continue
-    w_in, h_in = float(m.group(1)), float(m.group(2))
-    w_cm = w_in * 2.54
-    scale = PAGE_CM / w_cm
-    # the font sizes used in the figure
-    sizes = [float(x) for x in re.findall(r'fontsize=([\d.]+)', f)]
-    if not sizes:
-        continue
-    # the default sizes the rcParams set (13 axes, 11 ticks, 10 caption)
+    sizes = [float(x) for x in re.findall(r'fontsize=([\d.]+)', part)]
     sizes += [13.0, 11.0, 10.0]
-    eff = [s * scale for s in sizes]
-    rows.append((name, w_in, h_in, scale, min(sizes), min(eff)))
-
-MECH = (ROOT / 'scripts/make_mechanism_figure.py').read_text(
-        encoding='utf-8')
+    mins[m.group(1)] = min(sizes)
 mm = re.search(r'figsize=\(([\d.]+),\s*([\d.]+)\)', MECH)
-if mm:
-    w_in = float(mm.group(1))
-    scale = PAGE_CM / (w_in * 2.54)
-    sizes = [float(x) for x in re.findall(r'fontsize=([\d.]+)', MECH)]
-    sizes += [13.0, 11.0, 10.0]
-    rows.append(('fig27', w_in, w_in, scale, min(sizes),
-                 min(sizes) * scale))
+sizes = [float(x) for x in re.findall(r'fontsize=([\d.]+)', MECH)] + \
+    [13.0, 11.0, 10.0]
+mins['fig27'] = min(sizes)
 
-print(f"{'figure':8s} {'width':>7s} {'scale':>7s} {'min pt':>7s} "
+rows = []
+for png in sorted(FIG.glob("*.png")):
+    key = png.stem.split('_')[0]
+    if key not in mins:
+        continue
+    w_cm = Image.open(png).size[0] / 200 * 2.54
+    scale = PAGE_CM / w_cm
+    eff = mins[key] * scale
+    rows.append((key, w_cm, scale, mins[key], eff))
+
+print(f"{'figure':8s} {'saved cm':>9s} {'scale':>7s} {'min pt':>7s} "
       f"{'at 16.4 cm':>11s}  verdict")
-for name, w_in, h_in, scale, mn, eff in sorted(rows, key=lambda r: r[5]):
+for key, w_cm, scale, mn, eff in sorted(rows, key=lambda r: r[4]):
     verdict = 'OK' if eff >= 8.0 else ('marginal' if eff >= 7.0 else 'TOO SMALL')
-    print(f"{name:8s} {w_in:6.1f}\" {scale:7.2f} {mn:7.1f} {eff:11.2f}  "
+    print(f"{key:8s} {w_cm:9.2f} {scale:7.2f} {mn:7.1f} {eff:11.2f}  "
           f"{verdict}")
+bad = [r for r in rows if r[4] < 7.0]
 print()
-print(f"the page text width: {PAGE_CM} cm")
+print('the figures whose text is too small:', [r[0] for r in bad] or 'none')
