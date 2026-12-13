@@ -1,0 +1,13 @@
+step	label	scorer	n_pathways	n_driver_pathways	n_driver_genes	n_folds_significant
+the receptor -> RAS switch (ERBB2/EGFR -> GRB2:SOS1 -> RAS)	intogen2024	the prior	17	17	10	3190
+the receptor -> RAS switch (ERBB2/EGFR -> GRB2:SOS1 -> RAS)	intogen2024	degree	17	17	10	2430
+the receptor -> RAS switch (ERBB2/EGFR -> GRB2:SOS1 -> RAS)	intogen2024	a random pick	17	17	10	1192
+the receptor -> RAS switch (ERBB2/EGFR -> GRB2:SOS1 -> RAS)	ot_all	the prior	17	17	20	3475
+the receptor -> RAS switch (ERBB2/EGFR -> GRB2:SOS1 -> RAS)	ot_all	degree	17	17	20	2393
+the receptor -> RAS switch (ERBB2/EGFR -> GRB2:SOS1 -> RAS)	ot_all	a random pick	17	17	20	1169
+the RAF -> MAP2K -> MAPK cascade	intogen2024	the prior	60	26	7	6304
+the RAF -> MAP2K -> MAPK cascade	intogen2024	degree	60	26	7	3731
+the RAF -> MAP2K -> MAPK cascade	intogen2024	a random pick	60	26	7	4287
+the RAF -> MAP2K -> MAPK cascade	ot_all	the prior	60	60	13	9871
+the RAF -> MAP2K -> MAPK cascade	ot_all	degree	60	60	13	3669
+the RAF -> MAP2K -> MAPK cascade	ot_all	a random pick	60	60	13	3438
