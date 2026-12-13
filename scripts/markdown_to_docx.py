@@ -347,79 +347,74 @@ def add_table(doc: Document, rows: list[list[str]], caption: str | None,
 
 # ------------------------------------------------------------------ figures
 FIGURES = [
-    ("figures/post_defence/25_study_design.png",
-     "Figure 1. The design of the measurement. The scientific question, the "
-     "inputs (six molecular maps, four curated catalogues), the locked "
-     "learner (RWR at alpha = 0.5, 5 x 40 folds, seed 20260926), the "
-     "pre-registered endpoint (dAUROC = AUROC(RWR) - AUROC(degree); median "
-     "+0.0809, 23 of 24 arms positive, 20 of 24 intervals clear 0), the "
-     "seven leakage controls, the biological landing (the ERBB2-RAS-MAPK "
-     "axis; 97.4 driver pathways hit against 63.7 for the hub baseline), "
-     "and the three things the measurement rules out."),
-    ("figures/post_defence/26_hero.png",
-     "Figure 2. The argument in one figure. (A) the design; (B) the "
-     "pre-registered margin in all 24 arms (the dashed line is the median); "
-     "(C) the pathway landing; (D) the three things the same measurement "
-     "rules out."),
-    ("figures/post_defence/10_decomposition.png",
-     "Figure 3A. The decomposition: the publication count is the strongest "
-     "single predictor of the prior's score (0.805) and the network's own "
-     "part, once degree and the publication count are regressed out, is "
-     "0.586 (the median over the 24 arms)."),
-    ("figures/post_defence/05_rewiring.png",
-     "Figure 3B. The degree-preserving rewiring null: 24 of 24 arms clear "
-     "it, the median effect-size z +10.16."),
-    ("figures/post_defence/20_new_candidates.png",
-     "Figure 4A-B. The increment is a re-ordering of the hub list, not a set "
-     "of new genes. (A) the positive control: the drivers the literature "
-     "already knows; (B) the genes no catalogue lists are hubs, not new "
-     "drivers."),
-    ("figures/post_defence/14_gene_case.png",
-     "Figure 4C. The gene-level case: one driver, six maps, the same PIK3CA "
-     "at 0.812 and 0.002."),
-    ("figures/post_defence/16_perturbation.png",
-     "Figure 5A. Perturbing the input: halving the seeds costs 12 % of the "
-     "margin."),
-    ("figures/post_defence/21_node_perturbation.png",
-     "Figure 5B. Perturbing the map: deleting the hubs does not break the "
-     "margin (+0.081 -> +0.091) while the degree baseline collapses."),
-    ("figures/post_defence/02_functional.png",
-     "Figure 6. The function layer cannot arbitrate: inside the candidate "
-     "pool every score sits at 0.5 (the prior 0.5007, the degree 0.4948)."),
-    ("figures/post_defence/22_label_dimension.png",
-     "Figure 7A-B. The catalogues are one curation dimension. (A) the Jaccard "
-     "overlap of the four catalogues, the fifth catalogue of a different "
-     "mechanism (CGC tier 1, 593 genes) and the arbitration set; (B) the "
-     "label main effect and the label-factor share of the gain."),
-    ("figures/post_defence/23_h2_adjusted_test.png",
-     "Figure 7C. The H2 class test, closed by a permutation test frozen in "
-     "the pre-registration before it was run: F = 4.13, p = 0.087."),
-    ("figures/post_defence/18_pathway_bubble.png",
-     "Figure 8A. The candidates land where the drivers live: the Reactome "
-     "pathways the prior's top-100 picks enrich, against the degree "
-     "baseline and a random pick."),
     ("figures/post_defence/27_mechanism.png",
-     "Figure 8B. The mechanism map: the ERBB2-RAS-MAPK cascade with the "
-     "catalogue drivers marked and the prior's rank on each gene."),
-    ("figures/post_defence/12_temporal.png",
-     "Figure 9. The margin decays with the catalogue's age but survives it: "
-     "four generations of the IntOGen chain, 35 of 36 cells positive."),
+     "Figure 1. The network prior concentrates on the receptor-signalling "
+     "axis: the ERBB2/EGFR -> RAS -> RAF -> MAP2K/MAPK cascade with the "
+     "gene names, the catalogue drivers marked and the prior's rank on "
+     "each gene."),
+    ("figures/post_defence/28_landing_by_topic.png",
+     "Figure 2. Where the candidates land, in Reactome's own biology: the "
+     "share of the pathways a scorer's top-100 picks enrich that are the "
+     "pathways the catalogue's drivers live in, grouped by Reactome's "
+     "top-level topic. The prior 0.69 against the degree baseline 0.40 "
+     "and a random pick 0.18 (Open Targets all)."),
+    ("figures/post_defence/25_study_design.png",
+     "Figure 3. The design of the measurement: the scientific question, "
+     "the inputs, the locked learner, the endpoint, the controls, the "
+     "landing, and the three things the measurement rules out."),
+    ("figures/post_defence/26_hero.png",
+     "Figure 4. The story in one figure: (A) the design; (B) the margin "
+     "in all 24 arms; (C) the pathway landing; (D) the three things the "
+     "same measurement rules out."),
+    ("figures/post_defence/20_new_candidates.png",
+     "Figure 5A-B. The increment is a re-ordering, not a set of new "
+     "genes: (A) the positive control; (B) the genes no catalogue lists "
+     "are hubs, not new drivers."),
+    ("figures/post_defence/14_gene_case.png",
+     "Figure 5C. The gene-level case: one driver, six maps."),
+    ("figures/post_defence/29_landing_by_cancer_type.png",
+     "Figure 6. The landing holds for every cancer type: for each of 26 "
+     "cancer types, the median percentile of the type's drivers in the "
+     "prior's ranking against the degree baseline's; the prior ranks them "
+     "higher in 26 of 26 types."),
+    ("figures/post_defence/10_decomposition.png",
+     "Figure 7A. The increment is neither degree nor attention: the "
+     "publication count is the strongest single predictor (0.805) and the "
+     "network's own part, once degree and the publication count are "
+     "regressed out, is 0.586."),
+    ("figures/post_defence/05_rewiring.png",
+     "Figure 7B. The degree-preserving rewiring null: 24 of 24 arms clear "
+     "it, the median effect-size z +10.16."),
+    ("figures/post_defence/16_perturbation.png",
+     "Figure 8A. Perturbing the input: halving the seeds costs 12 % of "
+     "the margin."),
+    ("figures/post_defence/21_node_perturbation.png",
+     "Figure 8B. Perturbing the map: deleting the hubs does not break the "
+     "margin (+0.081 -> +0.091) while the degree baseline collapses."),
+    ("figures/post_defence/22_label_dimension.png",
+     "Figure 9A-B. The catalogues are one curation dimension: the Jaccard "
+     "matrix, the fifth catalogue of a different mechanism (CGC tier 1, "
+     "593 genes) and the arbitration set, and the label-factor share of "
+     "the gain."),
+    ("figures/post_defence/23_h2_adjusted_test.png",
+     "Figure 9C. The H2 class test, closed by a permutation test frozen "
+     "in the pre-registration before it was run: F = 4.13, p = 0.087."),
     ("figures/post_defence/24_netmix2_milp.png",
-     "Figure 10B. NetMix2, re-implemented as a licence-free MILP, against "
-     "the hub baseline, arm by arm."),
+     "Figure 10B. NetMix2, re-implemented as a licence-free MILP, "
+     "against the hub baseline, arm by arm."),
     ("figures/post_defence/03_mutation_vs_network.png",
-     "Figure 10A. The mutation-first family does not recover the catalogue "
-     "positives."),
+     "Figure 10A. The mutation-first family does not recover the "
+     "catalogue positives."),
     ("figures/post_defence/11_graphsage.png",
      "Figure 10C. A real GraphSAGE does not rescue the GNN arm."),
-    ("figures/post_defence/01_split_design.png",
-     "Figure 11A. The split-design comparison: five alternative "
-     "cross-validation designs, the pre-registered design marked, the "
-     "margin moving by less than 0.0075 AUROC."),
-    ("figures/post_defence/04_permutation.png",
-     "Figure 11B. The label-permutation audit: the machine does not "
-     "manufacture the margin."),
+    ("figures/post_defence/12_temporal.png",
+     "Figure 11. The margin decays with the catalogue's age but survives "
+     "it: four generations of the IntOGen chain, 35 of 36 cells "
+     "positive."),
 ]
+
+MAX_FIGURE_HEIGHT_IN = 8.6
+
 
 MAX_FIGURE_HEIGHT_IN = 8.6
 

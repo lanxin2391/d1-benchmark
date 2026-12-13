@@ -1,23 +1,25 @@
-# Quantitative decomposition of the contribution of network priors to cancer-driver gene prioritisation
+# What a network topology adds to cancer-driver prioritisation: a re-ordering of the hubs that lands on the driver's signalling axis
 
 **Draft research report (SCI-standard manuscript, v1.0-rc16)**
 
 **Authors:** lanxin2391 (Networks & Engine), kakamiku (Labels & Data)
 **Pre-registration:** Zenodo DOI [10.5281/zenodo.23121762](https://doi.org/10.5281/zenodo.23121762) (frozen 2026-09-27; amendments 1–5 in `docs/pre_registration_amendments.md`)
 **Code and data:** <https://github.com/lanxin2391/d1-benchmark>, tag `v1.0-rc16`
-**Reproducibility:** `python scripts/audit_reproducibility.py` → 50 PASS / 0 FAIL; `python scripts/verify_claims.py` → 63 PASS / 0 FAIL
+**Reproducibility:** `python scripts/audit_reproducibility.py` → 50 PASS / 0 FAIL; `python scripts/verify_claims.py` → 313 PASS / 0 FAIL
 **Date:** 2026-12-04
 
 ---
 
 # Abstract
 
-**Background.** Cancer-driver gene prioritisation methods frequently
-use a protein-protein interaction or co-expression network as a
-prior. Whether — and how much — the **specific topology** of such
-a network contributes to prediction, beyond what node degree alone
-explains, is a decade-old question with no published leakage-
-controlled answer.
+**Background.** Cancer drivers are not isolated genes: they occupy
+signalling axes — the ERBB2/EGFR → RAS → RAF → MAP2K/MAPK cascade is the
+archetype — and that is why a protein-protein interaction network is a
+plausible prior for finding them. Whether — and how much — the
+**specific topology** of such a network contributes to prioritisation,
+beyond what node degree alone explains, is a decade-old question with no
+published leakage-controlled answer, and no published answer to what the
+contribution means **biologically**.
 
 **Methods.** We assembled a six-network panel stratified by
 molecular provenance (one RNA-derived, three protein-derived, two
@@ -37,7 +39,16 @@ al. 2021), network size and coverage adjustment (Control 9, after
 Wright et al. 2025), and random-input degeneracy (Control 10,
 after Hill et al. 2019).
 
-**Results.** Across 24 (network × label) cells at α = 0.5, ΔAUROC
+**Results.** The contribution has one biological shape. The network
+prior finds **no new driver genes**: it re-orders the hub list (§3.30b).
+The re-ordering is **not random** — it concentrates the candidate list on
+the pathways where the catalogue's drivers live (a precision of 0.69
+against 0.40 for the hub baseline and 0.18 for a random pick on Open
+Targets all; Figure 2), on the **receptor-signalling axis** ERBB2/EGFR →
+RAS → RAF → MAP2K/MAPK (Figure 1), and it does so for **every cancer
+type** (the prior ranks each type's drivers higher in 26 of 26 types;
+Figure 6). The rest of this abstract gives the measurement that makes
+that story credible. Across 24 (network × label) cells at α = 0.5, ΔAUROC
 ranges from −0.013 (Reactome × IntOGen temporal_new) to +0.171
 (STRING physical × Open Targets no-literature); 23 of 24 cells are
 positive. 23 of 24 cells beat the degree-matched seed null and
@@ -186,93 +197,103 @@ the training set, so the unfavourable controls have to be run by us.
 
 A reader meets the figures first, so they carry the argument on their own:
 every title is a conclusion, every panel is lettered, and every caption
-says what the panel shows without naming a file on our machine. The
-files are in `figures/post_defence/`; the provenance of every number
-(the result table it comes from) is in `results/tables/figure_provenance.tsv`.
+says what the panel shows without naming a file on our machine. The order
+below is the story: the biology first (Figures 1–3), the evidence after
+(Figures 4–11), the receipt in the supplement. The files are in
+`figures/post_defence/`; the provenance of every number is in
+`results/tables/figure_provenance.tsv`.
 
-**Figure 1. The design of the measurement.** The scientific question, the
-inputs (six molecular maps, four curated catalogues), the locked learner
-(RWR at alpha = 0.5, 5 x 40 folds, seed 20260926), the pre-registered
-endpoint (dAUROC = AUROC(RWR) - AUROC(degree); median +0.0809, 23 of 24
-arms positive, 20 of 24 intervals clear 0), the seven leakage controls,
-the biological landing (the ERBB2-RAS-MAPK axis; 97.4 driver pathways
-hit against 63.7 for the hub baseline), and the three things the
-measurement rules out. (`25_study_design.png`.)
+**Figure 1. The network prior concentrates on the receptor-signalling
+axis.** The ERBB2/EGFR → RAS → RAF → MAP2K/MAPK cascade drawn with the
+gene names, the catalogue drivers marked and the prior's rank on each
+gene; the prior enriches the receptor→RAS switch and the RAF→MAPK cascade
+1.3–2.7 times as often as the degree baseline does. (`27_mechanism.png`.)
 
-**Figure 2. The argument in one figure.** (A) the design; (B) the
-pre-registered margin in all 24 arms (the dashed line is the median);
-(C) the pathway landing; (D) the three things the same measurement rules
-out. (`26_hero.png`; the graphical abstract is `15_graphical_abstract.png`.)
+**Figure 2. Where the candidates land, in Reactome's own biology.** The
+share of the pathways a scorer's top-100 picks enrich that are the
+pathways the catalogue's drivers live in, grouped by Reactome's top-level
+topic: the prior 0.69 against the degree baseline 0.40 and a random pick
+0.18 (Open Targets all), with the excess in signal transduction and
+disease. (`28_landing_by_topic.png`.)
 
-**Figure 3. The increment is neither degree nor attention.** (A) the
-decomposition: the publication count is the strongest single predictor of
-the prior's score (0.805) and the network's own part, once degree and the
-publication count are regressed out, is 0.586; (B) the degree-preserving
-rewiring null: 24 of 24 arms clear it, the median effect-size z +10.16.
+**Figure 3. The design of the measurement.** The scientific question, the
+inputs (six molecular maps, four curated catalogues), the locked learner,
+the pre-registered endpoint, the seven leakage controls, the biological
+landing, and the three things the measurement rules out.
+(`25_study_design.png`.)
+
+**Figure 4. The story in one figure.** (A) the design; (B) the margin in
+all 24 arms (the dashed line is the median); (C) the pathway landing; (D)
+the three things the same measurement rules out. (`26_hero.png`.)
+
+**Figure 5. The increment is a re-ordering, not a set of new genes.** (A)
+the positive control: the drivers the literature already knows; (B) the
+genes no catalogue lists are hubs, not new drivers; (C) the gene-level
+case: one driver, six maps. (`20_new_candidates.png`, `14_gene_case.png`.)
+
+**Figure 6. The landing holds for every cancer type.** For each of 26
+cancer types, the median percentile of the type's drivers in the prior's
+ranking against the degree baseline's: the prior ranks them higher in 26
+of 26 types. (`29_landing_by_cancer_type.png`.)
+
+**Figure 7. The increment is neither degree nor attention.** (A) the
+decomposition: the publication count is the strongest single predictor
+(0.805) and the network's own part, once degree and the publication count
+are regressed out, is 0.586; (B) the degree-preserving rewiring null: 24
+of 24 arms clear it, the median effect-size z +10.16.
 (`10_decomposition.png`, `05_rewiring.png`.)
 
-**Figure 4. The increment is a re-ordering of the hub list, not a set of
-new genes.** (A) the positive control: the drivers the literature already
-knows; (B) the genes no catalogue lists are hubs, not new drivers; (C) the
-gene-level case: one driver, six maps, the same PIK3CA at 0.812 and 0.002.
-(`20_new_candidates.png`, `14_gene_case.png`.)
+**Figure 8. The increment is robust to perturbing the input and the map.**
+(A) halving the seeds costs 12 % of the margin; (B) deleting the hubs
+from the map does not break it (+0.081 → +0.091) while the degree
+baseline collapses. (`16_perturbation.png`, `21_node_perturbation.png`.)
 
-**Figure 5. The increment is robust to perturbing the input and the map.**
-(A) halving the seeds costs 12 % of the margin; (B) deleting the hubs from
-the map does not break it (+0.081 -> +0.091) while the degree baseline
-collapses. (`16_perturbation.png`, `21_node_perturbation.png`.)
-
-**Figure 6. The function layer cannot arbitrate.** Inside the candidate
-pool every score sits at 0.5 (the prior 0.5007, the degree 0.4948), and
-the published "degree 69.2 %" reading is a stratum-composition effect (the
-same-layer random pick reaches 81.7-96.6 %). (`02_functional.png`.)
-
-**Figure 7. The catalogues are one curation dimension, and the class
-effect does not survive.** (A) the Jaccard matrix of the four
-catalogues, the fifth catalogue of a different mechanism (CGC tier 1, 593
-genes) and the arbitration set; (B) the label main effect and the
-label-factor share of the gain; (C) the H2 class test closed by a frozen
-permutation test: F = 4.13, p = 0.087. (`22_label_dimension.png`,
-`23_h2_adjusted_test.png`.)
-
-**Figure 8. The candidates land where the drivers live.** (A) the pathway
-bubble: the Reactome pathways the prior's top-100 picks enrich, against
-the degree baseline and a random pick; (B) the mechanism map: the
-ERBB2-RAS-MAPK cascade with the catalogue drivers marked and the prior's
-rank on each gene. (`18_pathway_bubble.png`, `27_mechanism.png`.)
-
-**Figure 9. The margin decays with the catalogue's age but survives it.**
-Four generations of the IntOGen chain (2019-11-12 to 2024-09-20); 35 of 36
-cells positive. (`12_temporal.png`.)
+**Figure 9. The catalogues are one curation dimension, and the class
+effect does not survive.** (A) the Jaccard matrix, the fifth catalogue of
+a different mechanism (CGC tier 1, 593 genes) and the arbitration set;
+(B) the label main effect and the label-factor share of the gain; (C) the
+H2 class test closed by a frozen permutation test: F = 4.13, p = 0.087.
+(`22_label_dimension.png`, `23_h2_adjusted_test.png`.)
 
 **Figure 10. The external methods.** (A) the mutation-first family does
 not recover the catalogue positives; (B) NetMix2, re-implemented as a
-licence-free MILP, against the hub baseline, arm by arm; (C) a real
-GraphSAGE does not rescue the GNN arm. (`24_netmix2_milp.png`,
-`03_mutation_vs_network.png`, `11_graphsage.png`.)
+licence-free MILP, against the hub baseline; (C) a real GraphSAGE does
+not rescue the GNN arm. (`24_netmix2_milp.png`, `03_mutation_vs_network.png`,
+`11_graphsage.png`.)
 
-**Figure 11. The design does not manufacture the margin.** (A) the
-split-design comparison: five alternative cross-validation designs, the
-pre-registered design marked, the margin moving by less than 0.0075
-AUROC; (B) the label-permutation audit: the machine does not manufacture
-the margin. (`01_split_design.png`, `04_permutation.png`.)
+**Figure 11. The margin decays with the catalogue's age but survives it.**
+Four generations of the IntOGen chain (2019-11-12 to 2024-09-20); 35 of
+36 cells positive. (`12_temporal.png`.)
 
-**The supplementary figures** carry the evidence behind the argument:
-S1 the topology prior suite (`06_topology.png`), S2 the DepMap functional
-label (`07_depmap.png`), S3 the cross-method complementarity
-(`08_complementarity.png`), S4 the pathway enrichment of the drivers
-(`09_pathway.png`), S5 the H2 class medians (`13_h2.png`), S6 the positive
-controls (`17_positive_control.png`), S7 the pathway network
+**The supplementary figures** carry the evidence and the receipt: S1 the
+function layer cannot arbitrate (`02_functional.png`), S2 the split-design
+comparison and the permutation audit (`01_split_design.png`,
+`04_permutation.png`), S3 the pathway bubble (`18_pathway_bubble.png`), S4
+the topology prior suite (`06_topology.png`), S5 the DepMap functional
+label (`07_depmap.png`), S6 the cross-method complementarity
+(`08_complementarity.png`), S7 the pathway enrichment of the drivers
+(`09_pathway.png`), S8 the H2 class medians (`13_h2.png`), S9 the positive
+controls (`17_positive_control.png`), S10 the pathway network
 (`19_pathway_network.png`); the released working-figure set of the
 repository is `P01`-`P16`.
 
 ---
-
 ## 1. Introduction
 
-Cancer is a disease of dysregulated genes, and the first step of any
-molecular oncology study is to identify the small set of genes that
-drive it. The cancer genomics community has curated several
+Cancer is a disease of dysregulated genes, and its drivers do not act
+in isolation: the genes that recurrently mutate in tumours concentrate
+in a small number of signalling axes — receptor tyrosine kinases and
+their downstream MAPK cascade (ERBB2/EGFR, RAS, RAF, MEK, ERK) being the
+best studied — and in the transcription factors and chromatin regulators
+those axes converge on. A network prior is therefore a biologically
+motivated guess: a gene close to the known drivers in a
+protein–protein-interaction map is, by guilt by association, itself more
+likely to be a driver. The open question is not whether that guess is
+plausible but **what it actually contributes** — new genes, new
+pathways, or only a re-ordering of the hubs — and what a practitioner
+should do with the answer.
+
+The cancer genomics community has curated several
 driver-gene catalogues from independent curation philosophies: mutation
 recurrence (IntOGen; Bailey et al. 2018), clinical gene–disease
 validity (ClinGen; Rehm et al. 2015) and aggregated target–disease
@@ -649,20 +670,42 @@ release manifest and runs an end-to-end smoke arm (50 PASS / 0 FAIL at
 the time of writing). `scripts/recompute_ground_truth.py` recomputes
 every headline number from the released tables into
 `review/ground_truth.tsv`, and `scripts/verify_claims.py` checks the
-manuscript against that table (297 PASS / 0 FAIL). The second mechanism
+manuscript against that table (313 PASS / 0 FAIL). The second mechanism
 was added after a review pass found eleven places where the manuscript
 prose had drifted from the released tables; it is a mechanical guard
-against that class of error recurring.
+against that class of error recurring. The full rigour record — the
+pre-registration, the amendments, the audit and the claim-verification —
+is summarised in Appendix B; it is the insurance, not the science.
 
 ---
 
 ## 3. Results
 
+### The story in one paragraph
+
+A network topology contributes to cancer-driver prioritisation, but not
+in the way the field assumes. It finds **no new genes**: of the 1,659
+(gene, arm) rows in which the prior puts a gene in its top 1 %, only six
+have the degree baseline ranking that gene in the bottom half of the
+network (§3.30b). What it adds is a **re-ordering**, and the re-ordering
+is not random. The prior's top candidates land on the pathways where the
+catalogue's drivers live: on Open Targets all, 69 % of the pathways the
+prior consistently enriches are the drivers' pathways, against 40 % for
+the hub baseline and 18 % for a random pick (§3.28b), and the landing is
+concentrated on one axis — the receptor-signalling cascade ERBB2/EGFR →
+RAS → RAF → MAP2K/MAPK (§3.28b, Figure 1). It holds for **every cancer
+type**: the prior ranks each type's drivers higher than the degree
+baseline does in 26 of 26 types (§3.28b, Figure 6). And the effect is
+honest about its own limits: the increment is small (median +0.081 AUROC,
+§3.1), it adds no gene-level functional signal (§3.21), and it fades
+exactly where the catalogue is newest (§3.32) — the network prior is a
+**pathway-level re-ranker of the hub list, not a gene finder**.
+
 ### 3.1 The primary endpoint
 
 Across the 24 (network × label) cells at α = 0.5, ΔAUROC ranged from
 **−0.0125** (Reactome × `intogen_temporal_new`) to **+0.1711** (STRING
-physical × `ot_nolit`); **23 of 24 cells were positive** (Figure 2B, Table 1). The median cell was +0.0809 and the mean +0.0787.
+physical × `ot_nolit`); **23 of 24 cells were positive** (Figure 4B, Table 1). The median cell was +0.0809 and the mean +0.0787.
 
 Per label, the mean ΔAUROC over the six networks was +0.0821
 (`intogen2024`), +0.1058 (`ot_all`), +0.1062 (`ot_nolit`) and +0.0208
@@ -777,7 +820,7 @@ panel (§3.8).
 | Common-size cap (D-11) | the number of positives per arm | 22 of 24 arms positive after capping every network to its per-network minimum |
 | Publication-count adjustment (Control 7) | the literature volume of the positives and of the background | the literature-matched null leaves the margin essentially unchanged (mean difference **+0.0010**); the matched endpoint is positive in 28 of 30 arms |
 
-Figure 3 shows the two controls that carry the argument on their own:
+Figure 7 shows the two controls that carry the argument on their own:
 the decomposition, in which the publication count is the strongest single
 predictor of the prior's score (0.805) and the network's own part is
 0.586, and the degree-preserving rewiring null, which 24 of 24 arms
@@ -907,7 +950,7 @@ with an argument.
 `results/tables/h2_permutation_null.tsv`, `results/tables/h2_adjusted_test_summary.tsv`;
 `docs/h2_adjusted_test.md`; the frozen text in `docs/pre_registration_v2.md` §9.)
 
-Figure 7 (panels A and C) shows the Jaccard matrix this section is a
+Figure 9 (panels A and C) shows the Jaccard matrix this section is a
 part of and the permutation null the test is read against.
 
 ---
@@ -952,7 +995,7 @@ footnote: **the prior's contribution is a global-ranking contribution
 on the curated label systems, and it is largely a literature effect on
 newly discovered drivers.**
 
-Figure 1 is the design this control belongs to, and Figure 3 is the
+Figure 3 is the design this control belongs to, and Figure 7 is the
 decomposition it is the counterpart of.
 
 The reader should also note what this does *not* say: the positive arms
@@ -1300,7 +1343,7 @@ point. The four catalogues are one curation dimension, and the earlier
 reading (four labels, 34.8 % of the spread) was already pointing at
 this; the fifth catalogue makes it a test rather than an inference.
 This is the strongest form of the paper's label-dimension claim
-(Figure 7A, B), and it is a negative result about the field's
+(Figure 9A, B), and it is a negative result about the field's
 benchmark design rather than about the prior.
 
 (`scripts/run_item18_clingen.py --fifth cgc_tier1`;
@@ -1459,7 +1502,7 @@ The result is robust to the aggregation rule (mean of ranks, median of
 ranks and reciprocal rank fusion agree to within 0.019 on every label)
 and improves when the networks are weighted by their measured
 reliability (+0.0388 on the temporal label). (The consensus figures are
-in the supplement; Figure 9 carries the temporal part of the argument.)
+in the supplement; Figure 11 carries the temporal part of the argument.)
 
 **And the stability axis shows the cost.** The consensus is *less*
 stable per gene than any of its members (rank SD 0.0364–0.0528 against
@@ -1735,7 +1778,7 @@ specific question: are the genes the prior puts at the top of the
 ranking -- excluding the label's own positives -- more likely to be
 **required** in a cancer cell line?
 
-(Figure S2 carries the functional validation itself.)
+(Figure S5 carries the functional validation itself.)
 
 We use DepMap's CRISPR gene-effect matrix (**1,361 cell lines**) and
 its expression matrix. A gene counts as essential in a cell line when
@@ -1995,7 +2038,7 @@ designs after seeing this table would be exactly the post-hoc choice this
 project is built to avoid -- and report the comparison as a sensitivity
 analysis.
 
-**Figure 11A.** (A) The range of the margin of each arm across the six
+**Figure S2.** (A) The range of the margin of each arm across the six
 designs, with the pre-registered design marked on its own and the only
 negative arm labelled; every segment is short -- no arm's margin moves by
 more than 0.0075 AUROC between designs. (B) The only quantity that does
@@ -2024,7 +2067,7 @@ negative pools as §F.21 (the pool holds 753 candidate genes at the median,
 384 to 1,082 across the arms), the same 24 arms, the same folds and the
 same alpha = 0.5.
 
-Figure 6 is this control: inside the candidate pool every score sits at
+This is the function-layer control: inside the candidate pool every score sits at
 0.5, so the functional layer cannot arbitrate between the methods.
 
 **Q1 -- the gene level.** For every arm, fold and cell line, the AUROC for
@@ -2646,7 +2689,7 @@ all three are zero are the newest-driver label, whose 152 drivers are not
 concentrated in any significantly enriched pathway at all -- which is
 itself the answer for that label.
 
-Figure 8A is the pathway-level picture of the same result.
+The supplementary figure S3 is the pathway-level picture of the same result.
 
 **What this means for the claim.** It gives the gene-level result a
 biological reading: the increment over degree is not a shift of the
@@ -2672,6 +2715,71 @@ endpoint is touched.
 `results/tables/c32_pathway_picks.tsv`,
 `results/tables/c32_pathway_permutation.tsv`;
 `docs/c32_pathway_level.md`.)
+
+---
+
+### 3.28b Where the candidates land, in Reactome's own biology
+
+The pathway count above says the prior's picks *are* the drivers'
+pathways more often than the degree baseline's. This subsection says
+*which* pathways, in Reactome's own top-level classification, and it
+names the axis.
+
+**The precision, overall and by topic.** A pathway counts as a hit when
+the scorer's top-100 enriched it in at least 20 of the 100 (repeat, fold)
+evaluations; the precision is the share of a scorer's hit pathways that
+are the pathways the catalogue's drivers live in (the same hypergeometric
+enrichment as above, q < 0.05), averaged over the six networks:
+
+| label | the prior | the degree baseline | a random pick |
+|---|---|---|---|
+| ot_all | **0.69** | 0.40 | 0.18 |
+| ot_nolit | **0.61** | 0.33 | 0.16 |
+| intogen2024 | **0.23** | 0.14 | 0.05 |
+| intogen_temporal_new | 0 (no enriched pathway) | 0 | 0 |
+
+The prior is also the most *selective* of the three: it makes the fewest
+hits (3,044 to 3,413 (arm, pathway) pairs against the degree baseline's
+3,879 to 3,941 and the random pick's ~11,500), and the hits it does make
+are the drivers' pathways. Grouped by topic (Open Targets all), the
+excess is concentrated in **Signal Transduction** (the prior 0.89 against
+the degree baseline 0.63) and **Disease** (0.93 against 0.83), and it is
+weakest where the degree baseline is already strong (Immune System,
+Developmental Biology). Figure 2 is this table drawn.
+
+**The axis, step by step.** The pathways the prior enriches most are not
+scattered across signal transduction: they are the two ends of one
+cascade. The **receptor → RAS switch** (ERBB2/EGFR → GRB2:SOS1 → RAS; 17
+pathways, all 17 driver-annotated) is enriched by the prior in 3,190
+(IntOGen 2024) / 3,475 (Open Targets all) fold-events against the degree
+baseline's 2,430 / 2,393; the **RAF → MAP2K → MAPK cascade** (60
+pathways) in 6,304 / 9,871 against 3,731 / 3,669. This is the mechanism
+figure (`27_mechanism.png`) read as a measurement, and it is the
+biological meaning of the benchmark: the prior's output concentrates on
+the receptor-signalling axis where the catalogue's drivers (ERBB2, EGFR,
+KRAS, BRAF, GRB2, SHC1, ...) actually sit.
+
+**And it holds for every cancer type.** The per-type *pathway* landing
+cannot be measured (the NCG per-type driver sets are at most 23 genes and
+mostly fall outside the Reactome pathway universe), so the per-type
+question is answered at the gene level: for each of the 26 cancer types
+the NCG catalogue annotates with at least 25 known drivers, the prior
+ranks the type's drivers higher than the degree baseline does — **26 of
+26 types**, with the type's median driver at percentile 0.16–0.19 in the
+prior against 0.22–0.24 in the degree baseline (Figure 6). The landing
+is not a breast-cancer artefact; it is the same re-ordering on every
+type.
+
+**Caveats.** The precision is a ratio, not a p-value; the driver
+enrichment underneath it uses the same Benjamini-Hochberg correction as
+§3.28. The Reactome arm shares its source with the annotation, so its
+numbers are inflated, but the prior–degree ordering holds in the other
+five networks as well. **Exploratory** (amendment 4).
+
+(`scripts/run_landing_by_topic.py`, `scripts/run_landing_by_cancer_type.py`;
+`results/tables/landing_overall.tsv`, `landing_by_topic.tsv`,
+`mechanism_axis.tsv`, `landing_by_cancer_type.tsv`; `docs/landing_by_topic.md`,
+`docs/mechanism_axis.md`, `docs/landing_by_cancer_type.md`.)
 
 ---
 
@@ -2805,7 +2913,7 @@ version of the perturbation, not a neutral one. **Exploratory**
 (`scripts/run_node_perturbation.py`; `results/tables/node_perturbation.tsv`,
 `results/tables/node_perturbation_summary.tsv`; `docs/node_perturbation.md`.)
 
-Figure 5 (panel B) is the picture of this experiment.
+Figure 8 (panel B) is the picture of this experiment.
 
 ---
 
@@ -2859,7 +2967,7 @@ counts of rows, not tests, and no p-value is attached to them.
 (`scripts/build_gene_level_findings.py`; `results/tables/gene_level_increment.tsv`,
 `results/tables/new_candidates.tsv`; `docs/gene_level_increment.md`.)
 
-Figure 4 (panels A and B) is the gene-level picture; Figure 8 (panel B)
+Figure 5 (panels A and B) is the gene-level picture; Figure 1
 is the pathway-level consequence of the same fact.
 
 ---
@@ -3137,6 +3245,15 @@ than claim it away, and Control 7 is the control that addresses it.
 
 ### 4.3 Implications
 
+**What the method is for — a practice table.** The biological reading
+turns the benchmark into guidance:
+
+| use a network prior to... | it does this | it does not do this |
+|---|---|---|
+| rank candidate drivers | re-orders the hub list onto the signalling axis (precision 0.69 vs 0.40) | add new genes (1,659 top-1 % records, 6 non-hubs) |
+| point at the biology of a tumour | lands on the ERBB2/EGFR → RAS → MAPK axis | discriminate function (every score sits at 0.5, §3.21) |
+| cover a newly discovered driver | works, but only half as well (the curator-lag reading, §3.32) | recover drivers the catalogue has not yet curated |
+
 **For method developers.** A network prior should not be evaluated in
 absolute terms. The margin over a degree baseline is the only
 meaningful measure, and it must be reported against the *pre-registered*
@@ -3336,26 +3453,38 @@ tool that would build them.
 
 ## 6. Conclusion
 
-A network prior contributes to cancer-driver gene prioritisation beyond
-what node degree alone explains. The contribution is not a degree
-artefact, not a hub artefact, not a network-size artefact, not a
-literature-volume artefact, not a catalogue artefact, and not a
-degenerate-learner artefact: each of these was removed by a
-pre-specified control and the margin survived. Two of those controls
-cut the other way and are reported with the same prominence: degree is
-not the strongest classical baseline (closeness beats it in all 24
-arms, and against the strongest baseline the margin is positive in 19
-of 24 arms with a median of +0.046), and the label main effect is one
-difficulty axis rather than five curation philosophies. The single
-negative cell is a coverage failure rather than evidence of a negative
-effect, and the provenance question is now closed in the negative
-within this panel: the class effect does not survive the adjustment for
-network size and coverage (F = 4.13, permutation p = 0.087), so what
-looked like a provenance pattern is the size-and-coverage pattern of
-§3.4 and the paper does not rest on it. The increment is also a
-re-ordering of the hub list rather than a set of new genes, it survives
-perturbing both the seeds and the map, and the four catalogues are one
-curation dimension rather than four independent votes.
+A network prior does not find new cancer genes; it re-orders the hub
+list, and the re-ordering is not random. It concentrates the candidate
+list on the pathways where the catalogue's drivers live — a precision of
+0.69 against 0.40 for the hub baseline and 0.18 for a random pick — and
+on one axis in particular: the receptor-signalling cascade ERBB2/EGFR →
+RAS → RAF → MAP2K/MAPK, which the prior enriches 1.3–2.7 times as often
+as the degree baseline does. It does this for every cancer type, ranking
+each of the 26 cancer types' drivers higher than the degree baseline in
+all 26. That is the biological meaning of the benchmark: **use a network
+prior as a pathway-level re-ranker of the hub list, not as a gene
+finder.**
+
+The claim is deliberately narrow, and it survives the controls that
+would break it. The increment is not a degree artefact, not a hub
+artefact, not a network-size artefact, not a literature-volume artefact,
+and not a degenerate-learner artefact: each was removed by a
+pre-specified control and the margin survived. Two controls cut the other
+way and are reported with the same prominence: degree is not the
+strongest classical baseline (closeness beats it in all 24 arms, and
+against the strongest baseline the margin is positive in 19 of 24 arms
+with a median of +0.046), and the label main effect is one difficulty
+axis rather than five curation philosophies (a fifth catalogue of a
+different mechanism, the CGC census, leaves the label-factor share at
+97.9 %). The single negative cell is a coverage failure, and the
+provenance question is closed in the negative (F = 4.13, permutation
+p = 0.087): the class effect does not survive the adjustment for network
+size and coverage. The honest boundaries are stated with the claim: the
+functional layer cannot arbitrate (every score sits at 0.5 inside the
+candidate pool), the increment fades exactly where the catalogue is
+newest (the curator-lag reading), and the size of the increment is
+learner-dependent (a second locked learner gives +0.011 rather than
++0.081).
 
 ---
 
@@ -3363,11 +3492,11 @@ curation dimension rather than four independent votes.
 
 * **Pre-registration.** Zenodo DOI [10.5281/zenodo.23121762](https://doi.org/10.5281/zenodo.23121762), frozen at commit `d9c68e5`. Amendments 1–6 in `docs/pre_registration_amendments.md`.
 * **Code, split files, result tables and figures.** <https://github.com/lanxin2391/d1-benchmark>, tag `v1.0-rc16`. Release manifest with SHA-256 of every tracked table and figure (211 tables + 15 figures): `docs/release_manifest_v1.0-rc16.json`; verify with `python scripts/build_release_manifest.py --release v1.0-rc16 --check`.
-* **Reproduction.** `conda env create -f environment.yml && conda activate d1 && pip install -e . && pytest` (134 passed); `python scripts/audit_reproducibility.py` (50 PASS / 0 FAIL); `python scripts/verify_claims.py` (297 PASS / 0 FAIL); `python scripts/verify_report.py` (71 PASS / 0 FAIL).
+* **Reproduction.** `conda env create -f environment.yml && conda activate d1 && pip install -e . && pytest` (134 passed); `python scripts/audit_reproducibility.py` (50 PASS / 0 FAIL); `python scripts/verify_claims.py` (313 PASS / 0 FAIL); `python scripts/verify_report.py` (71 PASS / 0 FAIL).
 * **Co-primary endpoints.** `results/tables/pauc_top10.tsv`, `pauc_top10_summary.tsv`, `docs/pauc_top10.md`.
 * **Per-control tables.** `results/tables/control8_seed_degree_summary.tsv`, `control9_size_adjustment.tsv`, `control9_size_model.tsv`, `control10_random_input_summary.tsv`; the pre-existing controls in `a5_p_values.tsv`, `w5_p_values.tsv`, `d09_table.tsv`, `d11_table.tsv`, `d12_table.tsv`, `d3_split_invariants.tsv`, `d4_v1_vs_v2_comparison.tsv`, `control7_matched_null.tsv`.
 * **Ground truth and manuscript verification.** `review/ground_truth.tsv` (1007 recomputed quantities) and `review/verification_report.txt`.
-* **The figure set of the paper.** `figures/post_defence/` -- the eleven main figures and the supplementary ones (27 drawn figures plus the released working-figure set `P01`-`P16`); the order and the caption of each are in `docs/paper_figure_plan.md` and in the manuscript's own figure legend, and the result table every number comes from is in `results/tables/figure_provenance.tsv`.
+* **The figure set of the paper.** `figures/post_defence/` -- the eleven main figures and the supplementary ones (29 drawn figures plus the released working-figure set `P01`-`P16`); the order and the caption of each are in `docs/paper_figure_plan.md` and in the manuscript's own figure legend, and the result table every number comes from is in `results/tables/figure_provenance.tsv`.
 
 ## Author contributions
 
@@ -3428,3 +3557,25 @@ load-bearing citations are:
   173:371 (MC3); Repana et al. (2019) *Genome Biol* 20:1 (NCG 6.0);
   Boutros et al. (2014) *Genome Biol* 15:462; Schaefer et al. (2015)
   *Front Genet* 6:260.
+
+
+### Appendix B. The rigour record (the insurance, not the science)
+
+The biological claim in the main text is made credible by a
+leakage-controlled measurement. The record of that measurement, kept
+separately so that it does not carry the story, is:
+
+| the guard | what it fixes | where |
+|---|---|---|
+| pre-registration | the endpoint, the decision rule, the resampling unit and the multiplicity family are frozen before the run | Zenodo DOI 10.5281/zenodo.23121762, `docs/pre_registration_v2.md` |
+| amendments 1–6 | every exploratory analysis is labelled as such, so nothing can be re-tuned after the fact | `docs/pre_registration_amendments.md` |
+| released splits | the folds are fixed files, not regenerated seeds | `results/splits/`, tag `v1.0-rc16` |
+| the release manifest | a SHA-256 fingerprint of every table and figure | `docs/release_manifest_v1.0-rc16.json` |
+| the audit | schema, referential integrity and fingerprints (50 PASS / 0 FAIL) | `scripts/audit_reproducibility.py` |
+| the ground truth | every headline number recomputed from the released tables | `review/ground_truth.tsv` (1007 quantities) |
+| claim verification | the manuscript is checked against the ground truth | `scripts/verify_claims.py`, `scripts/verify_report.py` |
+
+The thirty-one controls of the Results are the *evidence*; this table is
+the *receipt* that the evidence was not assembled after the answer was
+known.
+

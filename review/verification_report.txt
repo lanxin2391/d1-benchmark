@@ -247,6 +247,20 @@ states something the tables do not support.
          §F.22 must disclose that closeness beats degree everywhere
   [PASS] c19.best                 manuscript_a_sections.md
          §F.22 must give the margin against the strongest baseline
+  [PASS] story.draft              research_report_draft.md
+         the Results must open with the biological story
+  [PASS] story.title              research_report_draft.md
+         the title must carry the biological claim
+  [PASS] landing.precision        research_report_draft.md
+         the landing precision must be in the draft
+  [PASS] axis.draft               research_report_draft.md
+         the axis must be named in the draft
+  [PASS] pertype.draft            research_report_draft.md
+         the per-cancer-type landing must be in the draft
+  [PASS] practice.draft           research_report_draft.md
+         the practice table must be in the Discussion
+  [PASS] appendixB.draft          research_report_draft.md
+         the rigour record must be in the appendix
   [PASS] c19.damping              manuscript_a_sections.md
          §F.22 must give the result at the literature's PageRank damping
   [PASS] c19.draft                research_report_draft.md
@@ -492,5 +506,5 @@ states something the tables do not support.
   [PASS] second learner, median         manuscript=+0.0112  table=+0.0112  tol=0.002
 
 ========================================================================
-RESULT: 306 PASS / 0 FAIL
+RESULT: 313 PASS / 0 FAIL
 ========================================================================
