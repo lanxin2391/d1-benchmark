@@ -2,9 +2,10 @@
 
 **What a network prior contributes to cancer-driver prioritisation: a leakage-controlled benchmark.**
 
-**Current release:** v4/v5 revision (post-review corrected), archived at tag `v2.0-rc2` · manuscript: `manuscript/D1_manuscript_v5.docx` (source `manuscript/D1_manuscript_v5.md`) · pre-registration: [Zenodo 10.5281/zenodo.23121762](https://doi.org/10.5281/zenodo.23121762)
-**Current verification (v5 tables and manuscript):** 81 PASS / 0 FAIL on `python scripts/verify_v5_claims.py`; report `review/verification_report_v5.txt`, ground truth `review/ground_truth_v5.tsv`.
-**Legacy v3 checks (refer to the legacy v3 tables only, not to the v5 manuscript):** `audit_reproducibility.py` 50 PASS / 0 FAIL, `verify_claims.py` 63 PASS / 0 FAIL, `verify_report.py` 71 PASS / 0 FAIL. The previously cited tag `v1.0-rc16` was never published; the reviewed v3 snapshot is commit `cafdc382e94d44c865ae6fbf0365eebb66b1e199`.
+**Current release:** v6 (post-v5 minor corrections), archived at tag `v2.0-rc3` · manuscript: `manuscript/D1_manuscript_v6.docx` (source `manuscript/D1_manuscript_v6.md`) · pre-registration: [Zenodo 10.5281/zenodo.23121762](https://doi.org/10.5281/zenodo.23121762)
+**Current verification (v6 manuscript; tables unchanged from v5):** 89 PASS / 0 FAIL on `python scripts/verify_v6_claims.py`; report `review/verification_report_v6.txt`, ground truth `review/ground_truth_v5.tsv`.
+**Previous v5 verification:** 81 PASS / 0 FAIL at tag `v2.0-rc2` on `scripts/verify_v5_claims.py`; not used for v6.
+**Legacy v3 checks (refer to the legacy v3 tables only, not to the v6 manuscript):** `audit_reproducibility.py` 50 PASS / 0 FAIL, `verify_claims.py` 63 PASS / 0 FAIL, `verify_report.py` 71 PASS / 0 FAIL. The previously cited tag `v1.0-rc16` was never published; the reviewed v3 snapshot is commit `cafdc382e94d44c865ae6fbf0365eebb66b1e199`.
 
 A fixed learner (random walk with restart, RWR), a panel of six gene
 networks and four driver-gene label sets. The primary endpoint is the
@@ -26,22 +27,23 @@ script and regenerate.
 
 ## Verifying the release
 
-For the current (v4/v5) artifacts:
+For the current (v6) artifacts:
 
 ```bash
 python scripts/recompute_ground_truth_v5.py    # 155 quantities from results/tables/v4_*.tsv -> review/ground_truth_v5.tsv
-python scripts/verify_v5_claims.py             # 81 PASS / 0 FAIL; writes review/verification_report_v5.txt
+python scripts/verify_v6_claims.py             # 89 PASS / 0 FAIL; writes review/verification_report_v6.txt
 ```
 
-`scripts/verify_v5_claims.py` recomputes every headline quantity from the v4 tables, checks the v5 manuscript source (`manuscript/D1_manuscript_v5.md`) against those values and the old wording that must not reappear in the abstract, audits that every citation has a reference entry and vice versa, and checks that every cited figure exists. A FAIL means the manuscript or a table is inconsistent; fix the manuscript or the table, not the checker.
+`scripts/verify_v6_claims.py` recomputes every headline quantity from the v4 tables, checks the v6 manuscript source (`manuscript/D1_manuscript_v6.md`) against those values and the old wording that must not reappear in the abstract, audits citations both ways, checks figure existence, checks the README release instructions and the v6 table/figure counts, and checks cross-document status wording. A FAIL means the manuscript or a table is inconsistent; fix the manuscript or the table, not the checker.
 
-Legacy checks for the v3 tables and legacy drafts (kept for the historical audit trail; they are **not** used for the v5 manuscript):
+Legacy checks for v5 and v3 (kept for the historical audit trail; they are **not** used for the v6 manuscript):
 
 ```bash
 python -m pytest                                  # legacy suite
 python scripts/audit_reproducibility.py            # legacy v3: 50 PASS / 0 FAIL
 python scripts/verify_claims.py                    # legacy v3: 63 PASS / 0 FAIL
 python scripts/verify_report.py                    # legacy v3: 71 PASS / 0 FAIL
+python scripts/verify_v5_claims.py                 # v5 at tag v2.0-rc2: 81 PASS / 0 FAIL
 ```
 
 ---
@@ -160,7 +162,7 @@ Use the **Anaconda Prompt** or **Anaconda PowerShell Prompt** (Windows Start men
 ```bash
 git clone https://github.com/lanxin2391/d1-benchmark.git
 cd d1-benchmark
-git checkout v1.0-rc16     # or main
+git checkout v2.0-rc3     # or main (v6 release)
 conda env create -f environment.yml
 conda activate d1
 pip install -e .          # makes `import d1` work everywhere
@@ -262,12 +264,14 @@ returns a Series of symbols (NaN if unmapped/ambiguous); `id_type` ∈ `symbol, 
 
 ## 5. Reproducing the release end-to-end
 
-The v1.0-rc16 release was regenerated on a clean machine via the
-B-side reproducibility audit (`docs/reproducibility_audit.md`) and the
-line-ending normalisation of the released tables
-(`scripts/normalise_line_endings.py`).
-The audit script (`scripts/audit_reproducibility.py`) reproduces all
-24 primary cells (× 3 alphas) in ~30 minutes on a 16-core machine.
+The current v6 release (tag `v2.0-rc3`) is verified on a clean checkout by
+`python scripts/verify_v6_claims.py` (no analysis is re-run; 155 headline
+quantities are recomputed from the released tables and the manuscript is
+checked against them).
+The legacy v3 audit narrative (`docs/reproducibility_audit.md`,
+`scripts/audit_reproducibility.py`) reproduces all 24 primary cells
+(× 3 alphas) in ~30 minutes on a 16-core machine; the tag `v1.0-rc16` cited
+in older drafts was never published and should not be used for checkout.
 
 ---
 
@@ -278,6 +282,6 @@ If you use this benchmark, please cite:
 * The protocol: *D1 benchmark: What a network prior contributes to
   cancer-driver prioritisation.*
 * The pre-registration: DOI 10.5281/zenodo.23121762.
-* The v1.0-rc16 release: this GitHub repository at the
-  `v1.0-rc16` tag.
-* The manuscript draft: `docs/research_report_draft.md`.
+* The current release: this GitHub repository at tag `v2.0-rc3`.
+* The manuscript: `manuscript/D1_manuscript_v6.docx` (source
+  `manuscript/D1_manuscript_v6.md`).
