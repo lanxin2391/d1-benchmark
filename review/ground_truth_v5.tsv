@@ -1,0 +1,96 @@
+quantity	value	source	note
+main.n_arms	24.0	stats_ci_all_units_v40.tsv	
+main.n_positive	23.0	stats_ci_all_units_v40.tsv	
+main.median	0.08089732131753818	stats_ci_all_units_v40.tsv	
+main.min	-0.012478433359699425	stats_ci_all_units_v40.tsv	
+main.max	0.17111059840280446	stats_ci_all_units_v40.tsv	
+main.repeat_excl0	24.0	stats_ci_all_units_v40.tsv	arms whose split-repeat interval excludes 0 in either direction
+main.repeat_pos_excl0	23.0	stats_ci_all_units_v40.tsv	
+main.repeat_neg_excl0	1.0	stats_ci_all_units_v40.tsv	
+main.gene_excl0_pos	20.0	stats_ci_all_units_v40.tsv	
+main.tost_equiv	6.0	stats_ci_all_units_v40.tsv	
+main.bh_sig_repeat	23.0	results_stats.tsv	
+sec.auprc.median	0.05364637795850833	v4_secondary_endpoints.tsv	
+sec.auprc.positive	21.0	v4_secondary_endpoints.tsv	
+sec.pre50.median	0.06285	v4_secondary_endpoints.tsv	
+sec.pre50.positive	22.0	v4_secondary_endpoints.tsv	
+sec.pre100.median	0.072125	v4_secondary_endpoints.tsv	
+sec.pre100.positive	20.0	v4_secondary_endpoints.tsv	
+sec.pre500.median	0.022185000000000003	v4_secondary_endpoints.tsv	
+sec.pre500.positive	22.0	v4_secondary_endpoints.tsv	
+cand.k100.positive_arms	20.0	v4_candidate_gain_arms.tsv	
+cand.k100.overlap	40.6375	v4_candidate_gain_arms.tsv	
+cand.k100.rwr_only	59.3625	v4_candidate_gain_arms.tsv	
+cand.k100.delta_pos	7.205	v4_candidate_gain_arms.tsv	
+cand.unique_rows	11348.0	v4_candidate_unique_genes.tsv	
+cand.unique_genes	4367.0	v4_candidate_unique_genes.tsv	
+cand.unique_pos_rows	2166.0	v4_candidate_unique_genes.tsv	
+cand.unique_pos_genes	646.0	v4_candidate_unique_genes.tsv	
+cand.degree_pct_median	0.8153301290159373	v4_candidate_unique_genes.tsv	
+cand.bottom_half_pct	15.588649982375749	v4_candidate_unique_genes.tsv	
+rew.p_sig	22.0	v4_rewiring_empirical.tsv	
+rew.q_sig	22.0	v4_rewiring_empirical.tsv	
+rew.z_gt5	19.0	v4_rewiring_empirical.tsv	
+rew.floor_arms	20.0	v4_rewiring_empirical.tsv	p at 0.0099 (B=100) or 0.0101 (B=98)
+rew.floor_b100	17.0	v4_rewiring_empirical.tsv	
+rew.floor_b98	3.0	v4_rewiring_empirical.tsv	
+rew.p_0396	2.0	v4_rewiring_empirical.tsv	
+rew.z_median	17.07409325090238	v4_rewiring_empirical.tsv	
+rew.z_max	37.33180950614751	v4_rewiring_empirical.tsv	
+rew.null_mean_min	-0.016514789164948786	v4_rewiring_empirical.tsv	
+rew.null_mean_max	0.0002741825373056573	v4_rewiring_empirical.tsv	
+rew.null_sd_min	0.0036527147786638964	v4_rewiring_empirical.tsv	
+rew.null_sd_max	0.022535821967133777	v4_rewiring_empirical.tsv	
+sup.positive	18.0	v4_supervised_gain_arms.tsv	
+sup.ci_pos	18.0	v4_supervised_gain_arms.tsv	
+sup.median	0.007670698870867864	v4_supervised_gain_arms.tsv	
+sup.min	-0.012172884777978968	v4_supervised_gain_arms.tsv	
+sup.max	0.09685783151295582	v4_supervised_gain_arms.tsv	
+sup.temporal_positive	0.0	v4_supervised_gain_arms.tsv	
+node.hub 5%.min	-0.00690134628679777	v4_node_perturbation_summary.tsv	
+node.hub 5%.max	0.016096209266734315	v4_node_perturbation_summary.tsv	
+node.hub 10%.min	-0.02114232829636632	v4_node_perturbation_summary.tsv	
+node.hub 10%.max	0.01271776150088722	v4_node_perturbation_summary.tsv	
+node.random 5%.min	-0.0027391418182400274	v4_node_perturbation_summary.tsv	
+node.random 5%.max	-3.397509292601186e-05	v4_node_perturbation_summary.tsv	
+node.folds_per_arm	50.0	v4_node_perturbation_summary.tsv	
+path.otall.prior.hits	349.0	v4_pathway_landing_overall.tsv	
+path.otall.prior.driver_hits	288.0	v4_pathway_landing_overall.tsv	
+path.otall.prior.precision	0.8252148997134671	v4_pathway_landing_overall.tsv	
+path.otall.prior.networks_with_hits	3.0	v4_pathway_landing_overall.tsv	
+path.otall.degree.hits	505.0	v4_pathway_landing_overall.tsv	
+path.otall.degree.driver_hits	194.0	v4_pathway_landing_overall.tsv	
+path.otall.degree.precision	0.38415841584158417	v4_pathway_landing_overall.tsv	
+path.otall.degree.networks_with_hits	1.0	v4_pathway_landing_overall.tsv	
+path.otnolit.prior.hits	330.0	v4_pathway_landing_overall.tsv	
+path.otnolit.prior.driver_hits	289.0	v4_pathway_landing_overall.tsv	
+path.otnolit.prior.precision	0.8757575757575757	v4_pathway_landing_overall.tsv	
+path.otnolit.prior.networks_with_hits	3.0	v4_pathway_landing_overall.tsv	
+path.otnolit.degree.hits	531.0	v4_pathway_landing_overall.tsv	
+path.otnolit.degree.driver_hits	242.0	v4_pathway_landing_overall.tsv	
+path.otnolit.degree.precision	0.455743879472693	v4_pathway_landing_overall.tsv	
+path.otnolit.degree.networks_with_hits	1.0	v4_pathway_landing_overall.tsv	
+path.intogen.prior.hits	66.0	v4_pathway_landing_overall.tsv	
+path.intogen.prior.driver_hits	25.0	v4_pathway_landing_overall.tsv	
+path.intogen.prior.precision	0.3787878787878788	v4_pathway_landing_overall.tsv	
+path.intogen.prior.networks_with_hits	1.0	v4_pathway_landing_overall.tsv	
+path.intogen.degree.hits	501.0	v4_pathway_landing_overall.tsv	
+path.intogen.degree.driver_hits	31.0	v4_pathway_landing_overall.tsv	
+path.intogen.degree.precision	0.06187624750499002	v4_pathway_landing_overall.tsv	
+path.intogen.degree.networks_with_hits	1.0	v4_pathway_landing_overall.tsv	
+path.intogen2024.random.hits	0.0	v4_pathway_landing_overall.tsv	
+path.ot_all.random.hits	0.0	v4_pathway_landing_overall.tsv	
+path.ot_nolit.random.hits	0.0	v4_pathway_landing_overall.tsv	
+path.intogen_temporal_new.random.hits	0.0	v4_pathway_landing_overall.tsv	
+path.otall.prior.hits_per_network	58.166666666666664	v4_pathway_landing_overall.tsv	
+path.otall.degree.hits_per_network	84.16666666666667	v4_pathway_landing_overall.tsv	
+path.otnolit.prior.hits_per_network	55.0	v4_pathway_landing_overall.tsv	
+path.otnolit.degree.hits_per_network	88.5	v4_pathway_landing_overall.tsv	
+path.intogen.prior.hits_per_network	11.0	v4_pathway_landing_overall.tsv	
+path.intogen.degree.hits_per_network	83.5	v4_pathway_landing_overall.tsv	
+h2.ext11.F	0.5451939314503341	v4_h2_provenance_summary.tsv	
+h2.ext11.p	0.5937406259374063	v4_h2_provenance_summary.tsv	
+h2.rel6.F	0.020122594406592077	v4_h2_provenance_summary.tsv	
+h2.rel6.p	0.9842015798420158	v4_h2_provenance_summary.tsv	
+h2.sens.F	5.948455488716036	v4_h2_provenance_summary.tsv	
+h2.sens.p	0.05089491050894911	v4_h2_provenance_summary.tsv	

@@ -2,18 +2,17 @@
 
 **What a network prior contributes to cancer-driver prioritisation: a leakage-controlled benchmark.**
 
-**Release:** v1.0-rc16 (tag `v1.0-rc16`) · Zenodo DOI pending ·
-pre-registration: [Zenodo 10.5281/zenodo.23121762](https://doi.org/10.5281/zenodo.23121762)
-**Audit:** 50 PASS / 0 FAIL on `python scripts/audit_reproducibility.py`
-**Manuscript verification:** 63 PASS / 0 FAIL on `python scripts/verify_claims.py`
+**Current release:** v4/v5 revision, archived at tag `v2.0-rc1` · manuscript: `manuscript/D1_manuscript_v5.docx` (source `manuscript/D1_manuscript_v5.md`) · pre-registration: [Zenodo 10.5281/zenodo.23121762](https://doi.org/10.5281/zenodo.23121762)
+**Current verification (v5 tables and manuscript):** 53 PASS / 0 FAIL on `python scripts/verify_v5_claims.py`; report `review/verification_report_v5.txt`, ground truth `review/ground_truth_v5.tsv`.
+**Legacy v3 checks (refer to the legacy v3 tables only, not to the v5 manuscript):** `audit_reproducibility.py` 50 PASS / 0 FAIL, `verify_claims.py` 63 PASS / 0 FAIL, `verify_report.py` 71 PASS / 0 FAIL. The previously cited tag `v1.0-rc16` was never published; the reviewed v3 snapshot is commit `cafdc382e94d44c865ae6fbf0365eebb66b1e199`.
 
 A fixed learner (random walk with restart, RWR), a panel of six gene
 networks and four driver-gene label sets. The primary endpoint is the
 margin of RWR over a degree-only ranking
 (ΔAUROC = AUROC(RWR) − AUROC(degree)) under identical cross-validation folds.
 Design: `D1_protocol.pdf`. Work plan: `D1_parallel_work_protocol.docx`.
-**Manususcript:** `docs/research_report_draft.md` (SCI-standard draft)
-plus the three section files it is assembled from.
+**Manuscript (current):** `manuscript/D1_manuscript_v5.docx` (source `manuscript/D1_manuscript_v5.md`).
+Legacy v3 draft: `docs/research_report_draft.md` plus the three section files it is assembled from.
 
 | Person | Line | Owns code in |
 |---|---|---|
@@ -27,25 +26,27 @@ script and regenerate.
 
 ## Verifying the release
 
-Three mechanisms, all of which must pass before a release:
+For the current (v4/v5) artifacts:
 
 ```bash
-python -m pytest                                  # 131 passed, 3 skipped
-python scripts/audit_reproducibility.py            # 50 PASS / 0 FAIL
-python scripts/verify_claims.py                    # 63 PASS / 0 FAIL
-python scripts/verify_report.py                    # 71 PASS / 0 FAIL
-python scripts/build_release_manifest.py --release v1.0-rc16 --check
+python scripts/recompute_ground_truth_v5.py    # 95 quantities from results/tables/v4_*.tsv -> review/ground_truth_v5.tsv
+python scripts/verify_v5_claims.py             # 53 PASS / 0 FAIL; writes review/verification_report_v5.txt
 ```
 
-`scripts/verify_claims.py` is the mechanism that keeps the prose honest:
-`scripts/recompute_ground_truth.py` recomputes every headline number
-from the released tables into `review/ground_truth.tsv`, and the verifier
-fails if the manuscript disagrees with it. The report draft has its own
-verifier (`scripts/verify_report.py`).
+`scripts/verify_v5_claims.py` recomputes every headline quantity from the v4 tables, checks the v5 manuscript source (`manuscript/D1_manuscript_v5.md`) against those values and the old wording that must not reappear in the abstract, audits that every citation has a reference entry and vice versa, and checks that every cited figure exists. A FAIL means the manuscript or a table is inconsistent; fix the manuscript or the table, not the checker.
+
+Legacy checks for the v3 tables and legacy drafts (kept for the historical audit trail; they are **not** used for the v5 manuscript):
+
+```bash
+python -m pytest                                  # legacy suite
+python scripts/audit_reproducibility.py            # legacy v3: 50 PASS / 0 FAIL
+python scripts/verify_claims.py                    # legacy v3: 63 PASS / 0 FAIL
+python scripts/verify_report.py                    # legacy v3: 71 PASS / 0 FAIL
+```
 
 ---
 
-## Release v1.0-rc16 — index of deliverables
+## Legacy v3 release index (historical; superseded by the v4/v5 artifacts)
 
 | File | Owner | What it is |
 |---|---|---|
