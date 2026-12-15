@@ -2,15 +2,15 @@
 
 v6 is a minor revision responding to the final consistency review of v5. No
 analysis was recomputed and no result table changed; all v6 numbers are the
-v5/v4 tables. v6 is archived at annotated tag `v2.0-rc3`.
+v5/v4 tables. v6 is archived at annotated tag `v2.0-rc4`.
 
 ## Changes from v5
 
 1. **README release instructions.** The top of README now names the v6
-   manuscript (`manuscript/D1_manuscript_v6.docx`) and tag `v2.0-rc3`. The
+   manuscript (`manuscript/D1_manuscript_v6.docx`) and tag `v2.0-rc4`. The
    three stale `v1.0-rc16` instructions were removed: §1 Setup now checks out
-   `v2.0-rc3`; §5 describes the v6 verification and explicitly says the
-   `v1.0-rc16` tag was never published; §6 cites tag `v2.0-rc3` rather than
+   `v2.0-rc4`; §5 describes the v6 verification and explicitly says the
+   `v1.0-rc16` tag was never published; §6 cites tag `v2.0-rc4` rather than
    `v1.0-rc16`. README also points to `scripts/verify_v6_claims.py` and
    `review/verification_report_v6.txt`.
 2. **Two standardized distances separated.** Table 8 now has an explicit note
@@ -49,3 +49,15 @@ remains for the historical v5 tag `v2.0-rc2` and is not used for v6.
 - README updated; existing `scripts/make_v5_figures.py` and `figures/v5/`
   unchanged (4 figures: fig1_main_endpoints, fig2_intervals,
   fig3_nulls_and_perturbation, fig4_pathway_landing).
+
+## Post-v6 AI disclosure update (tag v2.0-rc4)
+
+The author requested a generic AI-use statement and resending of the
+uncorrupted v6 manuscript. §2.14 and "Use of AI tools" now carry the same
+generic paragraph, beginning "Large language models were used in three
+traceable ways", with no tool name, dates or specific file list. The v6
+manuscript and DOCX were rebuilt from the repository source; the v6 checker
+adds an automated identical-wording check. `v2.0-rc3` remains the prior
+snapshot; this version is archived at annotated tag `v2.0-rc4`.
+`review/verification_report_v6.txt` records the new DOCX SHA-256
+(`e747ccd4…`). No analyses or numbers changed.

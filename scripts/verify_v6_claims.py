@@ -88,7 +88,7 @@ def main():
         (gt["h2.ext11.F"], gt["h2.ext11.p"]))
     chk("H2 released panel", f"F = {gt['h2.rel6.F']:.3f} with p = {gt['h2.rel6.p']:.3f}" in text,
         (gt["h2.rel6.F"], gt["h2.rel6.p"]))
-    chk("tag v2.0-rc3 present", "tag `v2.0-rc3`" in text, "v2.0-rc3")
+    chk("tag v2.0-rc4 present", "tag `v2.0-rc4`" in text, "v2.0-rc4")
     chk("funding filled", "No specific funding was received for this work." in text, "")
     chk("split-repeat naming", "split-repeat" in text and "repeat-level" not in front, "no repeat-level before Discussion")
 
@@ -206,7 +206,7 @@ def main():
         "The v1.0-rc16 release was regenerated" not in readme, "")
     chk("README no v1.0-rc16 citation recommendation",
         "* The v1.0-rc16 release" not in readme, "")
-    chk("README points to v2.0-rc3", "git checkout v2.0-rc3" in readme and "`v2.0-rc3`" in readme, "")
+    chk("README points to v2.0-rc4", "git checkout v2.0-rc4" in readme and "`v2.0-rc4`" in readme, "")
     chk("README verification pointer",
         "verify_v6_claims.py" in readme and "verification_report_v6.txt" in readme, "")
     chk("Table 8 z definitions distinguished",
@@ -217,6 +217,16 @@ def main():
         len(re.findall(r"\*\*Table \d+\.\*\*", text)))
     chk("four figures", len(re.findall(r"!\[[^\]]*\]\([^)]+\)", text)) == 4,
         len(re.findall(r"!\[[^\]]*\]\([^)]+\)", text)))
+
+    # ---- generic AI disclosure, identical in §2.14 and Use of AI tools --------
+    ai_paras = [p.strip() for p in text.split("\n\n")
+                if p.strip().startswith("Large language models were used in three traceable ways")]
+    chk("AI disclosure in two places and identical",
+        len(ai_paras) == 2 and ai_paras[0] == ai_paras[1], len(ai_paras))
+    bad_tokens = ["WorkBuddy", "13–15 December 2026", "desktop agent", "scripts/", "results/", "review/", "manuscript/"]
+    chk("AI disclosure generic (no tool, date, file list)",
+        bool(ai_paras) and not any(tok in ai_paras[0] for tok in bad_tokens),
+        [tok for tok in bad_tokens if ai_paras and tok in ai_paras[0]])
 
     # ---- citations: all refs cited, all citations listed ----------------------
     body = text[:text.index("## References")]
