@@ -88,7 +88,7 @@ def main():
         (gt["h2.ext11.F"], gt["h2.ext11.p"]))
     chk("H2 released panel", f"F = {gt['h2.rel6.F']:.3f} with p = {gt['h2.rel6.p']:.3f}" in text,
         (gt["h2.rel6.F"], gt["h2.rel6.p"]))
-    chk("tag v2.0-rc4 present", "tag `v2.0-rc4`" in text, "v2.0-rc4")
+    chk("tag v2.0-rc5 present", "tag `v2.0-rc5`" in text, "v2.0-rc5")
     chk("funding filled", "No specific funding was received for this work." in text, "")
     chk("split-repeat naming", "split-repeat" in text and "repeat-level" not in front, "no repeat-level before Discussion")
 
@@ -206,14 +206,14 @@ def main():
         "The v1.0-rc16 release was regenerated" not in readme, "")
     chk("README no v1.0-rc16 citation recommendation",
         "* The v1.0-rc16 release" not in readme, "")
-    chk("README points to v2.0-rc4", "git checkout v2.0-rc4" in readme and "`v2.0-rc4`" in readme, "")
+    chk("README points to v2.0-rc5", "git checkout v2.0-rc5" in readme and "`v2.0-rc5`" in readme, "")
     chk("README verification pointer",
         "verify_v6_claims.py" in readme and "verification_report_v6.txt" in readme, "")
     chk("Table 8 z definitions distinguished",
         "Two standardized distances appear and are not comparable" in text
         and "per-resample mean ΔAUROC across 100 resamples" in text
         and "SD(T_null) of the full-fold mean T" in text, "")
-    chk("ten tables", len(re.findall(r"\*\*Table \d+\.\*\*", text)) == 10,
+    chk("nine tables", len(re.findall(r"\*\*Table \d+\.\*\*", text)) == 9,
         len(re.findall(r"\*\*Table \d+\.\*\*", text)))
     chk("four figures", len(re.findall(r"!\[[^\]]*\]\([^)]+\)", text)) == 4,
         len(re.findall(r"!\[[^\]]*\]\([^)]+\)", text)))

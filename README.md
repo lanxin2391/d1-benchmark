@@ -2,7 +2,7 @@
 
 **What a network prior contributes to cancer-driver prioritisation: a leakage-controlled benchmark.**
 
-**Current release:** v6 (post-v5 minor corrections), archived at tag `v2.0-rc4` · manuscript: `manuscript/D1_manuscript_v6.docx` (source `manuscript/D1_manuscript_v6.md`) · pre-registration: [Zenodo 10.5281/zenodo.23121762](https://doi.org/10.5281/zenodo.23121762)
+**Current release:** v6 (post-v5 minor corrections), archived at tag `v2.0-rc5` · manuscript: `manuscript/D1_manuscript_v6.docx` (source `manuscript/D1_manuscript_v6.md`) · pre-registration: [Zenodo 10.5281/zenodo.23121762](https://doi.org/10.5281/zenodo.23121762)
 **Current verification (v6 manuscript; tables unchanged from v5):** 91 PASS / 0 FAIL on `python scripts/verify_v6_claims.py`; report `review/verification_report_v6.txt`, ground truth `review/ground_truth_v5.tsv`.
 **Previous v5 verification:** 81 PASS / 0 FAIL at tag `v2.0-rc2` on `scripts/verify_v5_claims.py`; not used for v6.
 **Legacy v3 checks (refer to the legacy v3 tables only, not to the v6 manuscript):** `audit_reproducibility.py` 50 PASS / 0 FAIL, `verify_claims.py` 63 PASS / 0 FAIL, `verify_report.py` 71 PASS / 0 FAIL. The previously cited tag `v1.0-rc16` was never published; the reviewed v3 snapshot is commit `cafdc382e94d44c865ae6fbf0365eebb66b1e199`.
@@ -162,7 +162,7 @@ Use the **Anaconda Prompt** or **Anaconda PowerShell Prompt** (Windows Start men
 ```bash
 git clone https://github.com/lanxin2391/d1-benchmark.git
 cd d1-benchmark
-git checkout v2.0-rc4     # or main (v6 release)
+git checkout v2.0-rc5     # or main (v6 release)
 conda env create -f environment.yml
 conda activate d1
 pip install -e .          # makes `import d1` work everywhere
@@ -264,7 +264,7 @@ returns a Series of symbols (NaN if unmapped/ambiguous); `id_type` ∈ `symbol, 
 
 ## 5. Reproducing the release end-to-end
 
-The current v6 release (tag `v2.0-rc4`) is verified on a clean checkout by
+The current v6 release (tag `v2.0-rc5`) is verified on a clean checkout by
 `python scripts/verify_v6_claims.py` (no analysis is re-run; 155 headline
 quantities are recomputed from the released tables and the manuscript is
 checked against them).
@@ -282,6 +282,6 @@ If you use this benchmark, please cite:
 * The protocol: *D1 benchmark: What a network prior contributes to
   cancer-driver prioritisation.*
 * The pre-registration: DOI 10.5281/zenodo.23121762.
-* The current release: this GitHub repository at tag `v2.0-rc4`.
+* The current release: this GitHub repository at tag `v2.0-rc5`.
 * The manuscript: `manuscript/D1_manuscript_v6.docx` (source
   `manuscript/D1_manuscript_v6.md`).
