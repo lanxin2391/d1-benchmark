@@ -478,11 +478,15 @@ reactome is STILL negative (-0.0360) on `intogen_temporal_new`, as is
 intact (-0.0150), while the other 22 arms are positive.
 
 So the reactome failure on temporal extrapolation is **not** an
-artefact of network coverage: it survives the control that removes that
-explanation. That is direct evidence for the curator-lag hypothesis
-(Reactome's release cycle trails the IntOGen driver catalogue), and it
-moves curator lag from a Discussion hypothesis to a supported
-explanation -- the strongest single piece of evidence in the project.
+artefact of the network's evaluation universe: it survives the control
+that removes that explanation. Together with D-09 and D-11 this makes
+curator lag a supported explanation among the alternatives tested
+(evaluation universe, positive-set size and single seed draw), not a
+directly measured mechanism: the controls do not measure Reactome
+curation dates or pathway release times, and D-11 also turns
+Reactome x intogen2024 negative. The v5 manuscript reports these
+controls with this scope (§3.9). The earlier wording "strongest single
+piece of evidence" overstated them and has been removed.
 
 ### A2.3i D-11 had two defects, not one (P0-4)
 
@@ -522,10 +526,11 @@ size per network) reactome is negative on two labels -- -0.0110 on
 primary factorial reactome x intogen2024 is +0.0429: capping to
 reactome's minimum of 63 flips it negative. Together with the D-09 and
 D-12 results (also negative for reactome on temporal extrapolation) this
-is the third independent control in which reactome is the outlier, and it
-strengthens the curator-lag explanation: the failure is specific to
-reactome's coverage of newly discovered drivers, not to its overall
-coverage or to the size of the evaluation set.
+is the third control in which reactome is the outlier. It is consistent
+with a curator-lag reading (knowledge lag for newly reported drivers),
+but because reactome x intogen2024 also turns negative under the cap, the
+failure is not exclusively temporal. The v5 manuscript states this
+limit rather than treating the cap as independent confirmation.
 
 ### A2.3k The rewiring null uses 2 x |E| swaps, not the pre-registered 10 x |E|
 

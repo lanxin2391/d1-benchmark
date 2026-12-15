@@ -1,12 +1,14 @@
-"""Generate the v5 manuscript figures from the v4/v5 result tables.
+"""Generate the v5 manuscript figures from the v4 result tables.
 
 Saved to figures/v5/:
-  fig1_main_endpoints.png : (A) primary dAUROC with split-repeat 95% intervals,
-                            (B) nested supervised gain,
+  fig1_main_endpoints.png : (A) primary dAUROC point estimates,
+                            (B) nested supervised gain point estimates,
                             (C) same-budget candidate recovery at K = 100.
-  fig2_nulls_and_perturbation.png : (A) rewiring standardized distance z,
+  fig2_intervals.png : split-repeat 95% intervals, shown on an estimate-centred
+                       scale so that interval widths are visible.
+  fig3_nulls_and_perturbation.png : (A) rewiring standardized distance z,
                             (B) matched node-perturbation change in margin.
-  fig3_pathway_landing.png : pathway landing under the corrected rules.
+  fig4_pathway_landing.png : pathway landing under the corrected rules.
 """
 from __future__ import annotations
 
@@ -71,12 +73,18 @@ def arm_labels(d):
     return [f"{NET_NAME[n]} | {LABEL_NAME[l]}" for n, l in zip(d.network, d.label)]
 
 
-def panel_forest(ax, d, value, lo, hi, title, xlabel):
+def label_legend(fig, y=0.995):
+    handles = [plt.Line2D([], [], marker="o", ls="", color=LABEL_COLOR[l],
+                          label=LABEL_NAME[l], markersize=6) for l in LABEL_ORDER]
+    fig.legend(handles=handles, fontsize=8, loc="upper center",
+               bbox_to_anchor=(0.5, y), ncol=4, handletextpad=0.4, columnspacing=1.2)
+
+
+def panel_points(ax, d, value, title, xlabel):
     y = np.arange(len(d))[::-1]
     for i, (_, r) in enumerate(d.iterrows()):
-        ax.plot([r[lo], r[hi]], [y[i], y[i]], color="#8a8a8a", lw=1.0, zorder=1)
-        ax.scatter(r[value], y[i], s=24, color=LABEL_COLOR[r.label],
-                   zorder=3, edgecolor="white", linewidth=0.4)
+        ax.scatter(r[value], y[i], s=28, color=LABEL_COLOR[r.label],
+                   zorder=3, edgecolor="white", linewidth=0.5)
     ax.axvline(0, color="#555555", lw=0.9, ls="--")
     ax.set_yticks(y)
     ax.set_yticklabels(arm_labels(d), fontsize=7.2)
@@ -86,39 +94,80 @@ def panel_forest(ax, d, value, lo, hi, title, xlabel):
     ax.grid(axis="y", visible=False)
 
 
-def fig1():
-    fig, axes = plt.subplots(3, 1, figsize=(7.6, 13.4),
-                             gridspec_kw={"height_ratios": [1.15, 1.15, 1.05]})
+def panel_interval(ax, d, value, lo, hi, title, xlabel):
+    """Estimate-centred split-repeat interval: each row is shifted by its point estimate."""
+    y = np.arange(len(d))[::-1]
+    for i, (_, r) in enumerate(d.iterrows()):
+        a = r[lo] - r[value]
+        b = r[hi] - r[value]
+        col = LABEL_COLOR[r.label]
+        ax.plot([a, b], [y[i], y[i]], color=col, lw=1.8, zorder=2, solid_capstyle="butt")
+        ax.plot([a, a], [y[i] - 0.22, y[i] + 0.22], color=col, lw=1.4, zorder=3)
+        ax.plot([b, b], [y[i] - 0.22, y[i] + 0.22], color=col, lw=1.4, zorder=3)
+        ax.plot([0], [y[i]], marker="|", color="#333333", ms=3.0, zorder=4)
+    ax.axvline(0, color="#555555", lw=0.9, ls="--")
+    mx = max(abs(d[lo] - d[value]).max(), abs(d[hi] - d[value]).max())
+    ax.set_xlim(-mx * 1.18, mx * 1.18)
+    ax.set_yticks(y)
+    ax.set_yticklabels(arm_labels(d), fontsize=7.2)
+    ax.set_title(title, loc="left", fontsize=10, fontweight="bold", pad=7)
+    ax.set_xlabel(xlabel, fontsize=8.5)
+    ax.tick_params(axis="x", labelsize=8)
+    ax.grid(axis="y", visible=False)
+
+
+def load():
     d = pd.read_csv(TABLES / "stats_ci_all_units_v40.tsv", sep="\t")
     d = d[np.isclose(d.alpha, 0.5)].copy()
     d = order_by_label(d, "mean")
-    panel_forest(axes[0], d, "mean", "ci_repeat_pct_lo", "ci_repeat_pct_hi",
-                 "A  RWR minus degree on 24 arms (split-repeat 95% interval)",
-                 "delta AUROC")
     s = pd.read_csv(TABLES / "v4_supervised_gain_arms.tsv", sep="\t")
     s = order_by_label(s, "mean_delta_auc")
-    panel_forest(axes[1], s, "mean_delta_auc", "ci95_low", "ci95_high",
-                 "B  Nested supervised gain: adding RWR to degree and visibility",
-                 "delta AUROC on outer test")
     c = pd.read_csv(TABLES / "v4_candidate_gain_arms.tsv", sep="\t")
     c = c[c.k == 100].copy()
     c = order_by_label(c, "mean_delta_pos")
-    panel_forest(axes[2], c, "mean_delta_pos", "ci95_low", "ci95_high",
+    return d, s, c
+
+
+def fig1():
+    d, s, c = load()
+    fig, axes = plt.subplots(3, 1, figsize=(7.6, 13.2),
+                             gridspec_kw={"height_ratios": [1.15, 1.15, 1.05]})
+    panel_points(axes[0], d, "mean",
+                 "A  RWR minus degree on 24 arms (point estimates)",
+                 "delta AUROC (intervals in Fig. 2)")
+    panel_points(axes[1], s, "mean_delta_auc",
+                 "B  Nested supervised gain: adding RWR to degree and visibility",
+                 "delta AUROC on outer test (intervals in Fig. 2)")
+    panel_points(axes[2], c, "mean_delta_pos",
                  "C  Same-budget candidates at K = 100: positives recovered vs degree",
-                 "delta label-positive candidates per fold")
-    handles = [plt.Line2D([], [], marker="o", ls="", color=LABEL_COLOR[l],
-                          label=LABEL_NAME[l], markersize=6) for l in LABEL_ORDER]
-    fig.legend(handles=handles, fontsize=8, loc="upper center",
-               bbox_to_anchor=(0.5, 0.997), ncol=4, handletextpad=0.4,
-               columnspacing=1.2)
+                 "delta label-positive candidates per fold (intervals in Fig. 2)")
+    label_legend(fig)
     fig.tight_layout(rect=(0, 0, 1, 0.976), pad=1.2)
     fig.savefig(OUT / "fig1_main_endpoints.png", bbox_inches="tight", pad_inches=0.18)
     plt.close(fig)
 
 
 def fig2():
-    r = pd.read_csv(TABLES / "v4_rewiring_empirical.tsv", sep="\t")
-    r = r.sort_values("effect_z")
+    d, s, c = load()
+    fig, axes = plt.subplots(3, 1, figsize=(7.6, 13.2),
+                             gridspec_kw={"height_ratios": [1.15, 1.15, 1.05]})
+    panel_interval(axes[0], d, "mean", "ci_repeat_pct_lo", "ci_repeat_pct_hi",
+                   "A  Primary delta AUROC: split-repeat 95% intervals",
+                   "interval bounds after centring each arm on its point estimate")
+    panel_interval(axes[1], s, "mean_delta_auc", "ci95_low", "ci95_high",
+                   "B  Nested supervised gain: split-repeat 95% intervals",
+                   "interval bounds after centring each arm on its point estimate")
+    panel_interval(axes[2], c, "mean_delta_pos", "ci95_low", "ci95_high",
+                   "C  Same-budget candidate recovery at K = 100: split-repeat 95% intervals",
+                   "interval bounds after centring each arm on its point estimate")
+    label_legend(fig)
+    fig.tight_layout(rect=(0, 0, 1, 0.976), pad=1.2)
+    fig.savefig(OUT / "fig2_intervals.png", bbox_inches="tight", pad_inches=0.18)
+    plt.close(fig)
+
+
+def fig3():
+    r = pd.read_csv(TABLES / "v4_rewiring_empirical.tsv", sep="\t").sort_values("effect_z")
     fig, axes = plt.subplots(2, 1, figsize=(7.6, 10.0),
                              gridspec_kw={"height_ratios": [1.25, 1.0]})
     ax = axes[0]
@@ -136,8 +185,7 @@ def fig2():
     ax.grid(axis="y", visible=False)
     handles = [plt.Rectangle((0, 0), 1, 1, color="#1b6ca8", label="BH q < 0.05 (22/24)"),
                plt.Rectangle((0, 0), 1, 1, color="#c9c9c9", label="not significant (2/24)")]
-    ax.legend(handles=handles, fontsize=7.5, loc="lower right",
-              bbox_to_anchor=(1.0, 0.01))
+    ax.legend(handles=handles, fontsize=7.5, loc="lower right", bbox_to_anchor=(1.0, 0.01))
 
     n = pd.read_csv(TABLES / "v4_node_perturbation_summary.tsv", sep="\t")
     keep = ["hub 5%", "hub 10%", "random 5%"]
@@ -163,11 +211,11 @@ def fig2():
                  loc="left", fontsize=10, fontweight="bold", pad=8)
     ax.legend(fontsize=7.5, ncol=3, loc="upper right")
     fig.tight_layout(pad=1.3, h_pad=2.2)
-    fig.savefig(OUT / "fig2_nulls_and_perturbation.png", bbox_inches="tight", pad_inches=0.18)
+    fig.savefig(OUT / "fig3_nulls_and_perturbation.png", bbox_inches="tight", pad_inches=0.18)
     plt.close(fig)
 
 
-def fig3():
+def fig4():
     d = pd.read_csv(TABLES / "v4_pathway_landing_overall.tsv", sep="\t")
     d = d[d.collection == "primary"].copy()
     labels = ["intogen2024", "ot_all", "ot_nolit", "intogen_temporal_new"]
@@ -209,7 +257,7 @@ def fig3():
     fig.legend(handles=handles, fontsize=7.6, loc="upper center", bbox_to_anchor=(0.5, 0.995),
                ncol=3, handletextpad=0.4, columnspacing=1.2)
     fig.tight_layout(rect=(0, 0, 1, 0.93), pad=1.2, w_pad=1.8)
-    fig.savefig(OUT / "fig3_pathway_landing.png", bbox_inches="tight", pad_inches=0.18)
+    fig.savefig(OUT / "fig4_pathway_landing.png", bbox_inches="tight", pad_inches=0.18)
     plt.close(fig)
 
 
@@ -217,4 +265,5 @@ if __name__ == "__main__":
     fig1()
     fig2()
     fig3()
+    fig4()
     print("figures written to", OUT)

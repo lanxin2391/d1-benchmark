@@ -149,6 +149,84 @@ xs = h[(h.assignment == "STRING-full-as-protein") & (h.panel == "extended_11")].
 rec("h2.sens.F", float(xs.F_class), "v4_h2_provenance_summary.tsv")
 rec("h2.sens.p", float(xs.p_permutation), "v4_h2_provenance_summary.tsv")
 
+
+# ---- classical baseline family (Control 19) ---------------------------------
+b = pd.read_csv(T / "baseline_family_arms.tsv", sep="\t")
+prim = ["intogen2024", "ot_all", "ot_nolit", "intogen_temporal_new"]
+b = b[b.label.isin(prim)].copy()
+for col, key in [("margin_rwr05_vs_degree", "rwr_degree"),
+                 ("margin_rwr15_vs_degree", "rwr15_degree"),
+                 ("margin_closeness_vs_degree", "closeness_degree"),
+                 ("margin_rwr05_vs_eigen", "rwr_eigen"),
+                 ("margin_pagerank_vs_degree", "pagerank_degree"),
+                 ("margin_rwr05_vs_closeness", "rwr_closeness"),
+                 ("margin_rwr05_vs_best_baseline", "rwr_best")]:
+    v = b[col]
+    rec(f"baseline.{key}.positive", int((v > 0).sum()), "baseline_family_arms.tsv")
+    rec(f"baseline.{key}.median", float(v.median()), "baseline_family_arms.tsv")
+    rec(f"baseline.{key}.min", float(v.min()), "baseline_family_arms.tsv")
+    rec(f"baseline.{key}.max", float(v.max()), "baseline_family_arms.tsv")
+rec("baseline.best_closeness_count", int((b.strongest_baseline == "closeness").sum()),
+    "baseline_family_arms.tsv")
+rec("baseline.best_eigen_count", int((b.strongest_baseline == "eigen").sum()),
+    "baseline_family_arms.tsv")
+rec("baseline.rel_shrink_pct",
+    float(100 * (1 - b.margin_rwr05_vs_best_baseline.median() / b.margin_rwr05_vs_degree.median())),
+    "baseline_family_arms.tsv")
+
+# ---- temporal / shared-universe controls -----------------------------------
+d12 = pd.read_csv(T / "d12_table.tsv", sep="\t")
+d11 = pd.read_csv(T / "d11_table.tsv", sep="\t")
+d09 = pd.read_csv(T / "d09_table.tsv", sep="\t")
+rec("d12.shared_genes", int(d12.shared_genes.iloc[0]), "d12_table.tsv")
+rec("d12.n_test", int(d12.n_test.iloc[0]), "d12_table.tsv")
+rec("d12.positive_arms", int((d12.delta_auroc > 0).sum()), "d12_table.tsv")
+rec("d12.reactome_temporal", float(d12[(d12.network == "reactome") & d12.label.str.startswith("intogen_temporal_new")].delta_auroc.iloc[0]),
+    "d12_table.tsv")
+rec("d12.intact_temporal", float(d12[(d12.network == "intact") & d12.label.str.startswith("intogen_temporal_new")].delta_auroc.iloc[0]),
+    "d12_table.tsv")
+rec("d11.positive_arms", int((d11.delta_auroc > 0).sum()), "d11_table.tsv")
+rec("d11.reactome_intogen", float(d11[(d11.network == "reactome") & (d11.label_base == "intogen2024")].delta_auroc.iloc[0]),
+    "d11_table.tsv")
+rec("d11.reactome_temporal", float(d11[(d11.network == "reactome") & (d11.label_base == "intogen_temporal_new")].delta_auroc.iloc[0]),
+    "d11_table.tsv")
+rec("d09.positive_networks_temporal", int((d09[d09.alpha == 0.5].delta_auroc_mean > 0).sum()),
+    "d09_table.tsv")
+rec("d09.reactome_temporal", float(d09[(d09.network == "reactome") & (d09.alpha == 0.5)].delta_auroc_mean.iloc[0]),
+    "d09_table.tsv")
+rec("d09.reactome_sd", float(d09[(d09.network == "reactome") & (d09.alpha == 0.5)].delta_auroc_sd.iloc[0]),
+    "d09_table.tsv")
+rec("d09.min_positive", float(d09[(d09.alpha == 0.5) & (d09.delta_auroc_mean > 0)].delta_auroc_mean.min()),
+    "d09_table.tsv")
+rec("d09.max_positive", float(d09[(d09.alpha == 0.5) & (d09.delta_auroc_mean > 0)].delta_auroc_mean.max()),
+    "d09_table.tsv")
+rec("d09.n_eff", int(d09[(d09.alpha == 0.5)].n_eff_seed_sets.min()), "d09_table.tsv")
+
+# ---- rewiring mixing and seed null -----------------------------------------
+mx = pd.read_csv(T / "rewiring_mixing_check.tsv", sep="\t")
+mx10 = pd.read_csv(T / "rewiring_mixing_check_10x.tsv", sep="\t")
+rec("mix.shared_min", float(mx.frac_shared_edges.min()), "rewiring_mixing_check.tsv")
+rec("mix.shared_max", float(mx.frac_shared_edges.max()), "rewiring_mixing_check.tsv")
+rec("mix.nodes_no_neigh_min", float(mx.frac_nodes_no_shared_neighbour.min()),
+    "rewiring_mixing_check.tsv")
+rec("mix.nodes_no_neigh_max", float(mx.frac_nodes_no_shared_neighbour.max()),
+    "rewiring_mixing_check.tsv")
+rec("mix10.shared_min", float(mx10.frac_shared_edges.min()), "rewiring_mixing_check_10x.tsv")
+rec("mix10.shared_max", float(mx10.frac_shared_edges.max()), "rewiring_mixing_check_10x.tsv")
+rec("mix10.nodes_no_neigh_min", float(mx10.frac_nodes_no_shared_neighbour.min()),
+    "rewiring_mixing_check_10x.tsv")
+rec("mix10.nodes_no_neigh_max", float(mx10.frac_nodes_no_shared_neighbour.max()),
+    "rewiring_mixing_check_10x.tsv")
+a5 = pd.read_csv(T / "a5_p_values.tsv", sep="\t")
+rec("seed.z_min", float(a5.z_score.min()), "a5_p_values.tsv")
+rec("seed.z_max", float(a5.z_score.max()), "a5_p_values.tsv")
+rec("seed.z_gt5", int((a5.z_score > 5).sum()), "a5_p_values.tsv")
+rec("seed.p_sig", int((a5.p_one_sided_observed_gt_null < 0.05).sum()), "a5_p_values.tsv")
+a5n = pd.read_csv(T / "a5_null_distribution.tsv", sep="\t")
+rec("seed.null_mean_min", float(a5n.null_mean.min()), "a5_null_distribution.tsv")
+rec("seed.null_mean_max", float(a5n.null_mean.max()), "a5_null_distribution.tsv")
+rec("seed.n_resamples", int(a5n.n_resamples.iloc[0]), "a5_null_distribution.tsv")
+
 df = pd.DataFrame(rows)
 df.to_csv(OUT / "ground_truth_v5.tsv", sep="\t", index=False)
 (OUT / "ground_truth_v5.json").write_text(json.dumps(dict(zip(df.quantity, df.value)), indent=2),

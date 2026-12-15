@@ -6,6 +6,7 @@ and exits non-zero if any check fails.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -87,7 +88,7 @@ def main():
         (gt["h2.ext11.F"], gt["h2.ext11.p"]))
     chk("H2 released panel", f"F = {gt['h2.rel6.F']:.3f} with p = {gt['h2.rel6.p']:.3f}" in text,
         (gt["h2.rel6.F"], gt["h2.rel6.p"]))
-    chk("tag v2.0-rc1 present", "tag `v2.0-rc1`" in text, "v2.0-rc1")
+    chk("tag v2.0-rc2 present", "tag `v2.0-rc2`" in text, "v2.0-rc2")
     chk("funding filled", "No specific funding was received for this work." in text, "")
     chk("split-repeat naming", "split-repeat" in text and "repeat-level" not in front, "no repeat-level before Discussion")
 
@@ -111,6 +112,92 @@ def main():
     chk("rewiring floor decomposition",
         gt["rew.floor_b100"] + gt["rew.floor_b98"] + gt["rew.p_0396"] + 2 == 24,
         (gt["rew.floor_b100"], gt["rew.floor_b98"], gt["rew.p_0396"]))
+
+    # ---- baseline family (Control 19) -----------------------------------------
+    bb = gt
+    chk("baseline headline median/positive",
+        f"{bb['baseline.rwr_best.positive']:.0f}/24" in text
+        and f"{bb['baseline.rwr_best.median']:+.4f}" in text,
+        (bb["baseline.rwr_best.positive"], bb["baseline.rwr_best.median"]))
+    chk("baseline abstract qualification",
+        f"median margin was {bb['baseline.rwr_best.median']:+.3f} ({int(bb['baseline.rwr_best.positive'])}/24 positive), about 43% smaller" in abstract,
+        f"{bb['baseline.rwr_best.median']:+.3f}")
+    chk("baseline closeness beats degree 24/24",
+        f"{bb['baseline.closeness_degree.positive']:.0f}/24" in text
+        and f"{bb['baseline.closeness_degree.median']:+.4f}" in text,
+        (bb["baseline.closeness_degree.positive"], bb["baseline.closeness_degree.median"]))
+    chk("baseline strongest counts",
+        f"closeness in {int(bb['baseline.best_closeness_count'])} of 24 arms" in text
+        and f"eigenvector in {int(bb['baseline.best_eigen_count'])} of 24" in text,
+        (bb["baseline.best_closeness_count"], bb["baseline.best_eigen_count"]))
+    rng = f"[{bb['baseline.rwr_best.min']:+.4f}, {bb['baseline.rwr_best.max']:+.4f}]".replace("-", "−")
+    chk("baseline range", rng in text, (bb["baseline.rwr_best.min"], bb["baseline.rwr_best.max"]))
+
+    # ---- temporal / shared-universe controls ----------------------------------
+    chk("D-12 shared genes", f"{int(gt['d12.shared_genes']):,} shared genes" in text, gt["d12.shared_genes"])
+    chk("D-12 reactome/intact temporal",
+        f"{abs(gt['d12.reactome_temporal']):.4f}" in text and f"{abs(gt['d12.intact_temporal']):.4f}" in text,
+        (gt["d12.reactome_temporal"], gt["d12.intact_temporal"]))
+    chk("D-12 positive arms", f"{gt['d12.positive_arms']:.0f} of 24 shared-universe arms are positive" in text,
+        gt["d12.positive_arms"])
+    chk("D-11 reactome two labels",
+        f"{abs(gt['d11.reactome_intogen']):.4f}" in text and f"{abs(gt['d11.reactome_temporal']):.4f}" in text,
+        (gt["d11.reactome_intogen"], gt["d11.reactome_temporal"]))
+    chk("D-09 reactome and range",
+        f"{abs(gt['d09.reactome_temporal']):.4f} ± {gt['d09.reactome_sd']:.4f}" in text
+        and f"+{gt['d09.min_positive']:.4f} to +{gt['d09.max_positive']:.4f}" in text,
+        (gt["d09.reactome_temporal"], gt["d09.reactome_sd"]))
+    chk("curator lag scope word",
+        "supported explanation among the alternatives tested" in text
+        and "curator lag is a supported, not proven, explanation" in text, "")
+    chk("no 'not run' temporal claim", "temporal test was not run" not in text, "")
+
+    # ---- rewiring mixing -------------------------------------------------------
+    chk("mixing swap deviation", "2|E| swaps" in text and "10|E|" in text, "")
+    chk("mixing residual edges range",
+        f"{100*gt['mix.shared_min']:.1f}–{100*gt['mix.shared_max']:.1f}%" in text,
+        (gt["mix.shared_min"], gt["mix.shared_max"]))
+    chk("mixing 10x residual range",
+        f"{100*gt['mix10.shared_min']:.1f}–{100*gt['mix10.shared_max']:.1f}%" in text,
+        (gt["mix10.shared_min"], gt["mix10.shared_max"]))
+    chk("mixing nodes range",
+        f"{100*gt['mix.nodes_no_neigh_min']:.0f}–{100*gt['mix.nodes_no_neigh_max']:.0f}% of nodes" in text,
+        (gt["mix.nodes_no_neigh_min"], gt["mix.nodes_no_neigh_max"]))
+    chk("mixing conservative direction", "conservative (understated), not inflated" in text, "")
+
+    # ---- seed-null status ------------------------------------------------------
+    chk("seed null z range",
+        f"z = {gt['seed.z_min']:.2f}–{gt['seed.z_max']:.1f}; {int(gt['seed.z_gt5'])}/24 z > 5" in text,
+        (gt["seed.z_min"], gt["seed.z_max"], gt["seed.z_gt5"]))
+    chk("seed null 24/24", gt["seed.p_sig"] == 24 and "exceeded the degree-matched seed null in all 24 arms" in text,
+        gt["seed.p_sig"])
+    chk("seed null mean range",
+        f"−{abs(gt['seed.null_mean_min']):.3f} to +{gt['seed.null_mean_max']:.3f}" in text,
+        (gt["seed.null_mean_min"], gt["seed.null_mean_max"]))
+    chk("seed null not re-run removed", "Retained from the released tables with caveats; not re-run" not in text, "")
+
+    # ---- cross-document status consistency ------------------------------------
+    def norm(x):
+        return re.sub(r"\s+", " ", x)
+    nt = norm(text)
+    n_notes = norm((ROOT / "docs" / "v5_revision_notes.md").read_text(encoding="utf-8"))
+    n_amend = norm((ROOT / "docs" / "pre_registration_amendments.md").read_text(encoding="utf-8"))
+    n_resp = norm((ROOT / "docs" / "response_to_reviewers_v5.md").read_text(encoding="utf-8"))
+    chk("cross-doc H1 status", "H1 is therefore not confirmed" in nt and "not confirmed" in n_notes,
+        "")
+    chk("cross-doc curator scope",
+        "a supported explanation among the alternatives tested" in n_amend
+        and "supported explanation" in n_notes and "supported explanation" in n_resp
+        and "strongest single piece of evidence in the project" not in n_amend,
+        "")
+    chk("cross-doc baseline status",
+        "strongest classical baseline" in nt and "strongest classical baseline" in n_notes
+        and "strongest classical baseline" in n_resp, "")
+    chk("cross-doc mixing status",
+        "2|E| swaps" in nt and "2|E| swaps" in n_notes and "2|E| swaps" in n_resp, "")
+    chk("amendments no false manuscript claim",
+        "the manuscript states the mixing level" in n_amend
+        and "the paper now states the qualified claim" in n_amend.lower(), "")
 
     # ---- citations: all refs cited, all citations listed ----------------------
     body = text[:text.index("## References")]
@@ -136,8 +223,15 @@ def main():
         chk(f"figure exists: {Path(m).name}", fp.exists(), m)
 
     n_pass = sum(1 for _, ok, _ in results if ok)
+    md_sha = hashlib.sha256(MAN.read_bytes()).hexdigest()
+    docx = ROOT / "manuscript" / "D1_manuscript_v5.docx"
+    docx_sha = hashlib.sha256(docx.read_bytes()).hexdigest() if docx.exists() else "MISSING"
+    chk("manuscript DOCX exists", docx.exists(), docx_sha)
+    n_pass = sum(1 for _, ok, _ in results if ok)
     lines = [f"v5 verification report: {n_pass} PASS / {len(results) - n_pass} FAIL",
-             f"manuscript: {MAN.relative_to(ROOT).as_posix()}", ""]
+             f"manuscript: {MAN.relative_to(ROOT).as_posix()}",
+             f"manuscript_md_sha256: {md_sha}",
+             f"manuscript_docx_sha256: {docx_sha}", ""]
     for name, ok, detail in results:
         lines.append(f"[{'PASS' if ok else 'FAIL'}] {name}  {detail}")
     REPORT = REVIEW / "verification_report_v5.txt"

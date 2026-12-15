@@ -1,5 +1,7 @@
-v5 verification report: 53 PASS / 0 FAIL
+v5 verification report: 81 PASS / 0 FAIL
 manuscript: manuscript/D1_manuscript_v5.md
+manuscript_md_sha256: 9aa9bbfcff687a8c49ba46609b472b79f9faa342eb894a2f1d9b39331f945af0
+manuscript_docx_sha256: 61b3d000fb477e06740c02c44bf1dbc2d341116bdc55e835fdbcbb1dc3c47400
 
 [PASS] main median/min/max  +0.081, -0.0125, +0.171
 [PASS] main positive count  23.0
@@ -32,7 +34,7 @@ manuscript: manuscript/D1_manuscript_v5.md
 [PASS] pathway 3/6 networks  3.0
 [PASS] H2 F and p  (0.5451939314503341, 0.5937406259374063)
 [PASS] H2 released panel  (0.020122594406592077, 0.9842015798420158)
-[PASS] tag v2.0-rc1 present  v2.0-rc1
+[PASS] tag v2.0-rc2 present  v2.0-rc2
 [PASS] funding filled  
 [PASS] split-repeat naming  no repeat-level before Discussion
 [PASS] forbidden in Abstract: 97.4  absent
@@ -49,8 +51,36 @@ manuscript: manuscript/D1_manuscript_v5.md
 [PASS] pathway precision self-check intogen  
 [PASS] candidate unique row count  (11348.0, 4367.0)
 [PASS] rewiring floor decomposition  (17.0, 3.0, 2.0)
+[PASS] baseline headline median/positive  (19.0, 0.04612288408781401)
+[PASS] baseline abstract qualification  +0.046
+[PASS] baseline closeness beats degree 24/24  (24.0, 0.031182828414122968)
+[PASS] baseline strongest counts  (15.0, 9.0)
+[PASS] baseline range  (-0.02450701585261361, 0.12289572471880994)
+[PASS] D-12 shared genes  1605.0
+[PASS] D-12 reactome/intact temporal  (-0.03598417721518988, -0.014958860759493658)
+[PASS] D-12 positive arms  22.0
+[PASS] D-11 reactome two labels  (-0.011044138487904562, -0.012478433359699425)
+[PASS] D-09 reactome and range  (-0.009505569837189358, 0.011642295505535008)
+[PASS] curator lag scope word  
+[PASS] no 'not run' temporal claim  
+[PASS] mixing swap deviation  
+[PASS] mixing residual edges range  (0.03544655711661619, 0.11156536100972615)
+[PASS] mixing 10x residual range  (0.0202055304572308, 0.10085537181656913)
+[PASS] mixing nodes range  (0.46221676526398037, 0.7920566658234253)
+[PASS] mixing conservative direction  
+[PASS] seed null z range  (3.0892785734871344, 226.90740869257104, 23.0)
+[PASS] seed null 24/24  24.0
+[PASS] seed null mean range  (-0.05174532898971522, 0.004973258612330495)
+[PASS] seed null not re-run removed  
+[PASS] cross-doc H1 status  
+[PASS] cross-doc curator scope  
+[PASS] cross-doc baseline status  
+[PASS] cross-doc mixing status  
+[PASS] amendments no false manuscript claim  
 [PASS] citations all in reference list  []
 [PASS] reference list all cited  []
 [PASS] figure exists: fig1_main_endpoints.png  figures/v5/fig1_main_endpoints.png
-[PASS] figure exists: fig2_nulls_and_perturbation.png  figures/v5/fig2_nulls_and_perturbation.png
-[PASS] figure exists: fig3_pathway_landing.png  figures/v5/fig3_pathway_landing.png
+[PASS] figure exists: fig2_intervals.png  figures/v5/fig2_intervals.png
+[PASS] figure exists: fig3_nulls_and_perturbation.png  figures/v5/fig3_nulls_and_perturbation.png
+[PASS] figure exists: fig4_pathway_landing.png  figures/v5/fig4_pathway_landing.png
+[PASS] manuscript DOCX exists  61b3d000fb477e06740c02c44bf1dbc2d341116bdc55e835fdbcbb1dc3c47400

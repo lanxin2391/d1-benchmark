@@ -2,8 +2,8 @@
 
 **What a network prior contributes to cancer-driver prioritisation: a leakage-controlled benchmark.**
 
-**Current release:** v4/v5 revision, archived at tag `v2.0-rc1` · manuscript: `manuscript/D1_manuscript_v5.docx` (source `manuscript/D1_manuscript_v5.md`) · pre-registration: [Zenodo 10.5281/zenodo.23121762](https://doi.org/10.5281/zenodo.23121762)
-**Current verification (v5 tables and manuscript):** 53 PASS / 0 FAIL on `python scripts/verify_v5_claims.py`; report `review/verification_report_v5.txt`, ground truth `review/ground_truth_v5.tsv`.
+**Current release:** v4/v5 revision (post-review corrected), archived at tag `v2.0-rc2` · manuscript: `manuscript/D1_manuscript_v5.docx` (source `manuscript/D1_manuscript_v5.md`) · pre-registration: [Zenodo 10.5281/zenodo.23121762](https://doi.org/10.5281/zenodo.23121762)
+**Current verification (v5 tables and manuscript):** 81 PASS / 0 FAIL on `python scripts/verify_v5_claims.py`; report `review/verification_report_v5.txt`, ground truth `review/ground_truth_v5.tsv`.
 **Legacy v3 checks (refer to the legacy v3 tables only, not to the v5 manuscript):** `audit_reproducibility.py` 50 PASS / 0 FAIL, `verify_claims.py` 63 PASS / 0 FAIL, `verify_report.py` 71 PASS / 0 FAIL. The previously cited tag `v1.0-rc16` was never published; the reviewed v3 snapshot is commit `cafdc382e94d44c865ae6fbf0365eebb66b1e199`.
 
 A fixed learner (random walk with restart, RWR), a panel of six gene
@@ -29,8 +29,8 @@ script and regenerate.
 For the current (v4/v5) artifacts:
 
 ```bash
-python scripts/recompute_ground_truth_v5.py    # 95 quantities from results/tables/v4_*.tsv -> review/ground_truth_v5.tsv
-python scripts/verify_v5_claims.py             # 53 PASS / 0 FAIL; writes review/verification_report_v5.txt
+python scripts/recompute_ground_truth_v5.py    # 155 quantities from results/tables/v4_*.tsv -> review/ground_truth_v5.tsv
+python scripts/verify_v5_claims.py             # 81 PASS / 0 FAIL; writes review/verification_report_v5.txt
 ```
 
 `scripts/verify_v5_claims.py` recomputes every headline quantity from the v4 tables, checks the v5 manuscript source (`manuscript/D1_manuscript_v5.md`) against those values and the old wording that must not reappear in the abstract, audits that every citation has a reference entry and vice versa, and checks that every cited figure exists. A FAIL means the manuscript or a table is inconsistent; fix the manuscript or the table, not the checker.
