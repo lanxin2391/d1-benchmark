@@ -1,0 +1,93 @@
+collection	label	scorer	topic	n_networks	n_hit	n_driver_hit	mean_precision
+primary	intogen2024	degree		1	263	6	0.022813688212927757
+primary	intogen2024	degree	Autophagy	1	12	0	0.0
+primary	intogen2024	degree	Cell-Cell communication	1	3	0	0.0
+primary	intogen2024	degree	Chromatin organization	1	11	0	0.0
+primary	intogen2024	degree	DNA Repair	1	31	0	0.0
+primary	intogen2024	degree	DNA Replication	1	1	0	0.0
+primary	intogen2024	degree	Developmental Biology	1	24	0	0.0
+primary	intogen2024	degree	Disease	1	18	12	0.6666666666666666
+primary	intogen2024	degree	Extracellular matrix organization	1	4	0	0.0
+primary	intogen2024	degree	Gene expression (Transcription)	1	1	0	0.0
+primary	intogen2024	degree	Immune System	1	63	0	0.0
+primary	intogen2024	degree	Metabolism of proteins	1	6	0	0.0
+primary	intogen2024	degree	Neuronal System	1	9	0	0.0
+primary	intogen2024	degree	Signal Transduction	1	54	13	0.24074074074074073
+primary	intogen2024	degree	Vesicle-mediated transport	1	1	0	0.0
+primary	intogen2024	the prior		1	25	4	0.16
+primary	intogen2024	the prior	Autophagy	1	1	0	0.0
+primary	intogen2024	the prior	Cell Cycle	1	1	1	1.0
+primary	intogen2024	the prior	Chromatin organization	1	7	0	0.0
+primary	intogen2024	the prior	Disease	1	12	11	0.9166666666666666
+primary	intogen2024	the prior	Gene expression (Transcription)	1	1	0	0.0
+primary	intogen2024	the prior	Immune System	1	2	0	0.0
+primary	intogen2024	the prior	Signal Transduction	1	17	9	0.5294117647058824
+primary	intogen_temporal_new	degree		1	284	0	0.0
+primary	intogen_temporal_new	degree	Autophagy	1	12	0	0.0
+primary	intogen_temporal_new	degree	Cell-Cell communication	1	3	0	0.0
+primary	intogen_temporal_new	degree	Chromatin organization	1	11	0	0.0
+primary	intogen_temporal_new	degree	DNA Repair	1	40	0	0.0
+primary	intogen_temporal_new	degree	DNA Replication	1	1	0	0.0
+primary	intogen_temporal_new	degree	Developmental Biology	1	30	0	0.0
+primary	intogen_temporal_new	degree	Disease	1	17	0	0.0
+primary	intogen_temporal_new	degree	Extracellular matrix organization	1	4	0	0.0
+primary	intogen_temporal_new	degree	Immune System	1	68	0	0.0
+primary	intogen_temporal_new	degree	Metabolism of proteins	1	6	0	0.0
+primary	intogen_temporal_new	degree	Neuronal System	1	8	0	0.0
+primary	intogen_temporal_new	degree	Signal Transduction	1	51	0	0.0
+primary	intogen_temporal_new	degree	Vesicle-mediated transport	1	1	0	0.0
+primary	intogen_temporal_new	the prior		1	21	0	0.0
+primary	intogen_temporal_new	the prior	Cell Cycle	1	1	0	0.0
+primary	intogen_temporal_new	the prior	DNA Repair	1	3	0	0.0
+primary	intogen_temporal_new	the prior	DNA Replication	1	1	0	0.0
+primary	intogen_temporal_new	the prior	Developmental Biology	1	1	0	0.0
+primary	intogen_temporal_new	the prior	Immune System	1	1	0	0.0
+primary	intogen_temporal_new	the prior	Signal Transduction	1	12	0	0.0
+primary	ot_all	degree		1	262	93	0.3549618320610687
+primary	ot_all	degree	Autophagy	1	15	0	0.0
+primary	ot_all	degree	Cell-Cell communication	1	3	2	0.6666666666666666
+primary	ot_all	degree	Cellular responses to stimuli	1	1	0	0.0
+primary	ot_all	degree	Chromatin organization	1	11	0	0.0
+primary	ot_all	degree	DNA Repair	1	26	6	0.23076923076923078
+primary	ot_all	degree	DNA Replication	1	1	0	0.0
+primary	ot_all	degree	Developmental Biology	1	24	5	0.20833333333333334
+primary	ot_all	degree	Disease	1	21	16	0.7619047619047619
+primary	ot_all	degree	Extracellular matrix organization	1	4	0	0.0
+primary	ot_all	degree	Gene expression (Transcription)	1	1	0	0.0
+primary	ot_all	degree	Immune System	1	61	15	0.2459016393442623
+primary	ot_all	degree	Metabolism of proteins	1	7	7	1.0
+primary	ot_all	degree	Neuronal System	1	9	0	0.0
+primary	ot_all	degree	Signal Transduction	1	58	50	0.8620689655172413
+primary	ot_all	degree	Vesicle-mediated transport	1	1	0	0.0
+primary	ot_all	the prior		3	159	131	0.9333333333333332
+primary	ot_all	the prior	Cell Cycle	1	1	0	0.0
+primary	ot_all	the prior	DNA Repair	3	31	14	0.782051282051282
+primary	ot_all	the prior	DNA Replication	1	4	4	1.0
+primary	ot_all	the prior	Developmental Biology	1	7	2	0.2857142857142857
+primary	ot_all	the prior	Disease	3	44	42	0.9761904761904763
+primary	ot_all	the prior	Immune System	3	26	19	0.8939393939393939
+primary	ot_all	the prior	Metabolism of proteins	1	7	7	1.0
+primary	ot_all	the prior	Signal Transduction	3	70	69	0.9942528735632185
+primary	ot_nolit	degree		1	279	120	0.43010752688172044
+primary	ot_nolit	degree	Autophagy	1	15	0	0.0
+primary	ot_nolit	degree	Cell-Cell communication	1	3	3	1.0
+primary	ot_nolit	degree	Chromatin organization	1	11	0	0.0
+primary	ot_nolit	degree	DNA Repair	1	34	27	0.7941176470588235
+primary	ot_nolit	degree	DNA Replication	1	5	2	0.4
+primary	ot_nolit	degree	Developmental Biology	1	27	9	0.3333333333333333
+primary	ot_nolit	degree	Disease	1	16	11	0.6875
+primary	ot_nolit	degree	Extracellular matrix organization	1	4	0	0.0
+primary	ot_nolit	degree	Gene expression (Transcription)	1	1	0	0.0
+primary	ot_nolit	degree	Immune System	1	64	17	0.265625
+primary	ot_nolit	degree	Metabolism of proteins	1	7	7	1.0
+primary	ot_nolit	degree	Neuronal System	1	9	0	0.0
+primary	ot_nolit	degree	Signal Transduction	1	53	46	0.8679245283018868
+primary	ot_nolit	degree	Vesicle-mediated transport	1	3	0	0.0
+primary	ot_nolit	the prior		3	153	136	0.9564102564102565
+primary	ot_nolit	the prior	DNA Repair	3	37	30	0.924731182795699
+primary	ot_nolit	the prior	DNA Replication	1	5	5	1.0
+primary	ot_nolit	the prior	Developmental Biology	1	3	1	0.3333333333333333
+primary	ot_nolit	the prior	Disease	3	31	31	1.0
+primary	ot_nolit	the prior	Immune System	3	26	15	0.8472222222222222
+primary	ot_nolit	the prior	Metabolism of proteins	3	13	13	1.0
+primary	ot_nolit	the prior	Signal Transduction	3	62	58	0.9743589743589745

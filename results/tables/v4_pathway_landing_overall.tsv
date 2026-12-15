@@ -1,0 +1,13 @@
+collection	label	scorer	n_networks	n_networks_with_hits	total_hits	total_driver_hits	mean_precision_across_networks	pooled_precision	mean_hits_per_network	mean_calls_per_draw
+primary	intogen2024	a random pick	6	0	0	0			0.0	0.399
+primary	intogen2024	degree	6	1	501	31	0.06187624750499002	0.06187624750499002	83.5	62.498333333333335
+primary	intogen2024	the prior	6	1	66	25	0.3787878787878788	0.3787878787878788	11.0	43.61666666666667
+primary	intogen_temporal_new	a random pick	6	0	0	0			0.0	0.32033333333333336
+primary	intogen_temporal_new	degree	6	1	536	0	0.0	0.0	89.33333333333333	62.21
+primary	intogen_temporal_new	the prior	6	1	40	0	0.0	0.0	6.666666666666667	26.735
+primary	ot_all	a random pick	6	0	0	0			0.0	0.22941666666666669
+primary	ot_all	degree	6	1	505	194	0.38415841584158417	0.38415841584158417	84.16666666666667	64.30333333333333
+primary	ot_all	the prior	6	3	349	288	0.9306029579067122	0.8252148997134671	58.166666666666664	65.895
+primary	ot_nolit	a random pick	6	0	0	0			0.0	0.24183333333333334
+primary	ot_nolit	degree	6	1	531	242	0.455743879472693	0.455743879472693	88.5	61.43666666666666
+primary	ot_nolit	the prior	6	3	330	289	0.9497549019607843	0.8757575757575757	55.0	65.92333333333333
