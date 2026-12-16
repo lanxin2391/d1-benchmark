@@ -210,7 +210,9 @@ def fig3():
     ax.set_ylabel("change in delta AUROC vs unperturbed", fontsize=8.5)
     ax.set_title("B  Matched node deletion: change in the margin over degree",
                  loc="left", fontsize=10, fontweight="bold", pad=8)
-    ax.legend(fontsize=7.5, ncol=3, loc="lower right", bbox_to_anchor=(1.0, 1.13))
+    lo, hi = ax.get_ylim()
+    ax.set_ylim(lo, hi + (hi - lo) * 0.24)
+    ax.legend(fontsize=7.5, ncol=3, loc="upper right", bbox_to_anchor=(1.0, 1.0), frameon=False)
     fig.tight_layout(pad=1.3, h_pad=2.2)
     fig.savefig(OUT / "fig3_nulls_and_perturbation.png", bbox_inches="tight", pad_inches=0.18)
     plt.close(fig)
