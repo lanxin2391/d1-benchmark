@@ -8,7 +8,7 @@ Protocol M2: *"Nothing after this point may change an input without a recorded
 amendment."* The pre-registration document itself is **not** edited. Every
 change is recorded here.
 
-> **Status note (2026-12-17; v7 release `v3.0-rc1`, base commit `991b5a0`).**
+> **Status note (2026-12-17; v7 release `v3.0-rc2`, base commit `991b5a0`).**
 > Historical entries below are retained for audit. Where an earlier entry
 > conflicts with the v7 manuscript or the current analyses, the register in
 > **A7** supersedes it. Superseded statements include: "H1 is met under four of
@@ -1361,7 +1361,7 @@ A4.6).
 
 ## A7 Status register — interpretations superseded by the v7 release
 
-**Date:** 2026-12-17. **Release:** `v3.0-rc1` (built on v6 commit `991b5a0`;
+**Date:** 2026-12-17. **Release:** `v3.0-rc2` (built on v6 commit `991b5a0`;
 v7 commit is the tagged commit). The original amendment text is not deleted;
 the rows below identify what is current.
 

@@ -1,7 +1,7 @@
 v7 verification report: 76 PASS / 0 FAIL
 manuscript_md: manuscript/D1_manuscript_v7.md
-manuscript_md_sha256: 9c70c45c68d32f974d07445b6d98b2bab12e839e307b8bbbec9b6017187a7843
-manuscript_docx_sha256: 80ab87815991ec6c46bc9906befb015d1b1f5156182010680c698fc324fa687e
+manuscript_md_sha256: a1635bf596a7466441fc3fd7579c3ca36c4f6b3d9b62aa9f75349a9d3d072128
+manuscript_docx_sha256: a1c0b1d370a54d172dcf62b4b0b07b9c22d277166759d3e1d1361e54794d9445
 scope: numeric/structural consistency, citations, figure presence and hashes; not statistical or biological interpretation
 
 PASS	main median positive count	23
@@ -58,7 +58,7 @@ PASS	baseline positive count	19
 PASS	closeness beats degree	
 PASS	curator hypothesis wording	
 PASS	no supported explanation phrase	
-PASS	tag v3.0-rc1	
+PASS	tag v3.0-rc2	
 PASS	generic AI statement twice	
 PASS	no tool names in manuscript	
 PASS	nine tables	9
@@ -70,9 +70,9 @@ PASS	citations all listed	[]
 PASS	references all cited	[]
 PASS	figure exists: fig1_main_endpoints.png	f8a684084946639f
 PASS	figure exists: fig2_intervals.png	785480d04c477cfa
-PASS	figure exists: fig3_nulls_and_perturbation.png	490f0d686c633e2e
+PASS	figure exists: fig3_nulls_and_perturbation.png	ad57a2f3a16a962a
 PASS	figure exists: fig4_pathway_landing.png	ab0e7eec2fee3f0e
-PASS	v7 DOCX exists	80ab87815991ec6c46bc9906befb015d1b1f5156182010680c698fc324fa687e
+PASS	v7 DOCX exists	a1c0b1d370a54d172dcf62b4b0b07b9c22d277166759d3e1d1361e54794d9445
 PASS	README current tag	
 PASS	README no unpublished checkout	
 PASS	document exists: docs/v7_revision_notes.md	
@@ -84,5 +84,5 @@ PASS	document exists: review/rewiring_mixing_summary_v7.tsv
 figure_sha256:
   figures/v7/fig1_main_endpoints.png	f8a684084946639ff809f7a1fe25a80904e8320edc8a383a49184482cdeba561
   figures/v7/fig2_intervals.png	785480d04c477cfa8050a750f876ae723203462c04c55d20da16b86b2fda63f6
-  figures/v7/fig3_nulls_and_perturbation.png	490f0d686c633e2e1f60ce848a8fb72e29ad0e41bf96dce2a170fd08422261a6
+  figures/v7/fig3_nulls_and_perturbation.png	ad57a2f3a16a962a27c9b3f65f057f2702131581fd1eebef99ba8df536ccab86
   figures/v7/fig4_pathway_landing.png	ab0e7eec2fee3f0e473db44c9aed71ef8d304c6766c90769df4510f40ba66602

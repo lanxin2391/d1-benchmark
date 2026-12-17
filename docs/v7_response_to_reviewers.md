@@ -2,7 +2,7 @@
 
 **稿件：** *Random-walk propagation over a degree baseline for cancer-driver prioritisation: a multi-network benchmark*
 **基础版本：** v6 更新图表版（commit `991b5a0`）
-**v7 发布：** tag `v3.0-rc1`
+**v7 发布：** tag `v3.0-rc2`
 **日期：** 2026-12-17
 
 本次修订不新增生物实验，也不增加新的数据集；工作集中在落实复评报告中的 R1–R8，以及据此同步修正方法描述、统计口径、表格、图件和版本记录。下文中的“修改”均指已在 v7 正文、结果表或仓库脚本中实际执行的内容。
@@ -18,7 +18,7 @@
 | R5 curator lag | 全文统一改为“与观察相容、尚未直接检验的假说”；说明 D-09/D-11/D-12 只表明在相应规格下覆盖、阳性集大小、单次种子抽样不足以解释差异，未测量整理日期，也未排除结构/标签解释；因 D-11 亦使 Reactome × IntOGen 2024 转负，时间特异性未确立。 |
 | R6 通路分层与空参考 | Table 7 增加网络×目录×scorer 的命中数、driver 命中数和 precision；明确 pooled 是跨不同贡献网络的描述量，只有 Reactome 可作同网络比较；区分 no hits（0/0，未定义）与空参考集（结构性 0）；Figure 4 加入 NA 与 empty reference 标记；正文逐项报告 Reactome 与 STRING 的差异。 |
 | R7 节点删除 | 明确仅 hub 5% 与 random 5% 匹配目标 k，hub 10% 为剂量敏感性；按代码实际写 k=min(round(fN), |deletable|)；分别报告目标 k、实际删除节点、无向边、孤立测试点与孤立种子；说明孤立种子仍保留重启质量但不能传播；修正 k 与边数口径及 Fig. 2C 误引。 |
-| R8 版本、输入与验证 | v7 稿件、图、表、脚本、验证报告、回复和说明统一归档在 tag `v3.0-rc1`；新增 `review/input_manifest_v7.tsv`（67 个处理后输入文件的 SHA-256）和 `docs/v7_input_provenance.md`（含未能核定的原始版本）；新增最小 AI 使用日志、输入清单、验证脚本、提交哈希与最终 DOCX 哈希；验证加入 top-K 恒等式、α 元数据、混合度字段补集、图/文档哈希等语义检查。 |
+| R8 版本、输入与验证 | v7 稿件、图、表、脚本、验证报告、回复和说明统一归档在 tag `v3.0-rc2`；新增 `review/input_manifest_v7.tsv`（67 个处理后输入文件的 SHA-256）和 `docs/v7_input_provenance.md`（含未能核定的原始版本）；新增最小 AI 使用日志、输入清单、验证脚本、提交哈希与最终 DOCX 哈希；验证加入 top-K 恒等式、α 元数据、混合度字段补集、图/文档哈希等语义检查。 |
 
 ## 二、主要数值变化（均由脚本重算）
 
@@ -123,7 +123,7 @@
 **意见要点：** 最终 Word/图/表/验证需在同一 tag；验证器从关键词提升为语义/数值关系；补输入来源与 SHA-256；补最小 AI 日志；核对回复中的定位与表格。
 
 **已做修改：**
-- v7 稿件、4 幅图、9 张表、全部脚本、验证报告、回复和说明统一在 `v3.0-rc1` 标签；稿件中的 tag 引用已更新。
+- v7 稿件、4 幅图、9 张表、全部脚本、验证报告、回复和说明统一在 `v3.0-rc2` 标签；稿件中的 tag 引用已更新。
 - 新增 `scripts/verify_v7_claims.py`：从结果表重算 212 个量，检查主/次/候选/重连/节点/通路/H2 关键数值，检查 K_eff×Δprecision = Δpositives、α 元数据、混合度字段补集、引文双向、图存在与哈希、DOCX 存在与哈希；报告写入 `review/verification_report_v7.txt`（当前为 76 PASS / 0 FAIL）。验证脚本明确声明只覆盖数值/结构与文本一致性，不替代统计与生物学解释。
 - 新增 `review/input_manifest_v7.tsv`（67 个处理后输入文件的路径、字节数、SHA-256、快照日期）与 `docs/v7_input_provenance.md`；对无法核定的 BioGRID/Reactome/IntOGen/DepMap 原始版本逐项列为限制。
 - 新增 `docs/ai_use_log_v7.md`，记录日期范围、工具/模型后端、用途、涉及文件类型与人工复核责任；稿件仍保留泛化的三段式声明。

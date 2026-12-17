@@ -129,7 +129,7 @@ def main() -> int:
     chk("no supported explanation phrase", "supported explanation among" not in text and "best current explanation" not in text, "")
 
     # ---- version, structure, citations, figures -------------------------------
-    chk("tag v3.0-rc1", "tag `v3.0-rc1`" in text, "")
+    chk("tag v3.0-rc2", "tag `v3.0-rc2`" in text, "")
     chk("generic AI statement twice",
         text.count("Large language models were used in three traceable ways") == 2, "")
     chk("no tool names in manuscript", "WorkBuddy" not in text, "")
@@ -175,7 +175,7 @@ def main() -> int:
 
     # README release command and docs
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    chk("README current tag", "v3.0-rc1" in readme and "D1_manuscript_v7" in readme, "")
+    chk("README current tag", "v3.0-rc2" in readme and "D1_manuscript_v7" in readme, "")
     chk("README no unpublished checkout", "git checkout v1.0-rc16" not in readme, "")
     for rel in ["docs/v7_revision_notes.md", "docs/v7_response_to_reviewers.md",
                 "docs/v7_input_provenance.md", "docs/ai_use_log_v7.md",

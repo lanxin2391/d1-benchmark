@@ -1,6 +1,6 @@
 # v7 revision notes
 
-**Release:** tag `v3.0-rc1` (annotated, unsigned), built on v6 commit `991b5a0`.
+**Release:** tag `v3.0-rc2` (annotated, unsigned), built on v6 commit `991b5a0`.
 **Date:** 2026-12-17. No new biological datasets were added; the changes correct
 methods reporting, endpoint generation, diagnostics, interpretation and release
 traceability.
@@ -23,3 +23,12 @@ consistent in sign with the positive-count endpoint. Rewiring mixing values are
 3.8–11.2% shared edges and 19.5–53.6% of nodes with a shared neighbour at 2×
 swaps (10×: 2.0–10.2% and 10.7–36.2%). Node deletion counts now report undirected
 edges and separate isolated seeds/test vertices.
+
+
+## v3.0-rc2 figure-only correction
+
+Moved the red `z = 5` annotation in Figure 3A above the first bar and added top-axis
+headroom so the label sits between the top bar and the panel title. No numbers,
+tables, analysis code or manuscript claims changed. Tag `v3.0-rc2` supersedes
+`v3.0-rc1` for the final Word file and figure hash; the verification report and
+DOCX SHA-256 were regenerated.

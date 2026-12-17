@@ -175,9 +175,10 @@ def fig3():
     y = np.arange(len(r))
     colors = ["#1b6ca8" if q < 0.05 else "#c9c9c9" for q in r.q]
     ax.barh(y, r.effect_z, color=colors, height=0.7)
+    ax.set_ylim(-0.55, len(r) + 0.55)
     ax.axvline(0, color="#444444", lw=0.8)
     ax.axvline(5, color="#d1495b", lw=0.9, ls=":")
-    ax.text(5.2, len(r) - 1.0, "z = 5", color="#d1495b", fontsize=7.5, va="center")
+    ax.text(5.3, len(r) - 0.15, "z = 5", color="#d1495b", fontsize=7.5, va="bottom")
     ax.set_yticks(y)
     ax.set_yticklabels(arm_labels(r), fontsize=7.2)
     ax.set_xlabel("standardized distance z = (T_obs - mean T_null) / SD(T_null)", fontsize=8.5)

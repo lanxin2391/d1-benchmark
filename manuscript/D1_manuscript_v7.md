@@ -6,7 +6,7 @@ Lanxin Cui¹, Yujie He¹, Honglin Yi¹, Yujie Lin¹
 
 **Pre-registration:** Zenodo DOI 10.5281/zenodo.23121762. The pre-registered analysis plan and all amendments are documented in the repository.
 
-**Code and data:** https://github.com/lanxin2391/d1-benchmark (release tag `v3.0-rc1`).
+**Code and data:** https://github.com/lanxin2391/d1-benchmark (release tag `v3.0-rc2`).
 
 ## Abstract
 
@@ -375,7 +375,7 @@ On the fixed panel studied here, a seeded random-walk prior adds a modest retrie
 
 ## Data and code availability
 
-All code, cross-validation splits, result tables, figures and verification outputs are available at https://github.com/lanxin2391/d1-benchmark (release tag `v3.0-rc1`). The pre-registration is archived at Zenodo DOI 10.5281/zenodo.23121762; the pre-registered analysis plan, amendments and a dated correction register are documented in the repository. Third-party inputs are public releases. The exact downloaded filenames, dates and recorded checksums are in `data/manifest.tsv`, and the provenance audit is in `docs/v7_input_provenance.md`: FunMap v1.0 and Zenodo record 7948944, IntAct 2024-09, STRING v12.0, Reactome interaction export, IntOGen archives dated 2020-02-01 / 2023-05-31 / 2024-09-20, Open Targets 26.06, ClinGen gene–disease validity, NCG supplementary files, HGNC, NCBI gene2pubmed, ComplexPortal through UniProtKB, and DepMap CRISPR gene-effect files. Four labels remain unresolved in the raw metadata and are stated as limitations: the BioGRID `Latest-Release` file lacks a captured release number, the Reactome export is labelled as v86 although downloaded from the current path, one IntOGen archive carries an older internal header, and the DepMap release tags are not recorded; no unverified identifier is assigned to them.
+All code, cross-validation splits, result tables, figures and verification outputs are available at https://github.com/lanxin2391/d1-benchmark (release tag `v3.0-rc2`). The pre-registration is archived at Zenodo DOI 10.5281/zenodo.23121762; the pre-registered analysis plan, amendments and a dated correction register are documented in the repository. Third-party inputs are public releases. The exact downloaded filenames, dates and recorded checksums are in `data/manifest.tsv`, and the provenance audit is in `docs/v7_input_provenance.md`: FunMap v1.0 and Zenodo record 7948944, IntAct 2024-09, STRING v12.0, Reactome interaction export, IntOGen archives dated 2020-02-01 / 2023-05-31 / 2024-09-20, Open Targets 26.06, ClinGen gene–disease validity, NCG supplementary files, HGNC, NCBI gene2pubmed, ComplexPortal through UniProtKB, and DepMap CRISPR gene-effect files. Four labels remain unresolved in the raw metadata and are stated as limitations: the BioGRID `Latest-Release` file lacks a captured release number, the Reactome export is labelled as v86 although downloaded from the current path, one IntOGen archive carries an older internal header, and the DepMap release tags are not recorded; no unverified identifier is assigned to them.
 
 ## Ethics statement
 

@@ -1,6 +1,6 @@
 # Input provenance for the v7 release
 
-**Snapshot date:** 2026-12-17. **Release:** tag `v3.0-rc1`.
+**Snapshot date:** 2026-12-17. **Release:** tag `v3.0-rc2`.
 
 The analyses use processed networks, labels and splits stored in this repository.
 Their bytes and SHA-256 checksums are listed in `review/input_manifest_v7.tsv`
