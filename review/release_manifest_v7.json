@@ -1,0 +1,60 @@
+{
+  "release": "v7",
+  "tag": "v3.0-rc1",
+  "base_v6_commit": "991b5a0",
+  "v7_commit": "05ba225",
+  "verification": "76 PASS / 0 FAIL (scripts/verify_v7_claims.py)",
+  "note": "final tag points to the commit containing this manifest (one commit after 05ba225); analysis files unchanged",
+  "files": {
+    "manuscript/D1_manuscript_v7.docx": {
+      "sha256": "80ab87815991ec6c46bc9906befb015d1b1f5156182010680c698fc324fa687e",
+      "bytes": 1405014
+    },
+    "manuscript/D1_manuscript_v7.md": {
+      "sha256": "9c70c45c68d32f974d07445b6d98b2bab12e839e307b8bbbec9b6017187a7843",
+      "bytes": 93410
+    },
+    "docs/v7_response_to_reviewers.docx": {
+      "sha256": "75182acc0bad4ce69d6b7ded1f57d94269e6801b061b0e462061cc8d4070dfb0",
+      "bytes": 18988
+    },
+    "docs/v7_response_to_reviewers.md": {
+      "sha256": "8a73ab29d3fc6f6577f64843f2fe514b1f8079ccb0fdd478f6bd22f163d1d645",
+      "bytes": 21089
+    },
+    "review/verification_report_v7.txt": {
+      "sha256": "e59c5adbfcc180852d7a90099e4a0498c8c3816859caf89a4e51f45bd538f78e",
+      "bytes": 3955
+    },
+    "review/ground_truth_v7.tsv": {
+      "sha256": "c72bdcec82d4582054e5cc820846e02ae6ba8593501a8acfc5fe69409e9b9cc4",
+      "bytes": 13939
+    },
+    "review/input_manifest_v7.tsv": {
+      "sha256": "1b53d6ead09e17eab519f568d1b7af2b7c029bf8416ed3dcc3b19ead4fbeac16",
+      "bytes": 10498
+    }
+  },
+  "figures": {
+    "figures\\v7\\fig1_main_endpoints.png": {
+      "sha256": "f8a684084946639ff809f7a1fe25a80904e8320edc8a383a49184482cdeba561",
+      "bytes": 514855
+    },
+    "figures\\v7\\fig2_intervals.png": {
+      "sha256": "785480d04c477cfa8050a750f876ae723203462c04c55d20da16b86b2fda63f6",
+      "bytes": 503689
+    },
+    "figures\\v7\\fig3_nulls_and_perturbation.png": {
+      "sha256": "490f0d686c633e2e1f60ce848a8fb72e29ad0e41bf96dce2a170fd08422261a6",
+      "bytes": 240164
+    },
+    "figures\\v7\\fig4_pathway_landing.png": {
+      "sha256": "ab0e7eec2fee3f0e473db44c9aed71ef8d304c6766c90769df4510f40ba66602",
+      "bytes": 96637
+    }
+  },
+  "inputs_manifest": {
+    "file": "review/input_manifest_v7.tsv",
+    "n_files": 67
+  }
+}
