@@ -27,6 +27,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from d1.engine.ranking import topk_indices
 
 NETS = ["funmap", "rna_coexp", "string_phys700", "intact",
         "string_full700", "reactome"]
@@ -40,9 +41,8 @@ def log(msg: str):
 
 
 def topk(scores, genes, y, k):
-    order = np.lexsort((genes.astype(str), -scores))
-    idx = order[:k]
-    return set(idx.tolist()), int(y[idx].sum())
+    idx, k_eff = topk_indices(scores, genes, k)
+    return set(idx.tolist()), int(y[idx].sum()), k_eff
 
 
 def main() -> int:
@@ -56,8 +56,11 @@ def main() -> int:
             if not fp.exists():
                 continue
             d = np.load(fp, allow_pickle=True)
-            ai = int(np.argmin(np.abs(np.asarray(d["alphas"], dtype=float) - ALPHA)))
-            P = np.asarray(d["rwr"][ai], dtype=float)
+            alphas = np.asarray(d["alphas"], dtype=float)
+            match = np.where(np.isclose(alphas, ALPHA, atol=1e-12))[0]
+            if len(match) != 1:
+                raise ValueError(f"{fp.name}: expected exactly one alpha={ALPHA}, got {alphas}")
+            P = np.asarray(d["rwr"][int(match[0])], dtype=float)
             y = np.asarray(d["y"]).astype(int)
             deg = np.asarray(d["degree"], dtype=float)
             genes = np.asarray(d["genes"]).astype(str)
@@ -73,11 +76,13 @@ def main() -> int:
                 deg_t = deg[ti]
                 p_t = P[ti, j]
                 for k in KS:
-                    rset, rpos = topk(p_t, g, yt, k)
-                    dset, dpos = topk(deg_t, g, yt, k)
+                    rset, rpos, k_r = topk(p_t, g, yt, k)
+                    dset, dpos, k_d = topk(deg_t, g, yt, k)
+                    if k_r != k_d:
+                        raise AssertionError("RWR and degree used different effective K")
                     rows.append({
                         "network": net, "label": label, "repeat": int(rpt[j]),
-                        "fold": int(fld[j]), "k": k,
+                        "fold": int(fld[j]), "k": k, "k_eff": k_r,
                         "overlap": len(rset & dset),
                         "rwr_only": len(rset - dset),
                         "degree_only": len(dset - rset),

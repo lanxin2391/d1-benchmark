@@ -1,26 +1,22 @@
-"""How well mixed is the 2 x |E| rewiring? (work plan P1-1)
+"""Diagnostics for the finite-swap degree-preserving rewiring.
 
-The frozen pre-registration (docs/pre_registration.md, line 113) asks
-for **10 x |E| double-edge swaps per rewiring**; the implementation does
-**2 x |E|** (the 10 x version was projected at >6 h per network) and the
-run metadata used to RECORD "10 * |E|" -- i.e. the metadata claimed a
-number that was never executed.
+The implementation uses 2 x |E| double-edge swaps per random graph, whereas
+the frozen pre-registration asked for 10 x |E|.  This script records graph
+diagnostics for the executed scheme at several swap lengths and seeds.  It
+does *not* treat residual edge sharing as evidence that a configuration-model
+null is calibrated, nor does it assign a direction to any resulting bias.
 
-This script measures whether the 2 x |E| version is good enough, so the
-deviation can be documented with evidence instead of an assertion:
+Columns:
+  * n_shared_edges / frac_shared_edges: edges in common with the original graph.
+  * frac_nodes_with_shared_neighbour: share of nodes retaining at least one
+    original neighbour (the complement of frac_nodes_no_shared_neighbour).
+  * n_components / largest_component / assortativity: gross graph structure.
+  * config_reference_shared_edges: sum_{(u,v) in E} d_u d_v / (2m-1), the
+    configuration-model stub-pairing reference.  It is not the exact
+    expectation under uniform simple graphs with the same degree sequence.
 
-  * the fraction of edges SHARED with the original network after the
-    rewiring. A well-mixed rewiring with the same degree sequence shares
-    essentially no edge with the original; a badly mixed one keeps many.
-  * the fraction of nodes whose NEIGHBOURHOOD changed completely (no
-    shared neighbour) -- the local-mixing version of the same question.
-
-The reference point is the null expectation: two graphs with the same
-degree sequence drawn independently share about |E| * (d-1)^2 / (2m-1)
-of their edges, which is what a fully mixed rewiring gives.
-
-Usage:
-    E:\\anaconda\\python.exe scripts/verify_rewiring_mixing.py
+The reference is checked against exact enumeration of the three perfect
+matchings on four degree-1 vertices in scripts/test_rewiring_mixing.py.
 """
 from __future__ import annotations
 
@@ -29,7 +25,9 @@ import time
 from pathlib import Path
 
 import networkx as nx
+import numpy as np
 import pandas as pd
+from scipy.stats import kendalltau
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -48,59 +46,77 @@ def log(msg: str):
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
 
+def configuration_model_shared_reference(G: nx.Graph) -> float:
+    """Expected shared edges under random stub pairing with fixed degrees.
+
+    For a specific original edge (u, v), the probability that a stub of u
+    pairs with a stub of v is d_u d_v / (2m - 1); summing over original edges
+    gives this reference.  It ignores the simplicity constraint, so it is a
+    configuration-model approximation rather than an exact uniform-simple-
+    graph expectation.
+    """
+    m = G.number_of_edges()
+    if m == 0:
+        return 0.0
+    return float(sum(G.degree(u) * G.degree(v) for u, v in G.edges()) / (2 * m - 1))
+
+
 def mixing_stats(G: nx.Graph, Gr: nx.Graph) -> dict:
     e1 = {frozenset((u, v)) for u, v in G.edges()}
     e2 = {frozenset((u, v)) for u, v in Gr.edges()}
     shared = len(e1 & e2)
     n1, n2 = set(G.nodes()), set(Gr.nodes())
-    # nodes with no shared neighbour at all
     nb1 = {u: set(G[u]) for u in n1}
     nb2 = {u: set(Gr[u]) for u in n2}
     common = n1 & n2
-    n_changed = sum(1 for u in common
-                    if not (nb1[u] & nb2[u]))
+    n_changed = sum(1 for u in common if not (nb1[u] & nb2[u]))
+    comps = list(nx.connected_components(Gr))
+    largest = max((len(c) for c in comps), default=0)
     return {
         "n_nodes": len(n1), "n_edges": len(e1),
         "n_shared_edges": shared,
         "frac_shared_edges": shared / max(len(e1), 1),
         "frac_nodes_no_shared_neighbour": n_changed / max(len(common), 1),
+        "frac_nodes_with_shared_neighbour": 1.0 - n_changed / max(len(common), 1),
+        "n_components": len(comps),
+        "largest_component": largest,
+        "assortativity": float(nx.degree_assortativity_coefficient(Gr)),
+        "config_reference_shared_edges": configuration_model_shared_reference(G),
+        "config_reference_frac_shared_edges": configuration_model_shared_reference(G) / max(len(e1), 1),
     }
 
 
 def main() -> int:
-    global SWAPS_PER_EDGE
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--swaps-per-edge", type=int, default=SWAPS_PER_EDGE)
     ap.add_argument("--out", default="rewiring_mixing_check.tsv")
+    ap.add_argument("--n-samples", type=int, default=None,
+                    help="override the per-network sample count")
     args = ap.parse_args()
-    SWAPS_PER_EDGE = args.swaps_per_edge
 
     rows = []
     for net_id, n_samp in N_SAMPLES.items():
+        if args.n_samples is not None:
+            n_samp = args.n_samples
         G, meta = _read_edge_list(NET_DIR / f"{net_id}.tsv")
         m = G.number_of_edges()
-        # the expectation for two independent graphs with the same degree
-        # sequence (the fully mixed reference)
-        degs = [d for _, d in G.degree()]
-        exp_shared = sum(d * (d - 1) for d in degs) / max(2 * m - 1, 1)
+        exp_shared = configuration_model_shared_reference(G)
         log(f"{net_id}: {len(G)} nodes, {m} edges; "
-            f"expected shared edges under full mixing ~ {exp_shared:.1f}")
+            f"configuration-model reference shared edges ~ {exp_shared:.1f}")
         for s in range(n_samp):
             t0 = time.time()
-            Gr = _rewire_one(G, s, nswaps_per_edge=SWAPS_PER_EDGE)
+            Gr = _rewire_one(G, s, nswaps_per_edge=args.swaps_per_edge)
             st = mixing_stats(G, Gr)
             st.update({"network": net_id, "sample": s,
-                       "swaps_per_edge": SWAPS_PER_EDGE,
-                       "n_swaps": SWAPS_PER_EDGE * m,
-                       "expected_shared_edges_full_mixing": exp_shared,
+                       "swaps_per_edge": args.swaps_per_edge,
+                       "n_swaps": args.swaps_per_edge * m,
                        "seconds": time.time() - t0})
             rows.append(st)
             log(f"  sample {s}: shared edges {st['n_shared_edges']} "
-                f"({st['frac_shared_edges']:.4%}, expected "
-                f"{exp_shared:.1f}) | nodes with no shared neighbour "
-                f"{st['frac_nodes_no_shared_neighbour']:.1%} "
-                f"({time.time()-t0:.0f}s)")
+                f"({st['frac_shared_edges']:.4%}) | nodes with a shared "
+                f"neighbour {st['frac_nodes_with_shared_neighbour']:.1%} | "
+                f"components {st['n_components']} | {time.time()-t0:.0f}s")
     df = pd.DataFrame(rows)
     out = TABLES / args.out
     df.to_csv(out, sep="\t", index=False, lineterminator="\n")

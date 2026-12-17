@@ -6,8 +6,11 @@ paired delta vs degree for:
   * AUPRC (average precision)
   * precision@50, @100, @500 (fraction of the top-K test genes that are
     label positives; K is capped at the number of test genes)
-Arm summary: mean over 40 repeats of per-repeat means, repeat-level 95% CI
-(percentile bootstrap), number of positive repeats.
+Arm summary: mean over 40 repeats of per-repeat means, split-repeat percentile
+bootstrap 95% interval over the 40 repeat means, number of positive repeats.
+Top-K lists use the shared d1.engine.ranking.topk_indices rule (descending
+score, ties by ascending gene symbol). The alpha slice is located explicitly
+from the stored alphas array and must match 0.5.
 
 Output: results/tables/v4_secondary_endpoints.tsv
 """
@@ -21,19 +24,22 @@ import pandas as pd
 from sklearn.metrics import average_precision_score
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from d1.engine.ranking import topk_indices
 SCORES = ROOT / "results/scores_v40"
 OUT = ROOT / "results/tables/v4_secondary_endpoints.tsv"
 KS = (50, 100, 500)
 B = 2000
 SEED = 20261215
+ALPHA = 0.5
 
 
-def precision_at_k(score, y, k):
-    k = min(int(k), len(y))
-    if k <= 0:
+def precision_at_k(score, genes, y, k):
+    idx, k_eff = topk_indices(score, genes, k)
+    if k_eff <= 0:
         return np.nan
-    top = np.argpartition(-score, k - 1)[:k]
-    return float(y[top].mean())
+    return float(y[idx].mean())
 
 
 def boot_ci(vals, rng):
@@ -50,7 +56,12 @@ def main():
         net, label = fp.stem.split("__")
         y = d["y"].astype(int)
         deg = d["degree"]
-        score = d["rwr"][0]
+        alphas = np.asarray(d["alphas"], dtype=float)
+        match = np.where(np.isclose(alphas, ALPHA, atol=1e-12))[0]
+        if len(match) != 1:
+            raise ValueError(f"{fp.name}: expected exactly one alpha={ALPHA}, got {alphas}")
+        score = d["rwr"][int(match[0])]
+        genes = np.asarray(d["genes"]).astype(str)
         in_test = d["in_test"].astype(bool)
         rep = d["repeat_idx"].astype(int)
         n_folds = score.shape[1]
@@ -60,11 +71,12 @@ def main():
             yt = y[m]
             s = score[m, t]
             b = deg[m]
+            gt = genes[m]
             fold_delta["auprc"][t] = (average_precision_score(yt, s)
                                       - average_precision_score(yt, b))
             for k in KS:
-                fold_delta[k][t] = (precision_at_k(s, yt, k)
-                                    - precision_at_k(b, yt, k))
+                fold_delta[k][t] = (precision_at_k(s, gt, yt, k)
+                                    - precision_at_k(b, gt, yt, k))
         for endpoint in ("auprc",) + KS:
             v = fold_delta[endpoint]
             rep_means = np.array([v[rep == r].mean() for r in np.unique(rep)])

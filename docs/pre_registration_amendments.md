@@ -8,6 +8,16 @@ Protocol M2: *"Nothing after this point may change an input without a recorded
 amendment."* The pre-registration document itself is **not** edited. Every
 change is recorded here.
 
+> **Status note (2026-12-17; v7 release `v3.0-rc1`, base commit `991b5a0`).**
+> Historical entries below are retained for audit. Where an earlier entry
+> conflicts with the v7 manuscript or the current analyses, the register in
+> **A7** supersedes it. Superseded statements include: "H1 is met under four of
+> five constructions"; "strongest single piece of evidence in the project" and
+> "moves curator lag to a supported explanation"; the old in-sample C33
+> supervised-gain result; the old pathway hit/precision numbers; and the
+> "conservative" interpretation of residual rewiring edges. The current
+> manuscript is `manuscript/D1_manuscript_v7.md`.
+
 ---
 
 ## Amendment 1 — SHA-256 drift on four frozen inputs
@@ -1346,4 +1356,30 @@ days to +0.0376 at 4.6 years).
 **What is NOT changed.** No pre-registered endpoint, interval or verdict is
 touched; Controls 35 and 36 are registered in the amendment-4 family (see
 A4.6).
+
+---
+
+## A7 Status register — interpretations superseded by the v7 release
+
+**Date:** 2026-12-17. **Release:** `v3.0-rc1` (built on v6 commit `991b5a0`;
+v7 commit is the tagged commit). The original amendment text is not deleted;
+the rows below identify what is current.
+
+| Earlier entry / statement | Current status | Reason and replacement |
+|---|---|---|
+| A2.3b: "The pre-registered H1 rule is met under four of the five interval constructions" | **Superseded** | The split-repeat interval was chosen after seeing 23/24 → 24/24; the pre-registered gene-cluster interval gives 20/24 positive and H1 is **not confirmed**. See v7 §2.13 and Table 2. |
+| A2.5: variational/interval caveats presented as current adjudication | **Superseded in part** | Timeline disclosure added in §2.13; H1 verdict is "not confirmed"; old statements are historical. |
+| Curator-lag entries calling D-09/D-11/D-12 "strongest single piece of evidence" or moving curator lag to a "supported explanation" | **Superseded** | Controls show these specifications do not account for the difference; they do not measure curation dates. v7 uses "hypothesis compatible with the pattern" and lists competing structural/label explanations. |
+| C33 in-sample supervised gain (median +0.0097, 23/24) | **Superseded** | Nested outer-test evaluation gives median +0.0077, 18/24 arms, 0/6 newest-driver arms positive; §2.8 states four inner partitions and t intervals. |
+| v3 pathway numbers (97.4/63.7/6.7 hits; precision 0.69/0.40/0.18) | **Superseded** | Corrected pool mapping, per-draw BH, 20% hit rule and stratified reporting; Table 7 and §3.7 report network-level and pooled values separately; empty reference for newest-driver label. |
+| Rewiring mixing text claiming a fully mixed expectation or conservative direction from residual edges | **Superseded** | Invalid formula removed; complement field corrected; finite-swap scope retained; bias direction undetermined. See `results/tables/rewiring_mixing_check*.tsv`, `review/rewiring_mixing_summary_v7.tsv`. |
+| "Within node perturbation, 10% hub is comparable with random 5%" | **Superseded** | Matched target k is hub 5% vs random 5%; hub 10% is a dose sensitivity; realized undirected edges and isolated test/seed counts reported. |
+| Old C33 / pathway / H1 / label-difficulty interpretations in README or responses | **Superseded** | README and v7 response/notes point to v7; legacy scripts remain historical only. |
+
+**Effect on conclusions.** H1 not confirmed; the degree-relative margin is
+positive in 23/24 arms but shrinks to median +0.046 against the post hoc
+strongest classical baseline; rewiring rejection is relative to the executed
+finite-swap scheme; curator lag is untested; pathway evidence is annotation
+consistency conditional on hits and varies by network; new-driver discovery and
+provenance equivalence are not established.
 

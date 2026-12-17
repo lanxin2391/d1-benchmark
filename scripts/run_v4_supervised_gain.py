@@ -9,10 +9,12 @@ This script re-estimates the supervised comparison with the outer test
 labels kept out of every fitting step:
 
   * outer split: one of the 5 folds of one repeat (the 40-repeat panel);
-  * outer training rows: the other four folds;
-  * RWR feature for an outer-training gene: inner-fold out-of-fold score,
-    generated from the training positives of the other three folds (so a
-    gene's own label is never a seed when its feature is used to fit);
+  * outer training rows: the other four original folds, reused directly as
+    four inner partitions (no new five-fold split is drawn);
+  * RWR feature for an outer-training gene: out-of-fold score within its
+    inner partition, generated from the positives of the other three inner
+    partitions (so a gene's own label is never a seed when its feature is
+    used to fit);
   * RWR feature for an outer-test gene: the ordinary outer-training-seed
     RWR score, exactly as in the benchmark endpoint;
   * standardisation, L2 penalised logistic coefficients and the intercept

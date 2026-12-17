@@ -7,9 +7,10 @@ Fixes the v3 Control-14 implementation:
   * the number of protected high-degree nodes and the actual deleted node
     and edge counts are stored per fold;
   * connectedness is restored by iteratively removing isolated non-protected
-    nodes; protected nodes are never removed.  A protected node that becomes
-    isolated is retained as an isolated vertex (score 0) and counted, so the
-    evaluation set is identical across perturbations.
+    nodes; protected nodes are never removed.  A protected test node that
+    becomes isolated receives score 0; an isolated seed retains its restart
+    mass but cannot propagate.  Both counts are stored so the evaluation set
+    is identical across perturbations.
 
 Design: 3 networks x 2 catalogues x 10 repeats (50 folds), exploratory.
 Outputs:
@@ -142,6 +143,10 @@ def main():
                     WT = transition_T_allow_zero(sub)
                     seeds_new = np.searchsorted(alive, seeds)
                     ti_new = np.searchsorted(alive, ti)
+                    # isolated protected vertices: separate seeds and test nodes
+                    iso_alive = (deg2 == 0)
+                    iso_seed = int(iso_alive[seeds_new].sum()) if len(seeds_new) else 0
+                    iso_test = int(iso_alive[ti_new].sum()) if len(ti_new) else 0
                     P, _ = rwr(WT, seed_matrix(sub.shape[0], [seeds_new]), alpha=ALPHA)
                     s = P[ti_new, 0]
                     ev_p = evaluate(s, ty, tg)
@@ -154,10 +159,14 @@ def main():
                     rows.append({
                         "network": net, "label": label, "repeat": int(rep), "fold": int(fold),
                         "perturbation": pname, "mode": mode, "fraction": frac,
-                        "target_k": k, "n_nodes_removed": int(len(genes) - len(alive)),
-                        "n_edges_removed": int(A.nnz - sub.nnz),
-                        "n_protected_hubs_in_keep": protected_hub,
+                        "target_k": k, "deletable_pool": int((~keep_mask).sum()),
+                        "n_nodes_removed": int(len(genes) - len(alive)),
+                        "n_edges_removed": int((A.nnz - sub.nnz) // 2),
+                        "n_symmetric_nnz_removed": int(A.nnz - sub.nnz),
+                        "n_protected_hubs_in_topk": protected_hub,
                         "n_isolated_protected": int(n_iso_prot),
+                        "n_isolated_seeds": iso_seed,
+                        "n_isolated_test": iso_test,
                         "n_seeds": int(len(seeds)), "n_test": int(len(ti)),
                         "auroc_prior": ev_p["auroc"], "auroc_degree": ev_d["auroc"],
                         "delta_auroc": ev_p["auroc"] - ev_d["auroc"],
@@ -170,8 +179,12 @@ def main():
     df.to_csv(ROOT / "results/tables/v4_node_perturbation_folds.tsv", sep="\t", index=False)
     # arm-level summary; pair hub 5% and random 5% by fold
     arm = (df.groupby(["network", "label", "perturbation"])
-           .agg(nodes_removed=("n_nodes_removed", "mean"),
+           .agg(target_k=("target_k", "mean"),
+                nodes_removed=("n_nodes_removed", "mean"),
                 edges_removed=("n_edges_removed", "mean"),
+                isolated_protected=("n_isolated_protected", "mean"),
+                isolated_seeds=("n_isolated_seeds", "mean"),
+                isolated_test=("n_isolated_test", "mean"),
                 delta_auroc=("delta_auroc", "mean"),
                 margin_vs_unperturbed=("margin_vs_unperturbed", "mean"),
                 rank_corr=("rank_corr", "mean"),
