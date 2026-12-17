@@ -1,29 +1,30 @@
 {
   "release": "v7",
-  "tag": "v3.0-rc1",
+  "tag": "v3.0-rc2",
   "base_v6_commit": "991b5a0",
-  "v7_commit": "05ba225",
+  "v7_commit": "80b6628",
+  "supersedes": "v3.0-rc1 (figure 3A label position fix only)",
   "verification": "76 PASS / 0 FAIL (scripts/verify_v7_claims.py)",
-  "note": "final tag points to the commit containing this manifest (one commit after 05ba225); analysis files unchanged",
+  "note": "final tag points to the commit containing this manifest (one commit after 80b6628); analysis and numbers unchanged from 05ba225",
   "files": {
     "manuscript/D1_manuscript_v7.docx": {
-      "sha256": "80ab87815991ec6c46bc9906befb015d1b1f5156182010680c698fc324fa687e",
-      "bytes": 1405014
+      "sha256": "a1c0b1d370a54d172dcf62b4b0b07b9c22d277166759d3e1d1361e54794d9445",
+      "bytes": 1405496
     },
     "manuscript/D1_manuscript_v7.md": {
-      "sha256": "9c70c45c68d32f974d07445b6d98b2bab12e839e307b8bbbec9b6017187a7843",
+      "sha256": "a1635bf596a7466441fc3fd7579c3ca36c4f6b3d9b62aa9f75349a9d3d072128",
       "bytes": 93410
     },
     "docs/v7_response_to_reviewers.docx": {
-      "sha256": "75182acc0bad4ce69d6b7ded1f57d94269e6801b061b0e462061cc8d4070dfb0",
-      "bytes": 18988
+      "sha256": "0137cfb8cbf842e6ecaeca0c11a0411a69530b151dde7beef1e2498c6c6a7080",
+      "bytes": 18991
     },
     "docs/v7_response_to_reviewers.md": {
-      "sha256": "8a73ab29d3fc6f6577f64843f2fe514b1f8079ccb0fdd478f6bd22f163d1d645",
+      "sha256": "cc53d1082bd144d02fdea2fac9c79f2e4cbf4289e216bedf2a8a80fca342f8b9",
       "bytes": 21089
     },
     "review/verification_report_v7.txt": {
-      "sha256": "e59c5adbfcc180852d7a90099e4a0498c8c3816859caf89a4e51f45bd538f78e",
+      "sha256": "3dfc83c0f5e96179db2318aaf6167c878695c89a9480c1b610246ef1e5dfa5ce",
       "bytes": 3955
     },
     "review/ground_truth_v7.tsv": {
@@ -45,8 +46,8 @@
       "bytes": 503689
     },
     "figures\\v7\\fig3_nulls_and_perturbation.png": {
-      "sha256": "490f0d686c633e2e1f60ce848a8fb72e29ad0e41bf96dce2a170fd08422261a6",
-      "bytes": 240164
+      "sha256": "ad57a2f3a16a962a27c9b3f65f057f2702131581fd1eebef99ba8df536ccab86",
+      "bytes": 240663
     },
     "figures\\v7\\fig4_pathway_landing.png": {
       "sha256": "ab0e7eec2fee3f0e473db44c9aed71ef8d304c6766c90769df4510f40ba66602",
