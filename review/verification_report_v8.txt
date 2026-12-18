@@ -1,4 +1,4 @@
-v8 verification report: 97 PASS / 2 FAIL
+v8 verification report: 99 PASS / 0 FAIL
 manuscript_md: manuscript/D1_manuscript_v8.md
 manuscript_md_sha256: f2031409ff8e84a4f0c61e4bda382301316f3d8b1f4b0ae6b44e093bc6579232
 manuscript_docx_sha256: 5dd4a18d786b3e39671234ae4e9d375bf5d9f16f06d45f44462f538ac706e6ac
@@ -100,9 +100,9 @@ PASS	N3 TOST definition
 PASS	N4 no lower-bound wording	
 PASS	N4 Table 5 column naming	
 PASS	N4 K100 display	
-FAIL	N5 LF manifest exists	
+PASS	N5 LF manifest exists	
 PASS	N5 manuscript tag matches README	
-FAIL	N5 manifest LF hashes match working files	manifest missing
+PASS	N5 manifest LF hashes match working files	[]
 
 figure_sha256:
   figures/v8/fig1_main_endpoints.png	f8a684084946639ff809f7a1fe25a80904e8320edc8a383a49184482cdeba561

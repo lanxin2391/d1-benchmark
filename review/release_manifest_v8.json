@@ -1,0 +1,186 @@
+{
+  "release": "v8",
+  "tag": "v4.0-rc1",
+  "base_v7_commit": "68e31e9",
+  "v8_commit": "edc07a5",
+  "supersedes": "v3.0-rc2 (v7)",
+  "verification": "99 PASS / 0 FAIL (scripts/verify_v8_claims.py)",
+  "note": "final tag points to the commit containing this manifest (one commit after edc07a5); text hashes are LF-normalised release bytes. Large score arrays results/scores_v40/*.npz are intentionally not tracked; see manuscript Data and code availability and stats_per_gene_scores_manifest.tsv.",
+  "files": {
+    "README.md": {
+      "bytes_lf": 18079,
+      "sha256_lf": "58bd305b11c7ebddd15934afbdf7f85310441f20280badb90133e7247d441932",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "manuscript/D1_manuscript_v8.md": {
+      "bytes_lf": 101635,
+      "sha256_lf": "f934f362f43f9878ebe7c87cd461c0ca1af14875d3bf1da4a47d642320420df8",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "manuscript/D1_manuscript_v8.docx": {
+      "bytes": 1427860,
+      "sha256": "5dd4a18d786b3e39671234ae4e9d375bf5d9f16f06d45f44462f538ac706e6ac",
+      "note": "binary"
+    },
+    "docs/v8_response_to_reviewers.md": {
+      "bytes_lf": 8275,
+      "sha256_lf": "6a689a67a55d9ccb8eb4b1e117791f8d33139cd89232b2acc31a6ffce7afe097",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "docs/v8_response_to_reviewers.docx": {
+      "bytes": 12163,
+      "sha256": "8dacf7f31a1ddd2ab6cf7bbb96dd35e2c68afdc915f35f2c1ea7ff8c7c396419",
+      "note": "binary"
+    },
+    "docs/v8_revision_notes.md": {
+      "bytes_lf": 2638,
+      "sha256_lf": "e02dabc66dc919da26423cae39ed40d66a544687f704a7532b7589ffccb6ff2b",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "docs/pre_registration_amendments.md": {
+      "bytes_lf": 76736,
+      "sha256_lf": "3fa30e2400f297f9cc72c9c5ce65cf5b3e79a55ab47231f92c63c04aebf07af2",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "docs/v7_input_provenance.md": {
+      "bytes_lf": 2944,
+      "sha256_lf": "4b09319aa6f03a824a795bbebd2ab49d2b382013b61091ecf0bf80091635897a",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "docs/ai_use_log_v7.md": {
+      "bytes_lf": 1695,
+      "sha256_lf": "0c22c0d89206e3ad302c5196202544727f7641144e6a2db00c4be60bba0d101b",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "review/ground_truth_v8.tsv": {
+      "bytes_lf": 18295,
+      "sha256_lf": "5bb48db8b03356217a0a895e02daeb2db3101f010c34d9848630a5b203883143",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "review/ground_truth_v8.json": {
+      "bytes_lf": 11633,
+      "sha256_lf": "3cde14c6397efe505f4e6e0dc63bbe2dc8c85507ce7822a1077e3cd830ef63df",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "review/verification_report_v8.txt": {
+      "bytes_lf": 4726,
+      "sha256_lf": "fab5f638a4b75c12055d23900d9e7a10c7e9910f469e10a9779352b3e730dc15",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "review/input_manifest_v7.tsv": {
+      "bytes_lf": 10430,
+      "sha256_lf": "520e04dc69b34e424e754abdaf32384ae9c0a560ef00ebaef0ae278109fd5bf2",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "review/rewiring_mixing_summary_v7.tsv": {
+      "bytes_lf": 714,
+      "sha256_lf": "a912b65d325fab5b9de32ff13e96b3e484320d71c3b97b7ae3257b0f180b7340",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "results/tables/v4_secondary_endpoints.tsv": {
+      "bytes_lf": 10711,
+      "sha256_lf": "542b37ea9f3b94424a35695f091356df96739d83b52e56ec542b70a6e33a5221",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "results/tables/v4_candidate_gain_arms.tsv": {
+      "bytes_lf": 11330,
+      "sha256_lf": "f4718ca08a32fb0a007f668dc3b42888b501c0f26cad53bb1e88c78ed300ac8d",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "results/tables/v4_node_perturbation_summary.tsv": {
+      "bytes_lf": 3978,
+      "sha256_lf": "34ca182dceb545331329ebe0576d915a9cb48a2abd90ac51b556c779c97b81c2",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "results/tables/v4_rewiring_empirical.tsv": {
+      "bytes_lf": 3409,
+      "sha256_lf": "0470dfaaa83a3a611930fd9c95212e22ef58d845b51f18906f471ca2a03d0a38",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "results/tables/stats_ci_all_units_v40.tsv": {
+      "bytes_lf": 24836,
+      "sha256_lf": "e4bca859d3fe7b795d325bb5817c78db6b596de472fb5b944d46c7562dfa90bf",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "results/tables/v8_primary_pvalues_full.tsv": {
+      "bytes_lf": 7517,
+      "sha256_lf": "b837cc1d4cf827d0db1ab16ebc8a7554f3b4cbaf923a8e271d9cf242d9feb5d1",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "results/tables/v8_pathway_background_network.tsv": {
+      "bytes_lf": 9464,
+      "sha256_lf": "9b5d4d2e88419da2d4798aa8a8468a07fd0434ba4004d6f88d7b7cc732d442d0",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "results/tables/v8_pathway_background_overall.tsv": {
+      "bytes_lf": 1642,
+      "sha256_lf": "6cee5f3c4f99a6c2b8b52017fff4acd3a58161c94a5097f64bb2b816f3c8c646",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "results/tables/v8_pathway_background_compare.tsv": {
+      "bytes_lf": 3575,
+      "sha256_lf": "486dc4534254b0954accc518d0c3ce4d0d2a3127b34758dd0b80baef754dc751",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "results/tables/v8_pathway_background_overall_compare.tsv": {
+      "bytes_lf": 854,
+      "sha256_lf": "64748c46b3644e58eac767251b289906455986444449ed180db453849b0cf92b",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "results/tables/v8_pathway_background_diag.tsv": {
+      "bytes_lf": 1113,
+      "sha256_lf": "b3c5ff7fe8ccdae56e66316071515961de325b9386eeafbfe3e40bc3e7020e8b",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "scripts/run_v8_pathway_background.py": {
+      "bytes_lf": 9569,
+      "sha256_lf": "b04bbd76d97c1393f666908bcf7592c2afa426358ac0d22dabf4fe4c288abf8f",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "scripts/run_v8_primary_pvalues.py": {
+      "bytes_lf": 2523,
+      "sha256_lf": "b36779eee407f34e1e5190c0bba52e94cc89b8fd5716245a6d3869aa07ba6764",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "scripts/recompute_ground_truth_v8.py": {
+      "bytes_lf": 20331,
+      "sha256_lf": "3cf631a4744bd1f64d5d5dbfc044c715bf40e0baf97f4882280fb03a21974393",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "scripts/verify_v8_claims.py": {
+      "bytes_lf": 16081,
+      "sha256_lf": "96505c8dbc57dda453d4834a8199ba2ae171c6efeb49b6928ef87e6d81bc4fb0",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "scripts/make_v8_figures.py": {
+      "bytes_lf": 12830,
+      "sha256_lf": "bec7ab96f8b6fb9014f2730cc6df7f5039fca9ed96ed6e7b85a45448910fecb6",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "scripts/build_v8_docx.py": {
+      "bytes_lf": 1440,
+      "sha256_lf": "be37cba98936cbe6c2654a58028ac7ca9e835ad7088e36bd777790cc8b1fa4d8",
+      "note": "hash computed on LF-normalised release bytes"
+    },
+    "figures/v8/fig1_main_endpoints.png": {
+      "bytes": 514855,
+      "sha256": "f8a684084946639ff809f7a1fe25a80904e8320edc8a383a49184482cdeba561",
+      "note": "binary"
+    },
+    "figures/v8/fig2_intervals.png": {
+      "bytes": 503689,
+      "sha256": "785480d04c477cfa8050a750f876ae723203462c04c55d20da16b86b2fda63f6",
+      "note": "binary"
+    },
+    "figures/v8/fig3_nulls_and_perturbation.png": {
+      "bytes": 240663,
+      "sha256": "ad57a2f3a16a962a27c9b3f65f057f2702131581fd1eebef99ba8df536ccab86",
+      "note": "binary"
+    },
+    "figures/v8/fig4_pathway_landing.png": {
+      "bytes": 114965,
+      "sha256": "ab72615bfa1eabea2782754ec8877930a4a89d47480de6a2df69783f7fda8902",
+      "note": "binary"
+    }
+  }
+}
