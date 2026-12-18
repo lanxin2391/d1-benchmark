@@ -2,8 +2,8 @@
 
 **What a network prior contributes to cancer-driver prioritisation: a leakage-controlled benchmark.**
 
-**Current release:** v7 (post-v6 corrections), archived at tag `v3.0-rc2` · manuscript: `manuscript/D1_manuscript_v7.docx` (source `manuscript/D1_manuscript_v7.md`) · pre-registration: [Zenodo 10.5281/zenodo.23121762](https://doi.org/10.5281/zenodo.23121762)
-**Current verification (v7):** 76 PASS / 0 FAIL on `python scripts/verify_v7_claims.py`; report `review/verification_report_v7.txt`, ground truth `review/ground_truth_v7.tsv`.
+**Current release:** v8 (post-v7 targeted corrections), archived at tag `v4.0-rc1` · manuscript: `manuscript/D1_manuscript_v8.docx` (source `manuscript/D1_manuscript_v8.md`) · pre-registration: [Zenodo 10.5281/zenodo.23121762](https://doi.org/10.5281/zenodo.23121762)
+**Current verification (v8):** 99 PASS / 0 FAIL on `python scripts/verify_v8_claims.py`; report `review/verification_report_v8.txt`, ground truth `review/ground_truth_v8.tsv`.
 **Previous verification:** v6 at tag `v2.0-rc5`: 91 PASS / 0 FAIL on `scripts/verify_v6_claims.py`; v5 at tag `v2.0-rc2`: 81 PASS / 0 FAIL on `scripts/verify_v5_claims.py`. These are historical and not used for v7.
 **Legacy v3 checks (refer to the legacy v3 tables only, not to the v7 manuscript):** `audit_reproducibility.py` 50 PASS / 0 FAIL, `verify_claims.py` 63 PASS / 0 FAIL, `verify_report.py` 71 PASS / 0 FAIL. The previously cited tag `v1.0-rc16` was never published; the reviewed v3 snapshot is commit `cafdc382e94d44c865ae6fbf0365eebb66b1e199`.
 
@@ -12,8 +12,8 @@ networks and four driver-gene label sets. The primary endpoint is the
 margin of RWR over a degree-only ranking
 (ΔAUROC = AUROC(RWR) − AUROC(degree)) under identical cross-validation folds.
 Design: `D1_protocol.pdf`. Work plan: `D1_parallel_work_protocol.docx`.
-**Manuscript (current):** `manuscript/D1_manuscript_v7.docx` (source `manuscript/D1_manuscript_v7.md`).
-**Reviewer response (current):** `docs/v7_response_to_reviewers.md` and `docs/v7_response_to_reviewers.docx`.
+**Manuscript (current):** `manuscript/D1_manuscript_v8.docx` (source `manuscript/D1_manuscript_v8.md`).
+**Reviewer response (current):** `docs/v8_response_to_reviewers.md` and `docs/v8_response_to_reviewers.docx`.
 Legacy v3 draft: `docs/research_report_draft.md` plus the three section files it is assembled from.
 
 | Person | Line | Owns code in |
@@ -37,7 +37,7 @@ python scripts/verify_v7_claims.py             # 76 PASS / 0 FAIL; writes review
 
 `scripts/verify_v7_claims.py` recomputes every headline quantity from the result tables, checks the v7 manuscript source (`manuscript/D1_manuscript_v7.md`) against those values, audits citations both ways, checks figure existence and hashes, checks shared top-K identities, alpha metadata, mixing-field complements, table/figure counts and cross-document release files. The report also records the manuscript DOCX SHA-256 and figure hashes. A FAIL means the manuscript or a table is inconsistent; fix the manuscript or the table, not the checker. The checker verifies numeric and structural consistency, not statistical or biological interpretation.
 
-Legacy checks for v6, v5 and v3 (kept for the historical audit trail; they are **not** used for the v7 manuscript):
+Legacy checks for v7, v6, v5 and v3 (kept for the historical audit trail; they are **not** used for the v8 manuscript):
 
 ```bash
 python -m pytest                                  # legacy suite
@@ -46,6 +46,7 @@ python scripts/verify_claims.py                    # legacy v3: 63 PASS / 0 FAIL
 python scripts/verify_report.py                    # legacy v3: 71 PASS / 0 FAIL
 python scripts/verify_v5_claims.py                 # v5 at tag v2.0-rc2: 81 PASS / 0 FAIL
 python scripts/verify_v6_claims.py                 # v6 at tag v2.0-rc5: 91 PASS / 0 FAIL
+python scripts/verify_v7_claims.py                 # v7 at tag v3.0-rc2: 76 PASS / 0 FAIL
 ```
 
 ---
@@ -164,7 +165,7 @@ Use the **Anaconda Prompt** or **Anaconda PowerShell Prompt** (Windows Start men
 ```bash
 git clone https://github.com/lanxin2391/d1-benchmark.git
 cd d1-benchmark
-git checkout v3.0-rc2     # or main (v7 release)
+git checkout v4.0-rc1     # or main (v8 release)
 conda env create -f environment.yml
 conda activate d1
 pip install -e .          # makes `import d1` work everywhere
@@ -266,10 +267,12 @@ returns a Series of symbols (NaN if unmapped/ambiguous); `id_type` ∈ `symbol, 
 
 ## 5. Reproducing the release end-to-end
 
-The current v7 release (tag `v3.0-rc2`) is verified on a clean checkout by
-`python scripts/verify_v7_claims.py` (no analysis is re-run; 212 quantities
-are recomputed from the released tables and the manuscript is checked against
-them, including shared top-K identities and mixing-field complements).
+The current v8 release (tag `v4.0-rc1`) is verified on a clean checkout by
+`python scripts/verify_v8_claims.py` (no main-model analysis is re-run; 270
+quantities are recomputed from the released tables and the manuscript is
+checked against them, including shared top-K identities, mixing-field
+complements, pathway eligible-pool sensitivity and full-precision primary
+tests).
 The legacy v3 audit narrative (`docs/reproducibility_audit.md`,
 `scripts/audit_reproducibility.py`) reproduces all 24 primary cells
 (× 3 alphas) in ~30 minutes on a 16-core machine; the tag `v1.0-rc16` cited
@@ -284,6 +287,6 @@ If you use this benchmark, please cite:
 * The protocol: *D1 benchmark: What a network prior contributes to
   cancer-driver prioritisation.*
 * The pre-registration: DOI 10.5281/zenodo.23121762.
-* The current release: this GitHub repository at tag `v3.0-rc2`.
-* The manuscript: `manuscript/D1_manuscript_v7.docx` (source
-  `manuscript/D1_manuscript_v7.md`).
+* The current release: this GitHub repository at tag `v4.0-rc1`.
+* The manuscript: `manuscript/D1_manuscript_v8.docx` (source
+  `manuscript/D1_manuscript_v8.md`).

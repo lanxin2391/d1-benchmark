@@ -1383,3 +1383,32 @@ finite-swap scheme; curator lag is untested; pathway evidence is annotation
 consistency conditional on hits and varies by network; new-driver discovery and
 provenance equivalence are not established.
 
+
+---
+
+## A8 v8 clarification — pathway background sensitivity and primary-test definitions
+
+**Date:** 2026-12-18. **Release:** `v4.0-rc1` (built on v7 commit `68e31e9`).
+
+This is an analysis-reporting amendment, not a change to the frozen
+pre-registration. It records:
+
+1. **Pathway background.** The primary pathway enrichment uses the global
+   Reactome annotation universe (3,953 genes) as background. Because candidates
+   are drawn from per-fold eligible test genes, a frozen-candidate sensitivity
+   uses U = eligible test genes of that network in the Reactome universe with
+   `P(X >= x) = hypergeom.sf(x - 1, M, K, n)`. Driver-enriched reference sets,
+   per-draw BH and the 20% draw rule are unchanged. All 2,400 folds are used.
+   Reactome driver-enriched share ordering persists for the three non-empty
+   reference catalogues; absolute hit/driver-hit counts fall and can change the
+   direction of driver-hit counts. The newest-driver reference remains empty
+   and its share endpoint is not evaluable.
+2. **Primary tests.** Primary P-values are one-sided paired t-tests on the 40
+   repeat means (df = 39), BH across 24 arms, with BY sensitivity (both 23/24
+   reject). TOST uses the same repeat means and 90% t interval. Two-sided
+   95% split-repeat intervals are constructed separately and 24/24 exclusion of
+   zero does not imply 24/24 positive one-sided tests.
+3. **Scope.** The 20%-of-draw pathway rule is a stability filter, not a
+   model-based FDR guarantee for final hits. Reactome remains both a network
+   and annotation source; pathway results are annotation consistency, not
+   independent mechanism validation.

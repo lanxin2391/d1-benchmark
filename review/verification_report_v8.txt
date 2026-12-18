@@ -1,0 +1,111 @@
+v8 verification report: 97 PASS / 2 FAIL
+manuscript_md: manuscript/D1_manuscript_v8.md
+manuscript_md_sha256: f2031409ff8e84a4f0c61e4bda382301316f3d8b1f4b0ae6b44e093bc6579232
+manuscript_docx_sha256: 5dd4a18d786b3e39671234ae4e9d375bf5d9f16f06d45f44462f538ac706e6ac
+scope: numeric/structural consistency, citations, figure presence and hashes; not statistical or biological interpretation
+
+PASS	main median positive count	23
+PASS	main median value	0.08089732131753818
+PASS	main range	(-0.012478433359699425, 0.17111059840280446)
+PASS	H1 gene-cluster count	20
+PASS	H1 not confirmed	
+PASS	TOST count	6
+PASS	AUPRC median	0.05364637795850833
+PASS	precision@50 median	0.063
+PASS	topK identity K=50	(3.552713678800501e-15, 0)
+PASS	Table 5 consistency K=50	0.063
+PASS	precision@100 median	0.07205
+PASS	topK identity K=100	(7.105427357601002e-15, 0)
+PASS	Table 5 consistency K=100	0.07205
+PASS	precision@500 median	0.022254999999999997
+PASS	topK identity K=500	(7.105427357601002e-15, 0)
+PASS	Table 5 consistency K=500	0.022254999999999997
+PASS	candidate K=100 delta	7.205
+PASS	candidate K=100 arms	20
+PASS	candidate unique genes	4367
+PASS	candidate bottom half	15.588649982375749
+PASS	rewiring p count	22
+PASS	rewiring z count	19
+PASS	rewiring floor count	20
+PASS	mixing complement 2x	0.0
+PASS	mixing complement 5x	0.0
+PASS	mixing complement 10x	0.0
+PASS	mixing 2x shared range	(0.03773022886362508, 0.11232489855840792)
+PASS	mixing 2x neighbour range	(0.19453579559827983, 0.5359415113293895)
+PASS	mixing 10x shared range	(0.019709080077446258, 0.10186978773729176)
+PASS	mixing 10x neighbour range	(0.10675436377434855, 0.36248465230494475)
+PASS	no conservative bias claim	
+PASS	seed null z range	3.0892785734871344
+PASS	seed null 24/24	24
+PASS	supervised positive count	18
+PASS	supervised median	0.007670698870867864
+PASS	supervised t interval naming	
+PASS	all six newest negative	
+PASS	node matched 5 only	
+PASS	node 5% counts	(447.7866666666667, 63343.47)
+PASS	node random counts	(427.49666666666667, 13047.536666666667)
+PASS	node isolated breakdown	(15.543333333333333, 2.953333333333333)
+PASS	no Fig 2C in node results	
+PASS	pathway pooled precision	
+PASS	pathway network counts	
+PASS	pathway Reactome paired values	
+PASS	pathway empty reference	
+PASS	pathway random undefined	
+PASS	H2 11-network	
+PASS	H2 6-network	
+PASS	baseline median	0.04612288408781401
+PASS	baseline positive count	19
+PASS	closeness beats degree	
+PASS	curator hypothesis wording	
+PASS	no supported explanation phrase	
+PASS	tag v4.0-rc1	
+PASS	generic AI statement twice	
+PASS	no tool names in manuscript	
+PASS	ten tables	10
+PASS	four figures	4
+PASS	no unreplaced placeholders	
+PASS	methods four inner partitions	
+PASS	interval distinction in Fig 2 caption	
+PASS	citations all listed	[]
+PASS	references all cited	[]
+PASS	figure exists: fig1_main_endpoints.png	f8a684084946639f
+PASS	figure exists: fig2_intervals.png	785480d04c477cfa
+PASS	figure exists: fig3_nulls_and_perturbation.png	ad57a2f3a16a962a
+PASS	figure exists: fig4_pathway_landing.png	ab72615bfa1eabea
+PASS	v8 DOCX exists	5dd4a18d786b3e39671234ae4e9d375bf5d9f16f06d45f44462f538ac706e6ac
+PASS	README current tag	
+PASS	README no unpublished checkout	
+PASS	document exists: docs/v8_revision_notes.md	
+PASS	document exists: docs/v8_response_to_reviewers.md	
+PASS	document exists: docs/v7_input_provenance.md	
+PASS	document exists: docs/ai_use_log_v7.md	
+PASS	document exists: review/rewiring_mixing_summary_v7.tsv	
+PASS	document exists: results/tables/v8_primary_pvalues_full.tsv	
+PASS	document exists: results/tables/v8_pathway_background_network.tsv	
+PASS	N1 eligible background table exists	
+PASS	N1 eligible folds complete	(2400, 0)
+PASS	N1 eligible M range	(401, 857)
+PASS	N1 elig react_otall_prior hits	298
+PASS	N1 elig react_otall_degree hits	479
+PASS	N1 elig react_otnolit_prior hits	266
+PASS	N1 elig react_intogen_prior hits	48
+PASS	N1 eligible share values	
+PASS	N2 three non-empty catalogues	
+PASS	N2 no all-labels claim	
+PASS	N2 Figure 4 semantics	
+PASS	N3 primary t definition	
+PASS	N3 BH/BY result	
+PASS	N3 weakest positive numbers	
+PASS	N3 TOST definition	
+PASS	N4 no lower-bound wording	
+PASS	N4 Table 5 column naming	
+PASS	N4 K100 display	
+FAIL	N5 LF manifest exists	
+PASS	N5 manuscript tag matches README	
+FAIL	N5 manifest LF hashes match working files	manifest missing
+
+figure_sha256:
+  figures/v8/fig1_main_endpoints.png	f8a684084946639ff809f7a1fe25a80904e8320edc8a383a49184482cdeba561
+  figures/v8/fig2_intervals.png	785480d04c477cfa8050a750f876ae723203462c04c55d20da16b86b2fda63f6
+  figures/v8/fig3_nulls_and_perturbation.png	ad57a2f3a16a962a27c9b3f65f057f2702131581fd1eebef99ba8df536ccab86
+  figures/v8/fig4_pathway_landing.png	ab72615bfa1eabea2782754ec8877930a4a89d47480de6a2df69783f7fda8902

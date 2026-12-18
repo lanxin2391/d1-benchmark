@@ -1,0 +1,145 @@
+background	network	label	scorer	n_draws	n_hit	n_driver_hit	precision	mean_calls_per_draw
+global_reactome	funmap	intogen2024	a random pick	2000	0	0		0.3465
+global_reactome	funmap	intogen2024	degree	100	0	0		8.05
+global_reactome	funmap	intogen2024	the prior	100	0	0		2.45
+global_reactome	funmap	intogen_temporal_new	a random pick	2000	0	0		0.384
+global_reactome	funmap	intogen_temporal_new	degree	100	0	0		6.4
+global_reactome	funmap	intogen_temporal_new	the prior	100	0	0		6.74
+global_reactome	funmap	ot_all	a random pick	2000	0	0		0.119
+global_reactome	funmap	ot_all	degree	100	0	0		7.64
+global_reactome	funmap	ot_all	the prior	100	0	0		4.92
+global_reactome	funmap	ot_nolit	a random pick	2000	0	0		0.2705
+global_reactome	funmap	ot_nolit	degree	100	0	0		5.39
+global_reactome	funmap	ot_nolit	the prior	100	0	0		4.25
+global_reactome	intact	intogen2024	a random pick	2000	0	0		0.193
+global_reactome	intact	intogen2024	degree	100	0	0		12.72
+global_reactome	intact	intogen2024	the prior	100	0	0		21.74
+global_reactome	intact	intogen_temporal_new	a random pick	2000	0	0		0.186
+global_reactome	intact	intogen_temporal_new	degree	100	0	0		7.34
+global_reactome	intact	intogen_temporal_new	the prior	100	0	0		7.25
+global_reactome	intact	ot_all	a random pick	2000	0	0		0.2535
+global_reactome	intact	ot_all	degree	100	0	0		8.81
+global_reactome	intact	ot_all	the prior	100	0	0		19.75
+global_reactome	intact	ot_nolit	a random pick	2000	0	0		0.3
+global_reactome	intact	ot_nolit	degree	100	0	0		14.19
+global_reactome	intact	ot_nolit	the prior	100	0	0		25.16
+global_reactome	reactome	intogen2024	a random pick	2000	0	0		0.6365
+global_reactome	reactome	intogen2024	degree	100	501	31	0.06187624750499002	300.67
+global_reactome	reactome	intogen2024	the prior	100	66	25	0.3787878787878788	138.28
+global_reactome	reactome	intogen_temporal_new	a random pick	2000	0	0		0.2265
+global_reactome	reactome	intogen_temporal_new	degree	100	536	0	0.0	302.9
+global_reactome	reactome	intogen_temporal_new	the prior	100	40	0	0.0	103.92
+global_reactome	reactome	ot_all	a random pick	2000	0	0		0.1625
+global_reactome	reactome	ot_all	degree	100	505	194	0.38415841584158417	312.64
+global_reactome	reactome	ot_all	the prior	100	293	232	0.7918088737201365	193.03
+global_reactome	reactome	ot_nolit	a random pick	2000	0	0		0.2435
+global_reactome	reactome	ot_nolit	degree	100	531	242	0.455743879472693	292.58
+global_reactome	reactome	ot_nolit	the prior	100	272	231	0.8492647058823529	178.37
+global_reactome	rna_coexp	intogen2024	a random pick	2000	0	0		0.6765
+global_reactome	rna_coexp	intogen2024	degree	100	0	0		1.09
+global_reactome	rna_coexp	intogen2024	the prior	100	0	0		0.92
+global_reactome	rna_coexp	intogen_temporal_new	a random pick	2000	0	0		0.713
+global_reactome	rna_coexp	intogen_temporal_new	degree	100	0	0		1.89
+global_reactome	rna_coexp	intogen_temporal_new	the prior	100	0	0		0.5
+global_reactome	rna_coexp	ot_all	a random pick	2000	0	0		0.676
+global_reactome	rna_coexp	ot_all	degree	100	0	0		0.84
+global_reactome	rna_coexp	ot_all	the prior	100	0	0		0.75
+global_reactome	rna_coexp	ot_nolit	a random pick	2000	0	0		0.3235
+global_reactome	rna_coexp	ot_nolit	degree	100	0	0		1.44
+global_reactome	rna_coexp	ot_nolit	the prior	100	0	0		0.91
+global_reactome	string_full700	intogen2024	a random pick	2000	0	0		0.1445
+global_reactome	string_full700	intogen2024	degree	100	0	0		24.99
+global_reactome	string_full700	intogen2024	the prior	100	0	0		39.64
+global_reactome	string_full700	intogen_temporal_new	a random pick	2000	0	0		0.133
+global_reactome	string_full700	intogen_temporal_new	degree	100	0	0		24.36
+global_reactome	string_full700	intogen_temporal_new	the prior	100	0	0		21.29
+global_reactome	string_full700	ot_all	a random pick	2000	0	0		0.1055
+global_reactome	string_full700	ot_all	degree	100	0	0		23.86
+global_reactome	string_full700	ot_all	the prior	100	31	31	1.0	86.99
+global_reactome	string_full700	ot_nolit	a random pick	2000	0	0		0.1575
+global_reactome	string_full700	ot_nolit	degree	100	0	0		25.75
+global_reactome	string_full700	ot_nolit	the prior	100	30	30	1.0	99.45
+global_reactome	string_phys700	intogen2024	a random pick	2000	0	0		0.397
+global_reactome	string_phys700	intogen2024	degree	100	0	0		27.47
+global_reactome	string_phys700	intogen2024	the prior	100	0	0		58.67
+global_reactome	string_phys700	intogen_temporal_new	a random pick	2000	0	0		0.2795
+global_reactome	string_phys700	intogen_temporal_new	degree	100	0	0		30.37
+global_reactome	string_phys700	intogen_temporal_new	the prior	100	0	0		20.71
+global_reactome	string_phys700	ot_all	a random pick	2000	0	0		0.06
+global_reactome	string_phys700	ot_all	degree	100	0	0		32.03
+global_reactome	string_phys700	ot_all	the prior	100	25	25	1.0	89.93
+global_reactome	string_phys700	ot_nolit	a random pick	2000	0	0		0.156
+global_reactome	string_phys700	ot_nolit	degree	100	0	0		29.27
+global_reactome	string_phys700	ot_nolit	the prior	100	28	28	1.0	87.4
+eligible_pool	funmap	intogen2024	the prior	100	0	0		0.0
+eligible_pool	funmap	intogen2024	degree	100	0	0		0.36
+eligible_pool	funmap	intogen2024	a random pick	2000	0	0		0.0
+eligible_pool	funmap	ot_all	the prior	100	0	0		0.09
+eligible_pool	funmap	ot_all	degree	100	0	0		0.62
+eligible_pool	funmap	ot_all	a random pick	2000	0	0		0.0
+eligible_pool	funmap	ot_nolit	the prior	100	0	0		0.27
+eligible_pool	funmap	ot_nolit	degree	100	0	0		0.44
+eligible_pool	funmap	ot_nolit	a random pick	2000	0	0		0.0
+eligible_pool	funmap	intogen_temporal_new	the prior	100	0	0		0.62
+eligible_pool	funmap	intogen_temporal_new	degree	100	0	0		0.54
+eligible_pool	funmap	intogen_temporal_new	a random pick	2000	0	0		0.0
+eligible_pool	rna_coexp	intogen2024	the prior	100	0	0		0.11
+eligible_pool	rna_coexp	intogen2024	degree	100	0	0		0.1
+eligible_pool	rna_coexp	intogen2024	a random pick	2000	0	0		0.0
+eligible_pool	rna_coexp	ot_all	the prior	100	0	0		0.0
+eligible_pool	rna_coexp	ot_all	degree	100	0	0		0.0
+eligible_pool	rna_coexp	ot_all	a random pick	2000	0	0		0.0
+eligible_pool	rna_coexp	ot_nolit	the prior	100	0	0		0.0
+eligible_pool	rna_coexp	ot_nolit	degree	100	0	0		0.0
+eligible_pool	rna_coexp	ot_nolit	a random pick	2000	0	0		0.0
+eligible_pool	rna_coexp	intogen_temporal_new	the prior	100	0	0		0.0
+eligible_pool	rna_coexp	intogen_temporal_new	degree	100	0	0		0.38
+eligible_pool	rna_coexp	intogen_temporal_new	a random pick	2000	0	0		0.0
+eligible_pool	string_phys700	intogen2024	the prior	100	0	0		7.41
+eligible_pool	string_phys700	intogen2024	degree	100	0	0		1.87
+eligible_pool	string_phys700	intogen2024	a random pick	2000	0	0		0.0385
+eligible_pool	string_phys700	ot_all	the prior	100	1	1	1.0	20.37
+eligible_pool	string_phys700	ot_all	degree	100	0	0		1.97
+eligible_pool	string_phys700	ot_all	a random pick	2000	0	0		0.0
+eligible_pool	string_phys700	ot_nolit	the prior	100	5	5	1.0	23.18
+eligible_pool	string_phys700	ot_nolit	degree	100	0	0		1.72
+eligible_pool	string_phys700	ot_nolit	a random pick	2000	0	0		0.017
+eligible_pool	string_phys700	intogen_temporal_new	the prior	100	0	0		2.22
+eligible_pool	string_phys700	intogen_temporal_new	degree	100	0	0		1.72
+eligible_pool	string_phys700	intogen_temporal_new	a random pick	2000	0	0		0.127
+eligible_pool	intact	intogen2024	the prior	100	0	0		5.36
+eligible_pool	intact	intogen2024	degree	100	0	0		1.65
+eligible_pool	intact	intogen2024	a random pick	2000	0	0		0.024
+eligible_pool	intact	ot_all	the prior	100	0	0		3.64
+eligible_pool	intact	ot_all	degree	100	0	0		1.64
+eligible_pool	intact	ot_all	a random pick	2000	0	0		0.0
+eligible_pool	intact	ot_nolit	the prior	100	0	0		3.25
+eligible_pool	intact	ot_nolit	degree	100	0	0		2.38
+eligible_pool	intact	ot_nolit	a random pick	2000	0	0		0.0905
+eligible_pool	intact	intogen_temporal_new	the prior	100	0	0		1.27
+eligible_pool	intact	intogen_temporal_new	degree	100	0	0		0.94
+eligible_pool	intact	intogen_temporal_new	a random pick	2000	0	0		0.005
+eligible_pool	string_full700	intogen2024	the prior	100	0	0		5.52
+eligible_pool	string_full700	intogen2024	degree	100	0	0		1.49
+eligible_pool	string_full700	intogen2024	a random pick	2000	0	0		0.0
+eligible_pool	string_full700	ot_all	the prior	100	10	10	1.0	33.55
+eligible_pool	string_full700	ot_all	degree	100	0	0		0.86
+eligible_pool	string_full700	ot_all	a random pick	2000	0	0		0.0265
+eligible_pool	string_full700	ot_nolit	the prior	100	16	16	1.0	41.18
+eligible_pool	string_full700	ot_nolit	degree	100	0	0		2.18
+eligible_pool	string_full700	ot_nolit	a random pick	2000	0	0		0.002
+eligible_pool	string_full700	intogen_temporal_new	the prior	100	0	0		1.35
+eligible_pool	string_full700	intogen_temporal_new	degree	100	0	0		2.25
+eligible_pool	string_full700	intogen_temporal_new	a random pick	2000	0	0		0.014
+eligible_pool	reactome	intogen2024	the prior	100	48	15	0.3125	89.88
+eligible_pool	reactome	intogen2024	degree	100	489	29	0.05930470347648262	282.89
+eligible_pool	reactome	intogen2024	a random pick	2000	0	0		0.0135
+eligible_pool	reactome	ot_all	the prior	100	298	230	0.7718120805369127	189.57
+eligible_pool	reactome	ot_all	degree	100	479	174	0.36325678496868474	295.22
+eligible_pool	reactome	ot_all	a random pick	2000	0	0		0.0905
+eligible_pool	reactome	ot_nolit	the prior	100	266	216	0.8120300751879699	174.07
+eligible_pool	reactome	ot_nolit	degree	100	483	210	0.43478260869565216	285.71
+eligible_pool	reactome	ot_nolit	a random pick	2000	0	0		0.0905
+eligible_pool	reactome	intogen_temporal_new	the prior	100	78	0	0.0	74.6
+eligible_pool	reactome	intogen_temporal_new	degree	100	498	0	0.0	291.48
+eligible_pool	reactome	intogen_temporal_new	a random pick	2000	0	0		0.0
